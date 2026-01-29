@@ -1,0 +1,78 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-justify';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName,
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+<!-- ////////////////////////////////////////////////// -->
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.j_start</td><td>justify-content: flex-start</td></tr>
+    <tr><td>.j_end</td><td>justify-content: flex-end</td></tr>
+    <tr><td>.j_end_safe</td><td>justify-content: safe flex-end</td></tr>
+    <tr><td>.j_center</td><td>justify-content: center</td></tr>
+    <tr><td>.j_center_safe</td><td>justify-content: safe center</td></tr>
+    <tr><td>.j_between</td><td>justify-content: space-between</td></tr>
+    <tr><td>.j_around</td><td>justify-content: space-around</td></tr>
+    <tr><td>.j_evenly</td><td>justify-content: space-evenly</td></tr>
+    <tr><td>.j_stretch</td><td>justify-content: stretch</td></tr>
+    <tr><td>.j_baseline</td><td>justify-content: baseline</td></tr>
+    <tr><td>.j_normal</td><td>justify-content: normal</td></tr>
+
+    <tr><td></td><td></td></tr>
+    
+    <tr><td>.j_i_start</td><td>justify-items: start</td></tr>
+    <tr><td>.j_i_end</td><td>justify-items: end</td></tr>
+    <tr><td>.j_i_end_safe</td><td>justify-items: safe end</td></tr>
+    <tr><td>.j_i_center</td><td>justify-items: center</td></tr>
+    <tr><td>.j_i_center_safe</td><td>justify-items: safe center</td></tr>
+    <tr><td>.j_i_stretch</td><td>justify-items: stretch</td></tr>
+    <tr><td>.j_i_normal</td><td>justify-items: normal</td></tr>
+
+    <tr><td></td><td></td></tr>
+    
+    <tr><td>.j_s_auto</td><td>justify-self: auto</td></tr>
+    <tr><td>.j_s_start</td><td>justify-self: start</td></tr>
+    <tr><td>.j_s_center</td><td>justify-self: center</td></tr>
+    <tr><td>.j_s_center_safe</td><td>justify-self: safe center</td></tr>
+    <tr><td>.j_s_end</td><td>justify-self: end</td></tr>
+    <tr><td>.j_s_end_safe</td><td>justify-self: safe end</td></tr>
+    <tr><td>.j_s_stretch</td><td>justify-self: stretch</td></tr>
+  </tbody>
+</table>
+
+
+
+
+<!-- ////////////////////////////////////////////////// -->
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

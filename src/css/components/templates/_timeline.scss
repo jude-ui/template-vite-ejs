@@ -1,0 +1,96 @@
+@use '../common/variable' as *;
+/* 타임라인 기본(썸네일 형) */
+.d_list_timeline{
+  position: relative;
+  --point-color: var(--d-color-blue-100);
+  --border-color: #707070;
+  --img-size: 100px;
+  --img-gap: 20px;
+}
+.d_list_timeline:before{position: absolute;top:calc(var(--img-size) / 2);bottom:calc(var(--img-size) / 2);left: calc(var(--img-size) / 2);width: 1px;background: var(--point-color);content: ''}
+.d_list_timeline li{display: flex;gap:var(--img-gap);align-items: center}
+.d_list_timeline li + li{margin-top: 15px}
+.d_list_timeline .d_wrap_thumb{flex:none;overflow: hidden;position: relative;width: var(--img-size);height: var(--img-size);border-radius: 50%;background: #fff}
+.d_list_timeline .d_wrap_thumb img{width: 100%}
+.d_list_timeline .d_wrap_thumb:before{position: absolute;top:0;left: 0;right: 0;bottom:0;border:1px solid var(--border-color);border-radius: inherit;content: ''}
+.d_list_timeline .d_cont_thumb{flex:1;min-width: 0;word-break: keep-all;word-wrap: break-word}
+.d_list_timeline .d_cont_thumb strong{display: block;font-size: 20px;line-height: 24px;color:#000}
+.d_list_timeline .d_cont_thumb p{padding-top: 10px;font-size: 16px;line-height: 20px;color:#000}
+
+/* 타임라인 베이직 */
+.d_timeline{
+  --inactive-color: #646464;
+  --active-color: var(--d-color-blue-100);
+  --dots-size: 16px;
+  --padding-gap: 10px;
+  --item-gap: 10px;
+  --max-width: 650px;
+  --line-pos: calc(var(--dots-size) / 2);
+  --li-padding: calc(var(--dots-size) + var(--padding-gap));
+  display: flex;
+  margin: 0 auto;
+  gap: var(--item-gap);
+  position: relative;
+  max-width: var(--max-width);
+}
+.d_timeline li{flex:1 0 0%;min-width: 0;position: relative;padding-top: var(--li-padding);font-size: 14px;line-height: 20px;color:var(--inactive-color);text-align: center}
+.d_timeline li:after{position: absolute;top:0;left: 50%;z-index: 10;width: var(--dots-size);height: var(--dots-size);border-radius: 50%;background: var(--inactive-color);transform: translateX(-50%);content: ''}
+.d_timeline li + li:before{position: absolute;top:var(--line-pos);left: 50%;width:calc(100% + var(--item-gap));height:1px;background: var(--inactive-color);transform: translate(-100%, 0);content:''}
+.d_timeline li.active{color: var(--active-color)}
+.d_timeline li.active:after{background: var(--active-color)}
+.d_timeline li + li.active:before{background: var(--active-color)}
+
+@media
+only screen and (min-width: 768px) {
+  /* 타임라인 기본(썸네일 형) */
+  .d_list_timeline{
+    display: flex;
+    gap: 0;
+    margin:0 -10px;
+    --768-img-size: 110px;
+    --768-img-gap: 30px;
+    --768-dot-size: 16px;
+    --dot-size-half: calc(var(--768-dot-size) / 2);
+    --dot-top: calc(var(--768-img-size) + var(--768-img-gap) - var(--768-dot-size));
+    --line-position: calc(var(--768-img-size) + var(--768-img-gap) - var(--dot-size-half));
+  }
+  .d_list_timeline:before{content: normal}
+  .d_list_timeline li{position: relative;flex:1;gap:var(--768-img-gap);flex-direction: column;align-items: center;min-width: 0;padding:0 10px;text-align: center}
+  .d_list_timeline li + li{margin-top: 0}
+  .d_list_timeline li:after{position: absolute;left:50%;top:var(--dot-top);z-index: 10;width: var(--768-dot-size);height: var(--768-dot-size);border-radius: 50%;background: var(--point-color);transform: translateX(-50%);content: ''}
+  .d_list_timeline li + li:before{position: absolute;top:var(--line-position);left: -50%;width: 100%;height: 1px;background: var(--point-color);content:''}
+  .d_list_timeline .d_wrap_thumb{width: var(--768-img-size);height: var(--768-img-size)}
+  .d_list_timeline .d_cont_thumb{padding-top: calc(var(--768-img-gap) - var(--768-dot-size))}
+}
+
+@media
+only screen and (min-width: $breakpoint-pc) {
+  /* 타임라인 기본(썸네일 형) */
+  .d_list_timeline{
+    --1024-img-size: 120px;
+    --1024-img-gap: 40px;
+    --1024-dot-size: 20px;
+    --dot-size-half: calc(var(--1024-dot-size) / 2);
+    --dot-top: calc(var(--1024-img-size) + var(--1024-img-gap) - var(--1024-dot-size));
+    --line-position: calc(var(--1024-img-size) + var(--1024-img-gap) - var(--dot-size-half));
+  }
+  .d_list_timeline li{gap: var(--1024-img-gap)}
+  .d_list_timeline li:after{width: var(--1024-dot-size);height: var(--1024-dot-size)}
+  .d_list_timeline .d_wrap_thumb{width: var(--1024-img-size);height: var(--1024-img-size)}
+  .d_list_timeline .d_cont_thumb{padding-top: calc(var(--1024-img-gap) - var(--1024-dot-size))}
+
+  /* 타임라인 베이직 */
+  .d_timeline{
+    --1024-dot-size: 23px;
+    --1024-padding-gap: 20px;
+    --1024-item-gap: 10px;
+    --1024-max-width: 750px;
+    --line-pos: calc(var(--1024-dot-size) / 2);
+    --li-padding: calc(var(--1024-dot-size) + var(--1024-padding-gap));
+    gap: var(--1024-item-gap);
+    max-width: var(--1024-max-width);
+  }
+  .d_timeline li{font-size: 20px;line-height: 26px}
+  .d_timeline li:after{width: var(--1024-dot-size);height: var(--1024-dot-size)}
+  .d_timeline li + li:before{width: calc(100% + var(--1024-item-gap))}
+}

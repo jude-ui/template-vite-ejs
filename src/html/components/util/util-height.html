@@ -1,0 +1,81 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-height';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.h_0.5/10</td><td>height: 5%</td></tr>
+    <tr><td>.h_1/10</td><td>height: 10%</td></tr>
+    <tr><td>.h_1.5/10</td><td>height: 15%</td></tr>
+    <tr><td>.h_2/10</td><td>height: 20%</td></tr>
+    <tr><td>.h_2.5/10</td><td>height: 25%</td></tr>
+    <tr><td>.h_3/10</td><td>height: 30%</td></tr>
+    <tr><td>.h_3.5/10</td><td>height: 35%</td></tr>
+    <tr><td>.h_4/10</td><td>height: 40%</td></tr>
+    <tr><td>.h_4.5/10</td><td>height: 45%</td></tr>
+    <tr><td>.h_5/10</td><td>height: 50%</td></tr>
+    <tr><td>.h_5.5/10</td><td>height: 55%</td></tr>
+    <tr><td>.h_6/10</td><td>height: 60%</td></tr>
+    <tr><td>.h_6.5/10</td><td>height: 65%</td></tr>
+    <tr><td>.h_7/10</td><td>height: 70%</td></tr>
+    <tr><td>.h_7.5/10</td><td>height: 75%</td></tr>
+    <tr><td>.h_8/10</td><td>height: 80%</td></tr>
+    <tr><td>.h_8.5/10</td><td>height: 85%</td></tr>
+    <tr><td>.h_9/10</td><td>height: 90%</td></tr>
+    <tr><td>.h_9.5/10</td><td>height: 95%</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.h_full</td><td>height: 100%</td></tr>
+    <tr><td>.h_auto</td><td>height: auto</td></tr>
+    <tr><td>.h_screen</td><td>height: 100vh</td></tr>
+    <tr><td></td><td></td></tr>
+    <% for(let height = 0; height <= 500; height += 5) { %>
+    <tr>
+      <td>.h_<%= height %></td>
+      <td>height: <%= height %>px</td>
+    </tr>
+    <% } %>
+    
+    <tr><td></td><td></td></tr>
+
+    <% for(let height = 525; height <= 2000; height += 25) { %>
+    <tr>
+      <td>.h_<%= height %></td>
+      <td>height: <%= height %>px</td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>
+
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

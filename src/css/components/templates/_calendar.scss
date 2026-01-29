@@ -1,0 +1,397 @@
+@use '../common/mixins' as *;
+.d_box_calendar{border: 1px solid #EAEAEA}
+.off_sun .dates .day:nth-child(7n + 1),
+.off_sat .dates .day:nth-child(7n){background: #EDEDED}
+
+.d_calendar {padding: 20px}
+.d_calendar .head_box {display: flex;align-items: center;justify-content: center;margin-bottom: 20px}
+.d_calendar .head_box a {background-color: #F6F6F6;display: flex;justify-content: center;align-items: center;border: 1px solid #D6D6D6;width: 30px;height: 30px}
+.d_calendar .head_box a i{color: #343641}
+.d_calendar .head_box .tit_month {margin: 0 15px;font-size: 22px;line-height: 30px;font-weight: bold;color: #4F4F4F}
+.d_calendar .d_cal_body {border-top: 2px solid #07387B;margin-top: 15px;margin-bottom: 20px}
+.d_calendar .days {display: grid;grid-template-columns: repeat(7, 1fr)}
+.d_calendar .days .day {display: flex;align-items: center;justify-content: center;height: 50px;font-size: 12px;line-height: 14px;font-weight: bold;color: #000000}
+.d_calendar .days .day:first-child {color: #F24B5D}
+.d_calendar .days .day:last-child {color: #0E77BB}
+.d_calendar .d_cal_body .dates {display: grid;grid-template-columns: repeat(7, 1fr);border-left: 1px solid #ddd;border-top: 1px solid #ddd}
+.d_calendar .dates .day {display: flex;flex-direction: column;align-items: flex-end;justify-content: space-between;min-width: 0;color: #000000;background-color: #fff;border: 1px solid #CBCBCB;border-top: none;border-left: none;font-size: 16px;min-height: 65px;height: auto;padding: 10px;font-weight: 300;text-align: right;cursor: pointer}
+.d_calendar .dates .day.has {background-color: #D5EAF8;border: 2px solid #1B9CDC}
+.d_calendar .dates .day.start {background-color: #D5EAF8;border: 2px solid #1B9CDC}
+.d_calendar .dates .day.start::after {content: "대여";font-size: 18px;font-weight: bold;color: #00699D}
+.d_calendar .dates .day.end {background-color: #D5EAF8;border: 2px solid #1B9CDC}
+.d_calendar .dates .day.end::after {content: "반납";font-size: 18px;font-weight: bold;color: #00699D}
+.d_calendar .dates .day.today small {display: flex;justify-content: center;align-items: center;width: 26px;height: 26px;border-radius: 50%;font-weight: bold;color: #fff;background-color: #000;transform: translate(6px, -4px)}
+.d_calendar .dates .day.unselect{cursor: default;pointer-events: none}
+.d_calendar .dates .day:before{order:1}
+.d_calendar .dates .day:after{order:2}
+.d_calendar .dates .day:not(.disable):after{@include mIrpm;content:'예약가능'}
+.d_calendar .dates .day.has:after{@include mIrpm;content:'선택됨'}
+.d_calendar .dates .day.prev:not(.disable):after{@include mIrpm;content:'예약불가'}
+.d_calendar .dates .day.today:after{@include mIrpm;content:'오늘 예약가능'}
+.d_calendar .dates .day.today.has:after{@include mIrpm;content:'오늘 선택됨'}
+.d_calendar .dates .day.today.prev:not(.disable):after{@include mIrpm;content:'오늘 예약불가'}
+.d_calendar .dates .day:nth-of-type(7n):not(.disable):before{@include mIrpm;content:'토요일'}
+.d_calendar .dates .day:nth-of-type(7n + 1):not(.disable):before{@include mIrpm;content:'일요일'}
+.d_calendar .dates .day:nth-of-type(7n):not(.disable):after,
+.d_calendar .dates .day:nth-of-type(7n + 1):not(.disable):after{@include mIrpm;content:'예약불가'}
+.d_calendar .dates .day:nth-of-type(7n).today:not(.disable):after{@include mIrpm;content:'오늘 예약불가'}
+.d_calendar .dates .day:nth-of-type(7n + 1).today:not(.disable):after{@include mIrpm;content:'오늘 예약불가'}
+.d_calendar .dates .day:nth-of-type(7n).has {border: 1px solid #CBCBCB;border-top: none;border-left: none}
+.d_calendar .dates .day:nth-of-type(7n) small {color: #0E77BB}
+.d_calendar .dates .day:nth-of-type(7n + 1).has {border: 1px solid #CBCBCB;border-top: none;border-left: none}
+.d_calendar .dates .day:nth-of-type(7n + 1) small {color: #F24B5D}
+.d_calendar .dates .day.selected {background-color: #D5EAF8}
+.d_calendar .dates .day.prev {background-color: #EDEDED}
+.d_calendar .dates .day.disable {display: block;overflow: hidden;color: #fff;background: #fff;cursor: default;text-indent: 9999999px}
+.d_calendar .dates .day.holiday{color:#F24B5D;background-color: #ededed !important}
+.d_calendar .dates .day.holiday small{color:inherit}
+.d_calendar .dates .day .tag {position: relative;display: flex;align-items: center;margin-top: 5px}
+.d_calendar .dates .day .tag .badge {margin-right: 7px}
+.d_calendar .dates .day .tag .badge:hover ~ dl {display: block !important}
+.d_calendar .dates .day .tag small {color: #000000;font-size: 16px;font-weight: bold}
+.d_calendar .dates .day .tag dl {position: absolute;padding: 13px 15px;border-radius: 5px;left: calc(100% - 20px);top: 50%;transform: translateY(-50%);display: none;background-color: rgba(0, 0, 0, 0.8);color: #fff;font-weight: bold;width: auto;white-space: nowrap;text-align: left}
+.d_calendar .dates .day .tag dl dt {display: block;margin-bottom: 5px}
+.d_calendar .dates .day .tag dl dd {display: block}
+.d_calendar .d_cal_tip {display: flex;flex-wrap: wrap;gap:5px 15px;align-items: center;justify-content: flex-end}
+.d_calendar .d_cal_tip li {color: #313131;display: flex;gap:5px;align-items: center;font-size: 12px;line-height: 16px;font-weight: 500;white-space: nowrap;width: auto}
+.d_calendar .d_cal_tip span {width: 14px;height: 14px;display: block;border: 2px solid #CBCBCB;background-color: #fff}
+.d_calendar .d_cal_tip li:nth-of-type(1) span {background-color: #EDEDED;border-color: #CBCBCB}
+.d_calendar .d_cal_tip li:nth-of-type(3) span {background-color: #D5EAF8;border-color: #1B9CDC}
+
+/* 캘린더 point 타입 */
+.d_calendar_point {padding-top: 10px}
+.d_calendar_point .pgm_cal_head {display: flex;gap: 20px 10px;flex-wrap: wrap;align-items: center;justify-content: space-between;margin-bottom: 15px}
+.d_calendar_point .pgm_cal_head .pgm_cal_ctrl {display: flex;align-items: center}
+.d_calendar_point .pgm_cal_head .pgm_cal_ctrl .pgm_cal_date {margin: 0 30px;font-size: 30px;font-weight: bold;color: #4F4F4F}
+.d_calendar_point .pgm_cal_head .pgm_cal_ctrl > a {background-color: #F6F6F6;display: flex;justify-content: center;align-items: center;border: 1px solid #D6D6D6;width: 40px;height: 40px}
+.d_calendar_point .d_cal_tip {display: flex;gap: 5px 15px;flex-wrap: wrap;margin-left: auto}
+.d_calendar_point .d_cal_tip ul{display: flex;gap: 10px;padding-top: 10px; flex-wrap: wrap;}
+.d_calendar_point .d_cal_tip ul li{display: flex;align-items: center;gap:5px;font-weight: 500;font-size: 12px;line-height: 16px;color:rgba(0,0,0,.4)}
+.d_calendar_point .d_cal_tip ul li:before{content:''}
+.d_calendar_point .d_cal_tip ul li.holiday:before{display: inline-block;width: 10px;height: 10px;border:1px solid #ddd;background: #f8f8f8;vertical-align: top}
+.d_calendar_point .d_cal_tip ul li.blue:before,
+.d_calendar_point .d_cal_tip ul li.green:before,
+.d_calendar_point .d_cal_tip ul li.red:before,
+.d_calendar_point .d_cal_tip ul li.purple2:before,
+.d_calendar_point .d_cal_tip ul li.orange:before{width: 14px;height: 14px;border-radius: 50%}
+.d_calendar_point .d_cal_tip ul li.blue:before{background: #30A0FF}
+.d_calendar_point .d_cal_tip ul li.green:before{background: #3F8E00}
+.d_calendar_point .d_cal_tip ul li.red:before{background: #9B2C03}
+.d_calendar_point .d_cal_tip ul li.purple2:before{background: #7e2dd0}
+.d_calendar_point .d_cal_tip ul li.orange:before{background: #ec653a}
+.d_calendar_point .days .day:first-child,
+.d_calendar_point .dates .day:nth-child(7n + 1) small{color:#F24B5D}
+.d_calendar_point .days .day:last-child,
+.d_calendar_point .dates .day:nth-child(7n) small{color:#0E77BB}
+.d_calendar_point .d_cal_tip dl {display: flex;align-items: center}
+.d_calendar_point .d_cal_tip dl dt {margin-right: 5px;border-radius: 5px;width: 65px;height: 30px;color: #fff;font-weight: bold;display: flex;justify-content: center;align-items: center}
+.d_calendar_point .d_cal_tip dl dd {font-size: 16px;font-weight: 500;color: #000000}
+.d_calendar_point .d_cal_tip dl:first-child dt {background-color: #31A6FB}
+.d_calendar_point .d_cal_tip dl:last-child dt {background-color: #FF9927}
+.d_calendar_point .head_box{padding-bottom: 10px}
+.d_calendar_point .days {display: grid;grid-template-columns: repeat(7, 1fr)}
+.d_calendar_point .days .day {min-width: 0;padding:10px;font-weight: 600;font-size: 16px;font-weight: bold;color: rgba(0,0,0,.5);text-align: center}
+.d_calendar_point .dates {display: grid;grid-template-columns: repeat(7, 1fr);height: auto;border-left: 1px solid #ddd;border-top: 1px solid #ddd}
+.d_calendar_point .dates .day {display: flex;flex-direction: column;align-items: flex-end;min-width: 0;padding: 10px;text-align: right;color: #000;background-color: #fff;border: 1px solid #ddd;border-top: none;border-left: none;font-size: 18px;height: auto;max-height: 110px;font-weight: 500;cursor: pointer}
+.d_calendar_point .dates .day.holiday{color:#F24B5D;background-color: #ededed !important}
+.d_calendar_point .dates .day.holiday small{color:inherit}
+.d_calendar_point .dates .day > small {display: flex;justify-content: flex-end;align-items: center;border-radius: 50%;width: 26px;height: 26px;font-size: 16px}
+.d_calendar_point .dates .day > div {display: flex;gap: 4px;justify-content: flex-end;width: 100%;padding-top: 5px}
+.d_calendar_point .dates .day span {display: block;overflow: hidden;width: 14px;height: 14px;border-radius: 50%;font-size: 1px;line-height: 0;color:transparent}
+.d_calendar_point .dates .day span.blue {background-color: #30A0FF}
+.d_calendar_point .dates .day span.green {background-color: #3F8E00}
+.d_calendar_point .dates .day span.red {background-color: #9B2C03}
+.d_calendar_point .dates .day span.oran {background-color: #FF9900}
+.d_calendar_point .dates .day span.purple2 {background-color: #7e2dd0}
+.d_calendar_point .dates .day span.orange {background-color: #ec653a}
+.d_calendar_point .dates .day.today > small {flex: none;justify-content: center;background-color: #000;font-weight: bold;font-size: 14px;color: #FFF}
+.d_calendar_point .dates .day.disable {background: #fff !important;color: transparent !important;cursor: default !important}
+.d_calendar_point .dates .day.has {background-color: #FCFAEF}
+
+/* 캘린더 plan 타입 */
+.d_cal_badge {display: inline-flex;padding:3px 10px;border-radius: 5px;color:#fff;font-weight: 700;font-size: 12px;line-height: 16px;;border:1px solid transparent;vertical-align: top;box-sizing: border-box}
+.d_cal_badge.type_round{align-items: center;justify-content: center;width: 20px;height: 20px;padding:0;border-radius: 50%}
+.d_cal_badge.red {background-color: #9B2C03}
+.d_cal_badge.blue {background-color: #3F68B6}
+.d_cal_badge.green {background-color: #3F8E00}
+.d_cal_badge.dark {background-color: #4D4D4D}
+.d_cal_badge.yellow {background-color: #C16F00}
+.d_cal_badge.gray {border-color: #777;background-color: #777;color: #fff}
+.d_cal_badge.purple {background-color: #5100a3}
+.d_cal_badge.purple2 {background-color: #7e2dd0}
+.d_cal_badge.orange {background-color: #ec653a}
+.d_calendar_plan .d_cal_head {display: flex;align-items: center;justify-content: center}
+.d_calendar_plan .d_cal_head a {background-color: #F6F6F6;display: flex;justify-content: center;align-items: center;width: 30px;height: 30px;border: 1px solid #D6D6D6}
+.d_calendar_plan .d_cal_head .tit_month {margin: 0 15px;font-weight: 700;font-size: 22px;line-height: 30px;color: #4F4F4F}
+.d_calendar_plan .d_cal_body {margin-top: 15px;border-top: 2px solid #393939}
+.d_calendar_plan .days {display: grid;grid-template-columns: repeat(7, 1fr);height: 50px}
+.d_calendar_plan .days .day {display: flex;align-items: center;justify-content: center;min-width: 0;font-size: 12px;line-height: 20px;font-weight: 700;color: #000}
+.d_calendar_plan .days .day:first-child {color: #F24B5D}
+.d_calendar_plan .days .day:last-child {color: #0E77BB}
+.d_calendar_plan .dates {display: grid;grid-template-columns: repeat(7, 1fr);border-left: 1px solid #ddd;border-top: 1px solid #ddd}
+.d_calendar_plan .dates .day {display: flex;flex-direction: column;min-width: 0;min-height: 65px;padding: 10px;border: 1px solid #CBCBCB;border-top: none;border-left: none;font-size: 16px;font-weight: 300;color: #000;background-color: #fff;text-align: right;cursor: pointer}
+.d_calendar_plan .dates .day.has {position: relative;background-color: #D5EAF8}
+.d_calendar_plan .dates .day.has:after{position: absolute;top:0;left: 0;right: 0;bottom:0;border: 2px solid #1B9CDC;content:''}
+.d_calendar_plan .dates .day.today > small {display: flex;align-self: flex-end;justify-content: center;align-items: center;width: 26px;height: 26px;border-radius: 50%;font-weight: bold;color: #fff;background-color: #000;transform: translate(0, -3px)}
+.d_calendar_plan .dates .day:nth-child(7n) small {color: #0E77BB}
+.d_calendar_plan .dates .day:nth-child(7n + 1) small {color: #F24B5D}
+.d_calendar_plan .dates .day.holiday{color: #f24b5d;background-color: #ededed !important}
+.d_calendar_plan .dates .day.holiday small{color: inherit}
+.d_calendar_plan .dates .day.prev{background: #EDEDED}
+.d_calendar_plan .dates .day.disable {display: block;overflow: hidden;color: #fff;background: #fff;cursor: default;text-indent: 9999999px}
+.d_calendar_plan .dates .day > div{max-width: 100%}
+.d_calendar_plan .dates .day .plan{display: flex;gap:2px 5px;justify-content: flex-start;position: relative;padding-top: 5px;text-align: left}
+.d_calendar_plan .dates .day .plan .d_cal_badge{flex:none}
+.d_calendar_plan .dates .day .plan .txt_desc{display: none;overflow: hidden;position: relative;min-width:0;white-space: nowrap;text-overflow:ellipsis}
+.d_calendar_plan .dates .day .plan .txt_desc.has_popup:before{position: absolute;bottom:0;left: 0;width: 0;height:1px;background: currentColor;transition: all .3s;content:''}
+.d_calendar_plan .dates .day .plan:hover .txt_desc.has_popup:before{width: 100%}
+.d_calendar_plan .dates .day .tag {display: flex;gap:2px 5px;flex-wrap: wrap;justify-content: flex-end;align-items: center;position: relative;padding-top: 5px;text-align: center}
+.d_calendar_plan .dates .day .tag .d_cal_badge{overflow: hidden;width:22px;height: 22px;padding:0;border-radius: 5px;font-weight: 700;font-size: 1px;line-height: 0;color:transparent;vertical-align: top;box-sizing: border-box}
+.d_calendar_plan .dates .day .tag .d_cal_badge:hover ~ dl {display: block !important}
+.d_calendar_plan .dates .day .tag small {font-weight: 600;font-size: 12px;line-height: 16px;color: #000}
+.d_calendar_plan .dates .day .tag .tooltip_box,
+.d_calendar_plan .dates .day .plan .tooltip_box{--tooltip-top-gap: 5px;position:absolute;overflow:hidden;top:calc(100% + var(--tooltip-top-gap));right:0;z-index: 100;min-width: 95px;margin: 0;padding:10px;border-radius: 5px;font-weight:700;font-size:16px;line-height:19px;color:#fff;background:rgba(13,13,13,.8);white-space: nowrap;opacity: 0;visibility: hidden;transition: all .3s}
+.d_calendar_plan .dates .day .tag .tooltip_box:before,
+.d_calendar_plan .dates .day .plan .tooltip_box:before{position: absolute;top:calc((-1) * var(--tooltip-top-gap));left: 0;right: 0;height: var(--tooltip-top-gap);content:''}
+.d_calendar_plan .dates .day .plan .tooltip_box{left: 0;right: auto}
+.d_calendar_plan .dates .day .tag:hover .tooltip_box,
+.d_calendar_plan .dates .day .plan:hover .tooltip_box{opacity: 1;visibility: visible}
+.d_calendar_plan .dates .day .tag.j_center .tooltip_box,
+.d_calendar_plan .dates .day .plan.j_center .tooltip_box{right: auto;left:50%;transform: translateX(-50%)}
+.d_calendar_plan .dates .day .tag.j_start .tooltip_box,
+.d_calendar_plan .dates .day .plan.j_start .tooltip_box{left: 0;right: auto}
+.d_calendar_plan .d_cal_tip {display: flex;flex-wrap: wrap;gap:5px 10px;align-items: center;justify-content: flex-end;padding-top: 10px}
+.d_calendar_plan .d_cal_tip li {color: #313131;display: flex;gap:5px;align-items: center;font-size: 14px;line-height: 18px;font-weight: 500;white-space: nowrap;width: auto}
+.d_calendar_plan .d_cal_tip span {width: 14px;height: 14px;display: block;border: 2px solid #CBCBCB;background-color: #fff}
+.d_calendar_plan .d_cal_tip li:nth-child(1) span {background-color: #EDEDED;border-color: #CBCBCB}
+.d_calendar_plan .d_cal_tip li:nth-child(3) span {background-color: #D5EAF8;border-color: #1B9CDC}
+.d_calendar_plan .box_plan_tip {display: flex;gap:10px;flex-wrap: wrap;align-items: center;margin-top: 20px;padding: 15px;border: 1px solid #EAEAEA;background-color: #F9F9F9}
+.d_calendar_plan .box_plan_tip > div{display: flex;gap:5px;align-items: center;font-weight: 600;font-size: 12px;line-height: 16px;color:#000}
+.d_calendar_plan .box_plan_tip p{font-weight: 500;font-size: 14px;line-height: 18px;color: #656565}
+.d_calendar_plan .group_tip_add{display: flex;gap:5px;flex-wrap:wrap;align-items: center;position: relative;padding-left: 10px;font-size: 14px;line-height: 18px;color:#313131}
+.d_calendar_plan .group_tip_add:before{position: absolute;top:50%;left: 0;width: 1px;height: 10px;margin-top: -5px;background: #ddd;content:''}
+.d_calendar_plan .group_tip_add .d_cal_badge ~ .d_cal_badge{margin-left: 5px}
+
+.d_wrap_calendar_plan .plan_list {margin-top: 30px}
+.d_wrap_calendar_plan .plan_list > strong{display: block;padding: 15px;border-radius: 5px;font-weight: 800;font-size: 16px;line-height: 20px;color: #000;background: #FAFAFA;text-align: center}
+.d_wrap_calendar_plan .wrap_data{--column2-wid: 41%;margin-top: 10px;border-top: 2px solid #656565}
+.d_wrap_calendar_plan .wrap_data .head_list{display: flex;font-size: 14px;line-height: 18px;color:#232323;text-align: center}
+.d_wrap_calendar_plan .wrap_data .head_list > div{padding:10px 5px;background: #FAFAFA}
+.d_wrap_calendar_plan .wrap_data .head_list > div:first-child{flex:1}
+.d_wrap_calendar_plan .wrap_data .head_list > div + div{width:var(--column2-wid);border-left: 1px solid #ddd}
+.d_wrap_calendar_plan .wrap_data .list_body{display: flex;flex-wrap: wrap;border-bottom: 1px solid #ddd;font-size: 14px;line-height: 18px;color:#464646;text-align: center}
+.d_wrap_calendar_plan .wrap_data .list_body .item_info{display: flex;width: 100%}
+.d_wrap_calendar_plan .wrap_data .list_body dt,
+.d_wrap_calendar_plan .wrap_data .list_body dd{display: flex;align-items: center;justify-content: center;padding:10px 5px;border-top: 1px solid #ddd}
+.d_wrap_calendar_plan .wrap_data .list_body dt{flex:1}
+.d_wrap_calendar_plan .wrap_data .list_body dd{width: var(--column2-wid);border-left: 1px solid #ddd;font-weight: 700}
+.d_wrap_calendar_plan .wrap_data .list_body dd.blue{color:#0080FF}
+.d_wrap_calendar_plan .wrap_data .list_body dd.green{color:#239A00}
+.d_wrap_calendar_plan .wrap_data .list_body dd.black{color:#000}
+.d_wrap_calendar_plan .wrap_data .list_body dt:before,
+.d_wrap_calendar_plan .wrap_data .list_body dd:before{position:absolute;overflow:hidden;clip:rect(0 0 0 0);width:1px;height:1px;margin:-1px;content:attr(data-label)}
+.d_wrap_calendar_plan .plan_list .btn_groups{display: flex;gap:10px;flex-wrap: wrap;padding-top: 20px}
+.d_wrap_calendar_plan .plan_list .btn_groups .btn_reservation{flex:1 1 230px;display: flex;gap:10px;justify-content: center;align-items: center;padding:14px 10px;border-radius: 10px;font-weight: 700;font-size: 18px;line-height: 24px;color:#fff}
+.d_wrap_calendar_plan .plan_list .btn_groups .btn_reservation.blue{background-color: #1941AB}
+.d_wrap_calendar_plan .plan_list .btn_groups .btn_reservation.green{background-color: #239A00}
+.d_wrap_calendar_plan .plan_list .box_etc{padding:15px;margin-top:20px;border-radius: 5px;border:1px solid #ddd;background: #fafafa;text-align: center;word-break: keep-all;word-wrap: break-word}
+.d_wrap_calendar_plan .plan_list .box_etc .btn{background-color: #464646}
+.d_wrap_calendar_plan .plan_list .box_etc p{padding-top:10px;font-size:14px;line-height: 18px;color:#616161}
+
+/* 열린구청장실 오늘의 하루 추가 */
+.d_calendar_plan .dates .day .plan_callist {text-align: left; display: none;}
+.d_calendar_plan .dates .day .d_cal_magnify {font-size: 20px; display: block; text-align: center;}
+.d_calendar_plan .dates .day .d_cal_magnify i {color: #000;}
+.d_calendar_plan .dates .day .plan_callist li a {display: none; flex: 1; white-space: nowrap; text-overflow: ellipsis;overflow: hidden;}
+.d_calendar_plan .dates .day .plan_callist li .tooltip_box {position: absolute; clip: rect(0 0 0 0); width: 1px; height: 1px; margin: -1px; overflow: hidden;}
+.d_calendar_plan .dates .day .plan_callist li:hover .tooltip_box{top:calc(100% + 5px);left:0;z-index: 100;clip:auto;width: auto;height: auto;min-width: 95px;margin: 0;padding:10px;border-radius: 5px;font-weight:700;font-size:16px;line-height:19px;color:#fff;background:rgba(13,13,13,.8)}
+
+/* 통합 캘린더 */
+.d_cal_unite{--list-line-height: 15px;--pc-list-line-height: 18px;--list-bullet-size: 3px}
+.d_cal_unite_head{display: flex;gap:10px;justify-content: center;align-items: center}
+.d_cal_unite_head .tit_cal{font-size: 22px;line-height:30px;color:#000}
+.d_cal_unite_head [class^="btn_"]{display: flex;width:30px;height:30px;border-radius: 50%;border:1px solid #ddd;font-size:16px;color:#656565;background:#fff}
+.d_cal_unite_head [class^="btn_"] i{margin: auto}
+.d_cal_unite_head [class^="btn_"]:hover,
+.d_cal_unite_head [class^="btn_"]:focus-visible{border:1px solid transparent;color:#fff;background:#000}
+.d_cal_unite_head .btn_prev{order:-1}
+.d_cal_unite_body{margin-top: 20px}
+
+/* 통합 캘린더 - 색상 관련 */
+.d_cal_unite_body.sun_c_apply .txt_days:first-child,
+.d_cal_unite_body.sun_c_apply .cal_day:nth-child(7n+1) .num_day{color:#FF4848} /* 일요일 색상 */
+.d_cal_unite_body.sat_c_apply .txt_days:last-child,
+.d_cal_unite_body.sat_c_apply .cal_day:nth-child(7n) .num_day{color:#0080FF} /* 토요일 색상 */
+.d_cal_unite_body .cal_day.readonly{background: #fafafa}  /* 시각적으로만 비활성 */
+.d_cal_unite_body .cal_day.selected{background: #F6FBFF} /* 선택됨 */
+.d_cal_unite_body .cal_day.selected:after{position: absolute;inset: -1px;border:2px solid #0080FF;pointer-events: none;content:''} /* 선택됨 */
+.d_cal_unite_body .cal_month .today .head_day .num_day{background: #000;color:#fff} /* 오늘 */
+.d_cal_unite_body .cal_month .holiday .head_day .num_day,
+.d_cal_unite_body .cal_month .holiday .head_day .txt_day{color:#FF4848} /* 휴일 색상 (숫자만 빨간색) */
+.d_cal_unite_body .contents_day .green{color:#239A00}
+.d_cal_unite_body .contents_day .blue{color:#0080FF}
+.d_cal_unite_body .contents_day .black{color:#000}
+
+/* 통합 캘린더 - 접근성 */
+.d_cal_unite_body .cal_month .today:before{@include blind;content: '오늘'} /* 오늘 */
+.d_cal_unite_body .num_day:before{order:1;position: absolute;left: 100%;margin-left: 5px;white-space: nowrap} /* 요일 */
+.d_cal_unite_body .cal_day:nth-child(7n+1) .num_day:before{content:' 일요일'}
+.d_cal_unite_body .cal_day:nth-child(7n+2) .num_day:before{content:' 월요일'}
+.d_cal_unite_body .cal_day:nth-child(7n+3) .num_day:before{content:' 화요일'}
+.d_cal_unite_body .cal_day:nth-child(7n+4) .num_day:before{content:' 수요일'}
+.d_cal_unite_body .cal_day:nth-child(7n+5) .num_day:before{content:' 목요일'}
+.d_cal_unite_body .cal_day:nth-child(7n+6) .num_day:before{content:' 금요일'}
+.d_cal_unite_body .cal_day:nth-child(7n) .num_day:before{content:' 토요일'}
+.d_cal_unite_body .cal_day.selected .num_day:after{order:2;@include blind;content:' 선택됨'} /* 선택됨 */
+
+/* 통합 캘린더 - 일월화수목금토 */
+.d_cal_unite_body .cal_days{display: none}
+
+/* 통합 캘린더 - 123456789 */
+.d_cal_unite_body .cal_month{display: grid;grid-template-columns: repeat(1, 1fr);align-items: stretch;border-left: 1px solid #ddd;border-top: 1px solid #ddd}
+.d_cal_unite_body .cal_day{position: relative;min-width: 0;max-width: 100%;padding:10px;border-right: 1px solid #ddd;border-bottom:1px solid #ddd;background: var(--cal-bg, #fff);box-sizing: border-box}
+.d_cal_unite_body .cal_day.empty{display: none}
+.d_cal_unite_body .cal_month .today .head_day .num_day:before{color:#656565}
+
+.d_cal_unite_body.day_select .cal_day:not(.empty){cursor: pointer}
+.d_cal_unite_body .head_day{display: flex;overflow: hidden}
+.d_cal_unite_body .num_day{display: inline-flex;justify-content: center;float:right;position: relative;width: 20px;height: 20px;border-radius: 50%;font-size: 14px;line-height: 20px;color:#656565}
+.d_cal_unite_body .txt_day{flex:1;min-width: 0;display: block;overflow: hidden;padding-left:50px;font-size: 13px;line-height: 20px;white-space: nowrap;text-overflow: ellipsis;text-align: right}
+
+/* 통합 캘린더 - 해당 날짜의 컨텐츠 */
+.d_cal_unite_body .contents_day{padding:5px 0}
+.d_cal_unite_body .contents_day .list_txt{padding:10px;background: #f7f7f7}
+.d_cal_unite_body .contents_day .list_txt li{display: -webkit-box;overflow: hidden;position: relative;padding: 0 5px;font-size: 13px;line-height: var(--list-line-height);color:#656565;-webkit-line-clamp: var(--list-line-clamp, 3);-webkit-box-orient: vertical;word-break: keep-all;word-wrap: break-word}
+.d_cal_unite_body .contents_day .list_txt li:before{position: absolute;top:calc(var(--list-line-height) / 2 - var(--list-bullet-size) / 2);left: 0;width: var(--list-bullet-size);height: var(--list-bullet-size);border-radius: 50%;background: currentColor;content:''}
+.d_cal_unite_body .contents_day .list_txt li + li{margin-top: 1px}
+.d_cal_unite_note_info{display: flex;flex-direction: row-reverse;flex-wrap: wrap;align-items: center;row-gap: 10px;padding-top: 20px}
+.d_cal_unite_body .contents_day .list_txt .btn_desc{display: block;margin:8px 0 10px;padding:5px 10px;border-radius: 5px;font-size: 12px;line-height: 16px;color:#fff;background: #000;text-align: center}
+.d_cal_unite_body .contents_day .list_txt li:last-child .btn_desc{margin-bottom: 0}
+
+/* 통합 캘린더 - 범례 */
+.d_cal_unite_note_info .list_unite_note{display: flex;gap:5px 15px;flex-wrap: wrap;padding-left: 10px}
+.d_cal_unite_note_info .list_unite_note li{display: flex;align-items: center;font-size: 14px;line-height:20px;color:#656565;letter-spacing: -0.03em}
+.d_cal_unite_note_info .list_unite_note li:before{width:14px;height:14px;margin-right:5px;box-sizing: border-box;content: ''}
+.d_cal_unite_note_info .list_unite_note li.type1:before{border:1px solid #ddd;background: #FAFAFA}
+.d_cal_unite_note_info .list_unite_note li.type2:before{border:1px solid #ddd;background: #fff}
+.d_cal_unite_note_info .list_unite_note li.type3:before{border:2px solid #0080FF;background: #F6FBFF}
+.d_cal_unite_note_info .txt_info{margin-right: auto;font-size: 14px;line-height: 18px;color:#656565;letter-spacing: -0.03em}
+
+@media
+only screen and (min-width: 768px) {
+	/* 캘린더 point 타입 */
+	.d_calendar_point .head_box strong{font-size: 32px;line-height: 40px}
+  .d_calendar_point .d_cal_tip dl dd{font-size: 18px}
+  .d_calendar_point .dates .day {column-gap: 5px;flex-direction: row;justify-content: flex-end;align-items: center;padding: 15px 15px 15px 15px}
+	.d_calendar_point .dates .day > small{order: 2;width: auto}
+	.d_calendar_point .dates .day.today > small{width: 26px}
+  .d_calendar_point .dates .day > div{order: 1;width: auto;padding-top: 0}
+
+  /* 캘린더 plan 타입 */
+  .d_cal_badge{padding:5px 10px;font-size: 14px}
+  .d_calendar_plan .dates .day .tag .d_cal_badge{flex: none;width: auto;height: auto;padding:2px 5px;font-size: 14px;line-height: 18px;color:#fff;vertical-align: top}
+  .d_calendar_plan .dates .day .tag small{font-size: 14px;line-height: 18px}
+  .d_calendar_plan .dates .day .plan .txt_desc{display: block}
+  .d_calendar_plan .d_cal_tip{padding-top: 20px}
+  .d_calendar_plan .box_plan_tip{gap:10px 20px}
+  .d_calendar_plan .box_plan_tip > div{gap:10px;font-size: 14px;line-height: 20px}
+  .d_wrap_calendar_plan .wrap_data .head_list{font-size: 16px;line-height: 21px}
+  .d_wrap_calendar_plan .wrap_data .head_list > div{padding: 14px 5px}
+
+  /* 통합 캘린더 - 접근성 */
+  .d_cal_unite_body .num_day:before{@include blind;left:auto} /* 요일 */
+  
+  /* 통합 캘린더 - 일월화수목금토 */
+  .d_cal_unite_body .cal_days{display: grid;grid-template-columns: repeat(7, 1fr);border-top: 1px solid #ddd;font-size: 14px;line-height: 35px;color:#656565;background: var(--cal-bg, #fff);text-align: center}
+
+  /* 통합 캘린더 - 123456789 */
+  .d_cal_unite_body .cal_month{grid-template-columns: repeat(7, 1fr)}
+  .d_cal_unite_body .cal_day{padding:2px;aspect-ratio:var(--day-aspect-ratio, 1 / 1)}
+  .d_cal_unite_body .cal_day.empty{display: block}
+  .d_cal_unite_body .head_day{display: block}
+  .d_cal_unite_body .txt_day{padding:0 5px;text-align: left}
+}
+
+@media
+only screen and (min-width:1024px){
+  .d_box_calendar{display:flex}
+
+
+  .d_calendar{padding:30px}
+  .d_calendar .head_box{margin-bottom: 30px}
+  .d_calendar .head_box a{width: 40px;height: 40px}
+  .d_calendar .head_box .tit_month{margin:0 30px;font-size: 30px;line-height: 36px}
+  .d_calendar .days .day{height: 70px;font-size: 16px;line-height: 20px}
+  .d_calendar .dates .day{min-height: 80px}
+  .d_calendar .d_cal_tip li{font-size: 16px;line-height: 20px}
+  .d_calendar .d_cal_body{margin-bottom: 30px;border-top-width:4px}
+
+
+
+
+
+
+
+
+
+	/* 캘린더 point 타입 */
+	.d_calendar_point .dates .day{padding: 10px}
+	.d_calendar_point .dates .day span{width: 15px;height: 15px}
+	.d_calendar_point .d_cal_tip ul{gap:10px 20px;padding-top: 15px}
+	.d_calendar_point .d_cal_tip ul li{font-size: 16px;line-height: 20px}
+	.d_calendar_point .d_cal_tip ul li:nth-child(2):before{width: 15px;height: 15px}
+  
+  /* 캘린더 plan 타입 */
+  .d_wrap_calendar_plan{display: flex;column-gap: 50px}
+  .d_calendar_plan .d_cal_head a{width: 40px;height: 40px}
+  .d_calendar_plan .d_cal_head .tit_month{margin:0 30px;font-size: 30px;line-height: 36px}
+  .d_calendar_plan {flex:1}
+  .d_calendar_plan .days{height: 70px}
+  .d_calendar_plan .days .day{font-size: 16px}
+  .d_calendar_plan .dates .day{min-height: 80px}
+  .d_calendar_plan .dates .day .tag .d_cal_badge{padding:3px 10px}
+  .d_calendar_plan .dates .day .tag small{font-size: 16px;line-height: 22px}
+  .d_calendar_plan .dates .day .tag:hover .tooltip_box,
+  .d_calendar_plan .dates .day .plan:hover .tooltip_box{padding:13px 20px}
+  .d_calendar_plan .d_cal_tip{gap: 5px 15px}
+  .d_calendar_plan .d_cal_tip li{font-size: 16px;line-height: 20px}
+  .d_calendar_plan .box_plan_tip{margin-top: 30px}
+  .d_calendar_plan .group_tip_add{padding-left: 15px}
+  .d_calendar_plan .group_tip_add .d_cal_badge ~ .d_cal_badge{margin-left: 10px}
+
+  .d_wrap_calendar_plan .wrap_data{margin-top: 20px}
+  .d_wrap_calendar_plan .wrap_data .head_list > div{padding: 18px 5px}
+  .d_wrap_calendar_plan .wrap_data .inner_data{overflow: auto;max-height: 450px}
+  .d_wrap_calendar_plan .wrap_data .list_body{font-size: 16px;line-height: 21px}
+  .d_wrap_calendar_plan .wrap_data .list_body dt, .d_wrap_calendar_plan .wrap_data .list_body dd{padding:14px 5px}
+  .d_wrap_calendar_plan .plan_list{flex:0 0 310px;margin-top: 0;padding-top: 50px}
+  .d_wrap_calendar_plan .plan_list > strong{padding: 17px 15px;border-radius: 10px;font-size: 20px;line-height: 26px}
+  .d_wrap_calendar_plan .plan_list .btn_groups .btn_reservation{padding:18px 10px;font-size: 20px}
+  .d_wrap_calendar_plan .plan_list .box_etc{padding:20px;margin-top:20px}
+
+  /* 열린구청장실 오늘의 하루 추가 */
+  .d_calendar_plan .dates .day .plan_callist {display: block;}
+  .d_calendar_plan .dates .day .d_cal_magnify {display: none;}
+  .d_calendar_plan .dates .day .plan_callist li a {display: block;}
+  .d_calendar_plan .dates .day .plan_callist li:hover .tooltip_box {padding: 13px 20px; white-space: nowrap;}
+
+  /* 통합 캘린더 - 범례 */
+  .d_cal_unite_note_info .list_unite_note{column-gap: 20px}
+  .d_cal_unite_note_info .list_unite_note li{font-size: 16px}
+  .d_cal_unite_note_info .list_unite_note li:before{width: 16px;height: 16px}
+  .d_cal_unite_note_info .txt_info{font-size: 16px}
+  /* 통합 캘린더 - 일월화수목금토 */
+  .d_cal_unite_body .cal_days{font-weight: 600;font-size: 16px;line-height: 46px}
+  /* 통합 캘린더 - 123456789 */
+  .d_cal_unite_body .cal_month .txt_day{padding:0 5px}
+  .d_cal_unite_body .txt_day{font-size: 14px}
+  /* 통합 캘린더 - 해당 날짜의 컨텐츠 */
+  .d_cal_unite_body .contents_day{padding:5px 5px 10px}
+  .d_cal_unite_body .contents_day .list_txt li{padding-left: 7px;font-size: 14px;line-height: var(--pc-list-line-height)}
+}
+
+@media
+only screen and (min-width:1440px){
+  /* 캘린더 plan 타입 */
+  .d_wrap_calendar_plan .dates .day{min-height: 95px}
+}

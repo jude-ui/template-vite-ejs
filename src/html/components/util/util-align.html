@@ -1,0 +1,72 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-align';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.a_start</td><td>align-items: flex-start</td></tr>
+    <tr><td>.a_end</td><td>align-items: flex-end</td></tr>
+    <tr><td>.a_end_safe</td><td>align-items: safe flex-end</td></tr>
+    <tr><td>.a_center</td><td>align-items: center</td></tr>
+    <tr><td>.a_center_safe</td><td>align-items: safe center</td></tr>
+    <tr><td>.a_baseline</td><td>align-items: baseline</td></tr>
+    <tr><td>.a_stretch</td><td>align-items: stretch</td></tr>
+
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.a_c_normal</td><td>align-content: normal</td></tr>
+    <tr><td>.a_c_center</td><td>align-content: center</td></tr>
+    <tr><td>.a_c_start</td><td>align-content: flex-start</td></tr>
+    <tr><td>.a_c_end</td><td>align-content: flex-end</td></tr>
+    <tr><td>.a_c_between</td><td>align-content: space-between</td></tr>
+    <tr><td>.a_c_around</td><td>align-content: space-around</td></tr>
+    <tr><td>.a_c_evenly</td><td>align-content: space-evenly</td></tr>
+    <tr><td>.a_c_baseline</td><td>align-content: baseline</td></tr>
+    <tr><td>.a_c_stretch</td><td>align-content: stretch</td></tr>
+
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.a_s_auto</td><td>align-self: auto</td></tr>
+    <tr><td>.a_s_start</td><td>align-self: flex-start</td></tr>
+    <tr><td>.a_s_end</td><td>align-self: flex-end</td></tr>
+    <tr><td>.a_s_end_safe</td><td>align-self: safe flex-end</td></tr>
+    <tr><td>.a_s_center</td><td>align-self: center</td></tr>
+    <tr><td>.a_s_center_safe</td><td>align-self: safe center</td></tr>
+    <tr><td>.a_s_stretch</td><td>align-self: stretch</td></tr>
+    <tr><td>.a_s_baseline</td><td>align-self: baseline</td></tr>
+  </tbody>
+</table>
+
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

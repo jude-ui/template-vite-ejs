@@ -1,0 +1,37 @@
+.test_scss{
+  background: url(../../../images/components/ico_share_band.png);
+  width: 40px;height: 40px;background-size: cover;
+}
+.d_item_choice{
+  --opposite-padding:0;
+  --ico-space:10px;
+  --font-size: 16px;
+  --line-height: 19px;
+  --font-color: var(--d-color-primary-100);
+  --min-height: 45px;
+  --ico-size: 24px;
+  --ico-top: 0;
+  --ico-color: inherit;
+  --ico-margin: 10px;
+  position: relative;display: inline-flex;vertical-align: top;
+}
+.d_item_choice input{position: absolute;top: 0;left: 0;z-index: -1;width: 100%;height: 100%;margin: 0;padding: 0;border: 0;opacity: 0.001}
+.d_item_choice input:checked + label{color: var(--font-color);font-weight: 500}
+.d_item_choice input:focus-visible + label{outline:#265DC5 auto 1px;outline-offset: -1px}
+.d_item_choice label{display: inline-flex;align-items: center;flex-wrap: wrap;position: relative;min-height: var(--min-height);padding: 0 var(--opposite-padding) 0 calc(var(--ico-space) + var(--ico-size));font-size: var(--font-size);line-height: var(--line-height);color: #232323;vertical-align: top;box-sizing: border-box;cursor: pointer}
+.d_item_choice label .d_ico_choice, .d_item_choice label i{position: absolute;top:50%;left:0;transform: translateY(-50%)}
+.d_item_choice label .d_ico_choice{width: var(--ico-size);height: var(--ico-size);background-position: 0 0;background-repeat: no-repeat;background-size: cover}
+.d_item_choice label i{width: auto;height: auto;font-size: var(--ico-size)}
+.d_item_choice.top label{align-items: flex-start}
+.d_item_choice.top .d_ico_choice, .d_item_choice.top i{top: var(--ico-top);transform: translateY(0)}
+.d_item_choice.only .d_ico_choice, .d_item_choice.only i{left: 50%;transform: translate(-50%, -50%)}
+.d_item_choice.only label{padding:0 calc(var(--ico-size) / 2 + var(--ico-margin)) 0 calc(var(--ico-size) / 2 + var(--ico-margin))}
+.d_item_choice.right label{padding: 0 calc(var(--ico-space) + var(--ico-size)) 0 var(--opposite-padding)}
+.d_item_choice.right label .d_ico_choice, .d_item_choice.right label i{left: auto;right: 0}
+.d_item_choice.check label .d_ico_choice{background-image: url(../../../images/components/ico_check.png)}
+.d_item_choice.check input:checked + label .d_ico_choice{background-image: url(../../../images/components/ico_check_on.png)}
+.d_item_choice.check input:checked + label i{font-weight: 900;color: var(--ico-color)}
+.d_item_choice.check input:checked + label i:before{content: '\f14a'}
+.d_item_choice input:disabled + label{opacity: .6;filter:grayscale(1);cursor: default;pointer-events: none}
+.d_item_choice.error .d_ico_choice, .d_item_choice.error i{outline: 2px solid var(--d-color-danger-100);outline-offset: 1px}
+.d_item_choice.error:after{position:absolute;clip:rect(0 0 0 0);overflow:hidden;width:1px;height:1px;margin:-1px;content:attr(data-err-msg)}

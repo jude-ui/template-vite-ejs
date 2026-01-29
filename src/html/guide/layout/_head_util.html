@@ -1,0 +1,18 @@
+<%
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const menuName = locals.menuName || '';
+  const fileName = 'util-' + menuName;
+%>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/util/util-display.html">유틸리티</a></li>
+  <li><a href="<%= _src %>html/components/util/<%= fileName %>.html"><%= menuName %></a></li>
+</ul>
+<h2 class="g-tit">유틸리티 클래스</h2>
+<p class="g-desc">
+  유틸리티 클래스는 단독으로 지정 가능한 css 개별 스타일 클래스 입니다.<br>
+  반복적으로 쓰이는 공통된 UI 요소에는 사용을 지양합니다. (시간이 흐를수록 공통 UI에 대한 유지보수가 점점 어려워집니다.)<br>
+</p>
+<p class="g-desc d_color_red">※ 유틸리티 클래스는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>

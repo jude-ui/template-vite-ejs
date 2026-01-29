@@ -1,0 +1,66 @@
+@use '../common/variable' as *;
+.d_align_wrap .d_list + .d_list{padding-top: 0}
+
+.d_list{
+  --point-color: var(--d-color-blue-100);
+  --font-size: 12px;
+  --line-height: 18px;
+  --gap: 2px;
+  --list-gap: 2px;
+  display: flex;flex-direction: column;gap:var(--gap)
+}
+.d_list > li{position: relative;font-size: var(--font-size);line-height: var(--line-height);color: #575757}
+.d_list > li > .d_list{padding-top: var(--list-gap)}
+
+ol.d_list > li{padding-left: 20px} /* ol li */
+ol.d_list > li > .num{position: absolute;top:0;left: 0}
+ul.d_list > li{padding-left: 14px} /* ul li */
+
+ul.d_list[class*="type"] > li:before{position: absolute;top:calc(var(--line-height) / 2);left: 0;width: 6px;height: 6px;transform: translateY(-50%);box-sizing:border-box;content:''} /* 블릿 아이콘 공통 */
+
+/* 모양 */
+ul.d_list.type1 > li:before, ul.d_list.type2 > li:before, ul.d_list.type3 > li:before{border-radius: 50%} /* 꽉찬 둥근원 */
+ul.d_list.type4 > li:before, ul.d_list.type5 > li:before, ul.d_list.type6 > li:before{width: 6px;height: 2px} /* - 대쉬 */
+ul.d_list.type7 > li:before, ul.d_list.type8 > li:before, ul.d_list.type9 > li:before{border:1px solid;border-radius: 50%} /* 빈 둥근원 */
+ul.d_list.type13 > li:before, ul.d_list.type14 > li:before, ul.d_list.type15 > li:before{border:1px solid} /* 빈 네모 */
+
+/* 색상 */
+/* 꽉찬 둥근원 */
+ul.d_list.type1 > li:before{background-color: var(--point-color)}
+ul.d_list.type2 > li:before{background-color: var(--d-color-black-100)}
+ul.d_list.type3 > li:before{background-color: #BEBEBE}
+
+/* - 대쉬 */
+ul.d_list.type4 > li:before{background-color: var(--point-color)}
+ul.d_list.type5 > li:before{background-color: var(--d-color-black-100)}
+ul.d_list.type6 > li:before{background-color: #BEBEBE}
+
+/* 빈 둥근원 */
+ul.d_list.type7 > li:before{border-color: var(--point-color)}
+ul.d_list.type8 > li:before{border-color: var(--d-color-black-100)}
+ul.d_list.type9 > li:before{border-color: #BEBEBE}
+
+/* 꽉찬 네모 */
+ul.d_list.type10 > li:before{background-color: var(--point-color)}
+ul.d_list.type11 > li:before{background-color: var(--d-color-black-100)}
+ul.d_list.type12 > li:before{background-color: #BEBEBE}
+
+/* 빈 네모 */
+ul.d_list.type13 > li:before{border-color: var(--point-color)}
+ul.d_list.type14 > li:before{border-color: var(--d-color-black-100)}
+ul.d_list.type15 > li:before{border-color: #BEBEBE}
+
+@media all and (min-width: $breakpoint-pc){
+  .d_list{
+    --1024-font-size: 14px;
+    --1024-line-height: 24px;
+    --1024-gap: 4px;
+    --1024-list-gap: 4px;
+    gap:var(--gap, var(--1024-gap))
+  }
+  .d_list > li{font-size: var(--1024-font-size);line-height: var(--1024-line-height)}
+  .d_list > li > .d_list{padding-top: var(--list-gap, var(--1024-list-gap))}
+  ol.d_list > li{padding-left: 24px} /* ol li */
+  ul.d_list > li{padding-left: 16px} /* ul li */
+  ul.d_list[class*="type"] > li:before{top:calc(var(--1024-line-height) / 2)}
+}

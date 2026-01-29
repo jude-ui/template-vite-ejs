@@ -1,0 +1,441 @@
+<%_
+  const depth = 1;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'font-and-icon', // 파일명 입력
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/guide/font-and-icon.html">폰트와 아이콘</a></li>
+</ul>
+
+<h2 class="g-tit">폰트와 아이콘</h2>
+
+<strong class="g-tit2">폰트</strong>
+<p class="g-desc">
+  폰트는 정보를 전달하고 동신대학교만의 일관된 경험을 제공하는 중요한 요소입니다.
+</p>
+
+<strong class="g-tit3 d_color_blue">Pretendard</strong>
+<p class="g-desc">
+  - 윈도우와 맥 운영체제에 상관없이 동일한 폰트 렌더링을 위하여 프로젝트 기본 폰트는 프리텐다드 폰트를 사용합니다.<br>
+  - 화면의 로딩과 용량을 고려하여, 폰트 굵기는 <strong>최대 3개</strong>(Regular, Bold, ExtraBold)로 <strong>권장</strong>합니다.
+</p>
+
+<div class="g-box-guide bg mt20">
+  <div class="d_align_wrap gap_10">
+    <div class="d_color_blue fs-22 fw700"><i class="fa-brands fa-windows"></i> Windows</div>
+    <div class="fs-22 fw700"><i class="fa-brands fa-apple"></i> Mac</div>
+  </div>
+  <div class="d_align_wrap gap_50">
+    <div>
+      <div class="fw700 fs-18 mt10">프리텐다드</div>
+      <img src="../../images/guide/img_pretendard.svg" class="mt10" alt="">
+    </div>
+  </div>
+</div>
+
+<strong class="g-tit3 d_color_blue">기본 텍스트</strong>
+<p class="g-desc">
+  페이지 기본 스타일을 정의합니다. 홈페이지내에 특별한 경우를 제외하고 모든 텍스트는 이 스타일로 작성합니다.<br>
+  추후 퍼블리싱 후 브라우저에서 확인 후 수정이 있을 수 있습니다.
+</p>
+
+<div class="g-box-guide mt20">
+  <p class="g-desc">브라우저 너비 <span class="fw700">1024px 미만</span> 페이지 기본 스타일 / Pretendard / Regular / 14px / 행간 19px / #575757</p>
+  <p class="g-desc">브라우저 너비 <span class="fw700">1024px 이상</span> 페이지 기본 스타일 / Pretendard / Regular / 16px / 행간 24px / #575757</p>
+</div>
+
+
+
+
+<strong class="g-tit2">아이콘</strong>
+<strong class="g-tit3 d_color_blue">폰트어썸 프로버전 사용</strong>
+<p class="g-desc">
+  아이콘은 <strong class="d_color_black">fontawesome-pro-6.7.2-pro</strong> 버전을 사용합니다.
+</p>
+<div class="d_align_wrap reverse gap_20 fs-36 pt20">
+  <div class="d_align_wrap gap_20 fs-30">
+    <i class="fa-solid fa-circle-user"></i>
+    <i class="fa-solid fa-file"></i>
+    <i class="fa-solid fa-image"></i>
+    <i class="fa-solid fa-calendar"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-circle-xmark"></i>
+    <i class="fa-solid fa-clipboard"></i>
+    <i class="fa-solid fa-copy"></i>
+    <i class="fa-solid fa-clone"></i>
+    <i class="fa-solid fa-circle"></i>
+    <i class="fa-solid fa-circle-check"></i>
+    <i class="fa-solid fa-square"></i>
+    <i class="fa-solid fa-square-check"></i>
+    <i class="fa-solid fa-copyright"></i>
+    <i class="fa-solid fa-map"></i>
+    <i class="fa-solid fa-trash-can"></i>
+  </div>
+  <div class="d_align_wrap gap_20 fs-30">
+    <i class="fa-solid fa-angle-left"></i>
+    <i class="fa-solid fa-angles-left"></i>
+    <i class="fa-solid fa-arrow-left"></i>
+    <i class="fa-solid fa-plus"></i>
+    <i class="fa-solid fa-minus"></i>
+    <i class="fa-solid fa-user"></i>
+    <i class="fa-solid fa-circle-user"></i>
+    <i class="fa-solid fa-file"></i>
+    <i class="fa-solid fa-calendar"></i>
+    <i class="fa-solid fa-bars"></i>
+    <i class="fa-solid fa-xmark"></i>
+    <i class="fa-solid fa-circle-xmark"></i>
+    <i class="fa-solid fa-square-xmark"></i>
+    <i class="fa-solid fa-circle-info"></i>
+    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-pen"></i>
+    <i class="fa-solid fa-link"></i>
+    <i class="fa-solid fa-list"></i>
+    <i class="fa-solid fa-phone"></i>
+    <i class="fa-solid fa-envelope"></i>
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <i class="fa-solid fa-location-dot"></i>
+    <i class="fa-solid fa-globe"></i>
+  </div>
+  <div class="d_align_wrap gap_20 fs-30">
+    <i class="fa-solid fa-address-card"></i>
+    <i class="fa-solid fa-arrow-left"></i>
+    <i class="fa-solid fa-anchor-circle-check"></i>
+    <i class="fa-solid fa-angles-down"></i>
+    <i class="fa-solid fa-align-justify"></i>
+    <i class="fa-solid fa-arrow-down-short-wide"></i>
+    <i class="fa-solid fa-arrow-down-1-9"></i>
+    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    <i class="fa-solid fa-desktop"></i>
+    <i class="fa-solid fa-envelope"></i>
+    <i class="fa-solid fa-earth-asia"></i>
+    <i class="fa-solid fa-house-user"></i>
+    <i class="fa-solid fa-gear"></i>
+    <i class="fa-solid fa-folder-tree"></i>
+    <i class="fa-solid fa-folder-open"></i>
+    <i class="fa-solid fa-truck-droplet"></i>
+    <i class="fa-solid fa-house"></i>
+    <i class="fa-solid fa-map-location-dot"></i>
+  </div>
+  <div class="d_align_wrap gap_20 fs-30">
+    <i class="fa-brands fa-windows"></i>
+    <i class="fa-brands fa-apple"></i>
+    <i class="fa-brands fa-facebook"></i>
+    <i class="fa-brands fa-instagram"></i>
+    <i class="fa-brands fa-x-twitter"></i>
+    <i class="fa-brands fa-youtube"></i>
+    <i class="fa-brands fa-vimeo"></i>
+    <i class="fa-brands fa-dropbox"></i>
+    <i class="fa-brands fa-figma"></i>
+    <i class="fa-brands fa-meta"></i>
+    <i class="fa-brands fa-linkedin"></i>
+    <i class="fa-brands fa-github"></i>
+    <i class="fa-brands fa-git-alt"></i>
+    <i class="fa-brands fa-node"></i>
+    <i class="fa-brands fa-amazon"></i>
+    <i class="fa-brands fa-html5"></i>
+    <i class="fa-brands fa-css3-alt"></i>
+    <i class="fa-brands fa-js"></i>
+    <i class="fa-brands fa-brave"></i>
+    <i class="fa-brands fa-chrome"></i>
+    <i class="fa-brands fa-safari"></i>
+    <i class="fa-brands fa-edge"></i>
+    <i class="fa-brands fa-firefox"></i>
+    <i class="fa-brands fa-bootstrap"></i>
+  </div>
+</div>
+<ul class="d_list type2 pt20">
+  <li>
+    <span class="fw700 g-link-color">폰트어썸 6.7.2 프로 버전</span> 기준<br>
+    <a href="https://fontawesome.com/search?o=r&ip=classic" target="_blank" class="g-link">클래식 (solid, regular, light, thin) 13,292종</a>,<br>
+    <a href="https://fontawesome.com/search?o=r&ip=duotone" target="_blank" class="g-link">Duotone (solid, regular, light, thin) 13,292종</a>,<br>
+    <a href="https://fontawesome.com/search?o=r&ip=sharp" target="_blank" class="g-link">Sharp (solid, regular, light, thin) 13,292종</a>,<br>
+    <a href="https://fontawesome.com/search?o=r&ip=sharp-duotone" target="_blank" class="g-link">Sharp Duotone (solid, regular, light, thin) 13,292종</a>,<br>
+    <a href="https://fontawesome.com/search?o=r&ip=brands" target="_blank" class="g-link">brands 495종</a>의 폰트 사용 가능 합니다.
+  </li>
+  <li>color 값으로 색상 조정</li>
+  <li>font-size 값으로 크기 조정</li>
+</ul>
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 이밖의 아이콘들은 폰트어썸 사이트에서 검색 - https://fontawesome.com/search?o=r&ic=free&ip=brands%2Cclassic -->
+    
+    <i class="fa-solid fa-circle-user"></i>
+    <i class="fa-solid fa-file"></i>
+    <i class="fa-solid fa-image"></i>
+    <i class="fa-solid fa-calendar"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-circle-xmark"></i>
+    <i class="fa-solid fa-clipboard"></i>
+    <i class="fa-solid fa-copy"></i>
+    <i class="fa-solid fa-clone"></i>
+    <i class="fa-solid fa-circle"></i>
+    <i class="fa-solid fa-circle-check"></i>
+    <i class="fa-solid fa-square"></i>
+    <i class="fa-solid fa-square-check"></i>
+    <i class="fa-solid fa-copyright"></i>
+    <i class="fa-solid fa-map"></i>
+    <i class="fa-solid fa-trash-can"></i>
+  
+    <i class="fa-solid fa-angle-left"></i>
+    <i class="fa-solid fa-angles-left"></i>
+    <i class="fa-solid fa-arrow-left"></i>
+    <i class="fa-solid fa-plus"></i>
+    <i class="fa-solid fa-minus"></i>
+    <i class="fa-solid fa-user"></i>
+    <i class="fa-solid fa-circle-user"></i>
+    <i class="fa-solid fa-file"></i>
+    <i class="fa-solid fa-calendar"></i>
+    <i class="fa-solid fa-bars"></i>
+    <i class="fa-solid fa-xmark"></i>
+    <i class="fa-solid fa-circle-xmark"></i>
+    <i class="fa-solid fa-square-xmark"></i>
+    <i class="fa-solid fa-circle-info"></i>
+    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-pen"></i>
+    <i class="fa-solid fa-link"></i>
+    <i class="fa-solid fa-list"></i>
+    <i class="fa-solid fa-phone"></i>
+    <i class="fa-solid fa-envelope"></i>
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <i class="fa-solid fa-location-dot"></i>
+    <i class="fa-solid fa-globe"></i>
+
+    <i class="fa-solid fa-address-card"></i>
+    <i class="fa-solid fa-arrow-left"></i>
+    <i class="fa-solid fa-anchor-circle-check"></i>
+    <i class="fa-solid fa-angles-down"></i>
+    <i class="fa-solid fa-align-justify"></i>
+    <i class="fa-solid fa-arrow-down-short-wide"></i>
+    <i class="fa-solid fa-arrow-down-1-9"></i>
+    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    <i class="fa-solid fa-desktop"></i>
+    <i class="fa-solid fa-envelope"></i>
+    <i class="fa-solid fa-earth-asia"></i>
+    <i class="fa-solid fa-house-user"></i>
+    <i class="fa-solid fa-gear"></i>
+    <i class="fa-solid fa-folder-tree"></i>
+    <i class="fa-solid fa-folder-open"></i>
+    <i class="fa-solid fa-truck-droplet"></i>
+    <i class="fa-solid fa-house"></i>
+    <i class="fa-solid fa-map-location-dot"></i>
+
+    <i class="fa-brands fa-windows"></i>
+    <i class="fa-brands fa-apple"></i>
+    <i class="fa-brands fa-facebook"></i>
+    <i class="fa-brands fa-instagram"></i>
+    <i class="fa-brands fa-x-twitter"></i>
+    <i class="fa-brands fa-youtube"></i>
+    <i class="fa-brands fa-vimeo"></i>
+    <i class="fa-brands fa-dropbox"></i>
+    <i class="fa-brands fa-figma"></i>
+    <i class="fa-brands fa-meta"></i>
+    <i class="fa-brands fa-linkedin"></i>
+    <i class="fa-brands fa-github"></i>
+    <i class="fa-brands fa-git-alt"></i>
+    <i class="fa-brands fa-node"></i>
+    <i class="fa-brands fa-amazon"></i>
+    <i class="fa-brands fa-html5"></i>
+    <i class="fa-brands fa-css3-alt"></i>
+    <i class="fa-brands fa-js"></i>
+    <i class="fa-brands fa-brave"></i>
+    <i class="fa-brands fa-chrome"></i>
+    <i class="fa-brands fa-safari"></i>
+    <i class="fa-brands fa-edge"></i>
+    <i class="fa-brands fa-firefox"></i>
+    <i class="fa-brands fa-bootstrap"></i>
+  </code></pre>
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">크기</strong>
+<div class="d_align_wrap reverse gap_10 fs-16">
+  <div><i class="fa-solid fa-house fa-2xs"></i> <span class="ml10 fw700 d_color_red">.fa-2xs</span> (16px 기준 : 10px)</div>
+  <div><i class="fa-solid fa-house fa-xs"></i> <span class="ml10 fw700 d_color_red">.fa-xs</span> (16px 기준 : 12px)</div>
+  <div><i class="fa-solid fa-house fa-sm"></i> <span class="ml10 fw700 d_color_red">.fa-sm</span> (16px 기준 : 14px)</div>
+  <div><i class="fa-solid fa-house"></i> 16px 기준</div>
+  <div><i class="fa-solid fa-house fa-lg"></i> <span class="ml10 fw700 d_color_red">.fa-lg</span> (16px 기준 : 20px)</div>
+  <div><i class="fa-solid fa-house fa-xl"></i> <span class="ml10 fw700 d_color_red">.fa-xl</span> (16px 기준 : 24px)</div>
+  <div><i class="fa-solid fa-house fa-2xl"></i> <span class="ml10 fw700 d_color_red">.fa-2xl</span> (16px 기준 : 32px)</div>
+</div>
+<ul class="d_list type2 pt20">
+  <li>기본 아이콘의 사이즈가 16px 기준일 경우 <span class="d_color_red">위와 같은 비율로</span> 작아지거나 커집니다.</li>
+</ul>
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <i class="fa-solid fa-house fa-2xs"></i>
+    <i class="fa-solid fa-house fa-xs"></i>
+    <i class="fa-solid fa-house fa-sm"></i>
+    <i class="fa-solid fa-house"></i>
+    <i class="fa-solid fa-house fa-lg"></i>
+    <i class="fa-solid fa-house fa-xl"></i>
+    <i class="fa-solid fa-house fa-2xl"></i>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">크기(배수)</strong>
+<div class="d_align_wrap gap_10 fs-16">
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house"></i> 기본값
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-2x"></i>
+    <span class="fw700 d_color_red">.fa-2x<span class="block fw400 d_color_black tc">(2배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-3x"></i>
+    <span class="fw700 d_color_red">.fa-3x<span class="block fw400 d_color_black tc">(3배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-4x"></i>
+    <span class="fw700 d_color_red">.fa-4x<span class="block fw400 d_color_black tc">(4배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-5x"></i>
+    <span class="fw700 d_color_red">.fa-5x<span class="block fw400 d_color_black tc">(5배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-6x"></i>
+    <span class="fw700 d_color_red">.fa-6x<span class="block fw400 d_color_black tc">(6배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-7x"></i>
+    <span class="fw700 d_color_red">.fa-7x<span class="block fw400 d_color_black tc">(7배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-8x"></i>
+    <span class="fw700 d_color_red">.fa-8x<span class="block fw400 d_color_black tc">(8배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-9x"></i>
+    <span class="fw700 d_color_red">.fa-9x<span class="block fw400 d_color_black tc">(9배)</span></span>
+  </div>
+  <div class="d_align_wrap gap_5 reverse a_center">
+    <i class="fa-solid fa-house fa-10x"></i>
+    <span class="fw700 d_color_red">.fa-10x<span class="block fw400 d_color_black tc">(10배)</span></span>
+  </div>
+</div>
+<ul class="d_list type2 pt20">
+  <li>기본 아이콘 크기에서 <span class="d_color_red">배수 기준</span>으로 크기 조정 가능 합니다.</li>
+</ul>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <i class="fa-solid fa-house fa-2x"></i>
+    <i class="fa-solid fa-house fa-3x"></i>
+    <i class="fa-solid fa-house fa-4x"></i>
+    <i class="fa-solid fa-house fa-5x"></i>
+    <i class="fa-solid fa-house fa-6x"></i>
+    <i class="fa-solid fa-house fa-7x"></i>
+    <i class="fa-solid fa-house fa-8x"></i>
+    <i class="fa-solid fa-house fa-9x"></i>
+    <i class="fa-solid fa-house fa-10x"></i>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">고정폭 너비</strong>
+<div class="align_wrap reverse gap_10" style="font-size: 2rem">
+  <div><i class="fa-fw fa-solid fa-skating" style="background:DodgerBlue"></i> Skating</div>
+  <div><i class="fa-fw fa-solid fa-skiing" style="background:SkyBlue"></i> Skiing</div>
+  <div><i class="fa-fw fa-solid fa-skiing-nordic" style="background:DodgerBlue"></i> Nordic Skiing</div>
+  <div><i class="fa-fw fa-solid fa-snowboarding" style="background:SkyBlue"></i> Snowboarding</div>
+  <div><i class="fa-fw fa-solid fa-snowplow" style="background:DodgerBlue"></i> Snowplow</div>
+</div>
+<ul class="d_list type2 pt20">
+  <li><span class="fw700 d_color_red">.fa-fw</span> 클래스 추가하면 너비는 아이콘 높이의 1.25배로 고정폭으로 설정 됩니다.</li>
+</ul>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <i class="fa-fw fa-solid fa-skating"></i> Skating
+    <i class="fa-fw fa-solid fa-skiing"></i> Skiing
+    <i class="fa-fw fa-solid fa-skiing-nordic"></i> Nordic Skiing
+    <i class="fa-fw fa-solid fa-snowboarding"></i> Snowboarding
+    <i class="fa-fw fa-solid fa-snowplow"></i> Snowplow
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">회전</strong>
+<div class="d_align_wrap gap_20">
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding"></i>
+    기본
+  </div>
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding fa-rotate-90"></i>
+    <span class="fw700 d_color_red">.fa-rotate-90</span>
+  </div>
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding fa-rotate-180"></i>
+    <span class="fw700 d_color_red">.fa-rotate-180</span>
+  </div>
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding fa-rotate-270"></i>
+    <span class="fw700 d_color_red">.fa-rotate-270</span>
+  </div>
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding fa-flip-horizontal"></i>
+    <span class="fw700 d_color_red">.fa-flip-horizontal <span class="fw400 d_color_black">(좌우반전)</span></span>
+  </div>
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding fa-flip-vertical"></i>
+    <span class="fw700 d_color_red">.fa-flip-vertical <span class="fw400 d_color_black">(상하반전)</span></span>
+  </div>
+  <div class="d_align_wrap reverse gap_5 a_center">
+    <i class="fa-3x fa-solid fa-snowboarding fa-flip-both"></i>
+    <span class="fw700 d_color_red">.fa-flip-both <span class="fw400 d_color_black">(상하좌우 모두반전)</span></span>
+  </div>
+</div>
+<ul class="d_list type2 pt20">
+  <li>클래스를 추가하여 아이콘 회전 가능 합니다.</li>
+</ul>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <i class="fa-solid fa-snowboarding"></i>
+    <i class="fa-solid fa-snowboarding fa-rotate-90"></i>
+    <i class="fa-solid fa-snowboarding fa-rotate-180"></i>
+    <i class="fa-solid fa-snowboarding fa-rotate-270"></i>
+    <i class="fa-solid fa-snowboarding fa-flip-horizontal"></i><!-- 좌우반전 -->
+    <i class="fa-solid fa-snowboarding fa-flip-vertical"></i><!-- 상하반전 -->
+    <i class="fa-solid fa-snowboarding fa-flip-both"></i><!-- 상하좌우 모두반전 -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/guide/intro.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>소개</a>
+  <a href="<%= _src %>html/guide/color.html" class="g-bottom-link">색상<i class="fa-solid fa-angle-right"></i></a>
+</div>
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

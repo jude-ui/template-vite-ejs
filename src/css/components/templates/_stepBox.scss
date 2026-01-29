@@ -1,0 +1,70 @@
+/* step box */
+.d_list_step_comm{text-align: center;background:#fff}
+.d_list_step_comm img{max-width:100%}
+.d_list_step_comm > li{position: relative;padding:20px;border:1px solid #ddd}
+.d_list_step_comm > li + li{border-top-width:0}
+.d_list_step_comm > li:after{position: absolute;bottom:-1px;left: 50%;z-index: 10;width:20px;height:20px;margin-left: -15px;background: #fff;border:1px solid #ddd;border-top:0;border-left:0;transform:rotate(45deg);transform-origin: left bottom;content: ''}
+.d_list_step_comm > li:last-child:after{content: normal}
+.d_list_step_comm strong{display: block;font-size: 18px;line-height: 24px;color:#000}
+.d_list_step_comm p{display: block;font-weight: 500;font-size: 16px;line-height: 24px;color:#575757}
+.d_list_step_comm .d_txt_box, .d_list_step_comm .d_txt_box2{padding:9px 10px;font-weight: 500;font-size: 16px;line-height: 21px;color:#5C5C5C;background: var(--d-color-blue-10);text-align: center}
+.d_list_step_comm .d_txt_box2{border:1px solid #ddd;background: #fff;border-radius: 20px}
+.d_list_step_comm .d_list_desc li{padding:7px 0;font-weight: 500;font-size: 16px;line-height: 24px;color:#575757}
+.d_list_step_comm .d_list_desc li + li{border-top:1px dashed #ddd}
+.d_list_step_comm.arrow_none > li:after{content: normal}
+
+@media
+only screen and (min-width: 768px) {
+  .d_list_step_comm{display: grid;margin-top:0}
+  .d_list_step_comm > li{padding:30px}
+
+  .d_list_step_comm.col2{grid-template-columns: repeat(2, 1fr)}
+  .d_list_step_comm.col3{grid-template-columns: repeat(3, 1fr)}
+  .d_list_step_comm.col4{grid-template-columns: repeat(4, 1fr)}
+  .d_list_step_comm.col5{grid-template-columns: repeat(5, 1fr)}
+  .d_list_step_comm.col6{grid-template-columns: repeat(6, 1fr)}
+  .d_list_step_comm.col7{grid-template-columns: repeat(7, 1fr)}
+  .d_list_step_comm.col8{grid-template-columns: repeat(8, 1fr)}
+  .d_list_step_comm.col9{grid-template-columns: repeat(9, 1fr)}
+  .d_list_step_comm.col10{grid-template-columns: repeat(10, 1fr)}
+
+  .d_list_step_comm.col2 > li:not(:nth-child(n + 3)),
+  .d_list_step_comm.col3 > li:not(:nth-child(n + 4)),
+  .d_list_step_comm.col4 > li:not(:nth-child(n + 5)),
+  .d_list_step_comm.col5 > li:not(:nth-child(n + 6)),
+  .d_list_step_comm.col6 > li:not(:nth-child(n + 7)),
+  .d_list_step_comm.col7 > li:not(:nth-child(n + 8)),
+  .d_list_step_comm.col8 > li:not(:nth-child(n + 9)),
+  .d_list_step_comm.col9 > li:not(:nth-child(n + 10)),
+  .d_list_step_comm.col10 > li:not(:nth-child(n + 11)){border-top-width:1px}
+  
+  .d_list_step_comm.col2 > li:not(:nth-child(2n - 1)),
+  .d_list_step_comm.col3 > li:not(:nth-child(3n - 2)),
+  .d_list_step_comm.col4 > li:not(:nth-child(4n - 3)),
+  .d_list_step_comm.col5 > li:not(:nth-child(5n - 4)),
+  .d_list_step_comm.col6 > li:not(:nth-child(6n - 5)),
+  .d_list_step_comm.col7 > li:not(:nth-child(7n - 6)),
+  .d_list_step_comm.col8 > li:not(:nth-child(8n - 7)),
+  .d_list_step_comm.col9 > li:not(:nth-child(9n - 8)),
+  .d_list_step_comm.col10 > li:not(:nth-child(10n - 9)){border-left-width: 0}
+
+  .d_list_step_comm.col2 > li:nth-child(2n):after,
+  .d_list_step_comm.col3 > li:nth-child(3n):after,
+  .d_list_step_comm.col4 > li:nth-child(4n):after,
+  .d_list_step_comm.col5 > li:nth-child(5n):after,
+  .d_list_step_comm.col6 > li:nth-child(6n):after,
+  .d_list_step_comm.col7 > li:nth-child(7n):after,
+  .d_list_step_comm.col8 > li:nth-child(8n):after,
+  .d_list_step_comm.col9 > li:nth-child(9n):after,
+  .d_list_step_comm.col10 > li:nth-child(10n):after{content:normal}
+
+  .d_list_step_comm.col2 > li:after,
+  .d_list_step_comm.col3 > li:after,
+  .d_list_step_comm.col4 > li:after,
+  .d_list_step_comm.col5 > li:after,
+  .d_list_step_comm.col6 > li:after,
+  .d_list_step_comm.col7 > li:after,
+  .d_list_step_comm.col8 > li:after,
+  .d_list_step_comm.col9 > li:after,
+  .d_list_step_comm.col10 > li:after{left: 100%;top: 50%;margin:-6px 0 0 1px;transform: rotate(-45deg)}
+}

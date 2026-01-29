@@ -1,0 +1,50 @@
+@use '../common/variable' as *;
+.d_description_list{
+	--dt-font-size: 16px;
+	--dt-line-height: 22px;
+	--dd-font-size: 14px;
+	--dd-line-height: 20px;
+	--dt-color: var(--d-color-black-100);
+	--dd-color: var(--d-color-black-70);
+	--dt-border-bottom-style: dashed;
+	--dt-border-bottom-color: #e7e7e7;
+
+	--768-dt-width: 200px;
+	--768-list-gap: 15px;
+	--768-head-border-width: 2px;
+	--768-head-dt-border-color: var(--d-color-black-100);
+	--768-head-dd-border-color: var(--d-color-blue-100);
+	--768-mid-border-style: dashed;
+	--768-mid-dt-border-color:#747474;
+	--768-mid-dd-border-color:#747474;
+	--768-bottom-border-width: 1px;
+	--768-bottom-border-color: #000;
+
+	--1024-dt-font-size: 18px;
+	--1024-dt-line-height: 24px;
+	--1024-dd-font-size: 16px;
+	--1024-dd-line-height: 24px;
+}
+.d_description_list dt{padding: 10px 5px 7px;border-bottom:1px var(--dt-border-bottom-style) var(--dt-border-bottom-color);font-weight: 700;font-size: var(--dt-font-size);line-height: var(--dt-line-height);color:var(--dt-color);background: #f9f9f9}
+.d_description_list dd{padding: 10px 5px;font-size: var(--dd-font-size);line-height: var(--dd-line-height);color:var(--dd-color)}
+.d_description_list dt:first-of-type{border-top: 2px solid #000}
+.d_description_list dt:not(:first-of-type){margin-top:20px;border-top:1px solid #747474}
+.d_description_list dd:last-of-type{border-bottom:1px solid #000}
+@media
+only screen and (min-width: 768px) {
+	.d_description_list{display: grid;grid-template-columns: var(--768-dt-width) 1fr;column-gap:var(--768-list-gap)}
+	.d_description_list dt,
+	.d_description_list dd{padding:15px 5px}
+	.d_description_list dt{border-bottom: 0;background: none}
+	.d_description_list dt:first-of-type{padding-top:15px;border-top: var(--768-head-border-width) solid var(--768-head-border-color, var(--768-head-dt-border-color))}
+	.d_description_list dd:first-of-type{border-top: var(--768-head-border-width) solid var(--768-head-border-color, var(--768-head-dd-border-color))}
+	.d_description_list dt:not(:first-of-type){margin-top: 0;border-top: 1px var(--768-mid-border-style) var(--768-mid-border-color, var(--768-mid-dt-border-color))}
+	.d_description_list dd:not(:first-of-type){border-top: 1px var(--768-mid-border-style) var(--768-mid-border-color, var(--768-mid-dd-border-color))}
+	.d_description_list dt:last-of-type,
+	.d_description_list dd:last-of-type{border-bottom: var(--768-bottom-border-width) solid var(--768-bottom-border-color)}
+}
+@media
+only screen and (min-width: $breakpoint-pc) {
+	.d_description_list dt{font-size: var(--1024-dt-font-size);line-height: var(--1024-dt-line-height)}
+	.d_description_list dd{font-size: var(--1024-dd-font-size);line-height: var(--1024-dd-line-height)}
+}

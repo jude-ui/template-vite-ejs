@@ -1,0 +1,208 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '0. 공통',
+    'depth': '1. 게시판 공통__1. 일반 게시판',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const title = '일반게시판';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title}) %>
+<body>
+<main id="mainContent">
+  <div class="b_set_search">
+    <form action="#">
+      <fieldset>
+        <legend class="blind">게시판검색</legend>
+        <div class="b_group_search">
+          <div class="b_opt_comm">
+            <select name="opt" id="opt" title="검색 구분">
+              <option>제목+내용</option>
+              <option>제목</option>
+              <option>내용</option>
+              <option>작성자</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <input class="b_inp_comm" title="검색어" placeholder="검색어를 입력하세요.">
+        </div>
+        <div class="b_group_search b_group_search2">
+          <button type="button" class="b_btn b_btn8">검색</button>
+          <a href="#none" class="b_btn_period" title="검색 기간 설정">
+            <i class="fa-solid fa-calendar-lines"></i>
+          </a>
+        </div>
+        <div class="b_set_period" style="display: none">
+          <div class="b_group_choice">
+            <div class="b_item_choice radio">
+              <input type="radio" id="periodToday" name="searchDateSet" value="0">
+              <label for="periodToday"><i class="fa-light fa-circle"></i>오늘</label>
+            </div>
+            <div class="b_item_choice radio">
+              <input type="radio" id="dateSet1" name="searchDateSet" checked="" value="6">
+              <label for="dateSet1"><i class="fa-light fa-circle"></i>일주일</label>
+            </div>
+            <div class="b_item_choice radio">
+              <input type="radio" id="dateSet2" name="searchDateSet" value="30">
+              <label for="dateSet2"><i class="fa-light fa-circle"></i>1개월</label>
+            </div>
+            <div class="b_item_choice radio">
+              <input type="radio" id="dateSet3" name="searchDateSet" value="90">
+              <label for="dateSet3"><i class="fa-light fa-circle"></i>3개월</label>
+            </div>
+            <div class="b_item_choice radio">
+              <input type="radio" id="dateSet4" name="searchDateSet" value="180">
+              <label for="dateSet4"><i class="fa-light fa-circle"></i>6개월</label>
+            </div>
+            <div class="b_item_choice radio">
+              <input type="radio" id="dateSet5" name="searchDateSet" value="365">
+              <label for="dateSet5"><i class="fa-light fa-circle"></i>1년</label>
+            </div>
+          </div>
+          <div class="b_group_calendar">
+            <div class="b_group_date">
+              <div class="b_date_comm">
+                <input type="date" title="시작 날짜">
+                <i class="fa-solid fa-calendar-lines"></i>
+              </div>
+              부터
+            </div>
+            <div class="b_group_date">
+              <div class="b_date_comm">
+                <input type="date" title="종료 날짜">
+                <i class="fa-solid fa-calendar-lines"></i>
+              </div>
+              까지
+            </div>
+          </div>
+        </div>
+        
+        <script>
+          // 불필요시 script 태그 제거
+          "use strict";
+          document.addEventListener('DOMContentLoaded', function() {
+            $('.b_btn_period').on('click', function(e) {
+              e.preventDefault();
+              $('.b_set_period').stop().slideToggle(200);
+            })
+          })
+        </script>
+      </fieldset>
+    </form>
+  </div>
+
+  <div class="b_total">
+    전체 게시물 <strong>1,130</strong>건 / 전체 페이지 <strong>113</strong>건
+  </div>
+  
+  <table class="b_tbl_board" ><!-- 이곳에 공지사항 컬러 변수 설정 -->
+    <caption>게시판 제목</caption>
+    <colgroup>
+      <col class="w_80">
+      <col>
+      <col class="w_145">
+      <col class="w_200">
+      <col class="w_80">
+      <col class="w_80">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">번호</th>
+        <th scope="col">제목</th>
+        <th scope="col">작성자</th>
+        <th scope="col">작성일</th>
+        <th scope="col">파일</th>
+        <th scope="col">조회</th>
+      </tr>
+    </thead>
+    <tbody>
+      <%_ for( let i = 10; i > 0; i-- ) { _%>
+      <tr>
+        <td data-title="번호">
+          <%_ if (i === 10) { _%>
+          <span class="b_ico_status" data-label="공지">공지</span>
+          <%_ } else { _%>
+          <%= i %>
+          <%_ } _%>
+        </td>
+
+        <td data-title="제목" class="subject">
+          <%_ if (i === 10) { _%>
+          <i class="fa-solid fa-square-n b_ico_new" title="새소식"></i>
+          제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나 하나둘삼넷오
+          <%_ } else if (i === 9) { _%>
+          <i class="fa-solid fa-lock-keyhole b_ico_lock" title="비밀글"></i>
+          제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나 하나둘삼넷오
+          <%_ } else { _%>
+          제목입니다. 하나둘삼넷오여섯칠팔아홉공
+          <%_ } _%>
+        </td>
+
+        <td data-title="작성자">홍길동(Publisher)</td>
+
+        <td data-title="작성일">2025-07-30</td>
+
+        <%_ if (i === 10) { _%>
+        <td></td><!-- 빈 셀일 경우 data-title 속성 제거 필수! -->
+        <%_ } else { _%>
+        <td data-title="파일">
+          <a href="#none" class="b_link_down" download title="파일 다운로드"><i class="far fa-paperclip"></i></a>
+        </td>
+        <%_ } _%>
+
+        <td data-title="조회">20</td>
+      </tr>
+      <%_ } _%>
+      <!-- 데이터 없는 케이스 시작 -->
+      <tr>
+        <td colspan="6" class="none_data">
+          <div class="inner_none">
+            <i class="fa-solid fa-circle-exclamation"></i>데이터가 없습니다.
+          </div>
+        </td>
+      </tr>
+      <!-- // 데이터 없는 케이스 끝 -->
+    </tbody>
+  </table>
+  
+  <div class="b_paging">
+    <ul>
+      <li><a href="#none" class="first" title="맨 앞페이지"><i class="fal fa-angle-double-left"></i></a></li>
+      <li><a href="#none" class="prev" title="이전 페이지"><i class="fal fa-angle-left"></i></a></li>
+      <li><a href="#none" class="active" title="현재 페이지">1</a></li>
+      <li><a href="#none">2</a></li>
+      <li><a href="#none">3</a></li>
+      <li><a href="#none">4</a></li>
+      <li><a href="#none">5</a></li>
+      <li><a href="#none" class="next" title="다음 페이지"><i class="fal fa-angle-right"></i></a></li>
+      <li><a href="#none" class="last" title="맨끝 페이지"><i class="fal fa-angle-double-right"></i></a></li>
+    </ul>
+  </div>
+  
+  <div class="b_group_btn_bottom">
+    <div class="b_inner_group"><!-- 센터 정렬시 mx_auto 클래스 추가 -->
+      <button type="button" class="b_btn b_btn2">이동</button>
+      <button type="button" class="b_btn b_btn2">작성일</button>
+    </div>
+    <div class="b_inner_group"><!-- 센터 정렬시 mx_auto 클래스 추가 -->
+      <button type="button" class="b_btn b_btn4">등록</button>
+      <button type="button" class="b_btn b_btn7">삭제</button>
+      <button type="button" class="b_btn b_btn8">목록</button>
+    </div>
+  </div>
+</main>
+<%- include('/html/app/include/_foot.html') %>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!-- const _src = locals._src || '../'; -->
+<%_
+  const _src = locals._src || '../';
+  const components = _src + 'html/components/';
+  const compo = `${components}compo/`;
+  const util = `${components}util/`;
+  const templates = `${components}templates/`;
+  const sample = `${components}sample/`;
+
+  const menuName = locals.menuName || ''
+  const folderName = locals.folderName || '';
+  const userType = locals.userType || false
+_%>
+<div class="g-sidebar">
+  <div class="g-inner-side">
+    <strong class="g-tit-logo">
+      <%_ if (userType === 'admin') { _%>
+        <!-- 2025-06-16 수정 시작 -->
+        <span class="g-group-logo">
+          <img src="/src/images/guide/logo_img_dongsin.png" width="16" class="g-logo-img" alt="">
+          <img src="/src/images/guide/logo_txt_dongsin.png" width="65" class="g-logo-txt" alt="동신대학교">
+        </span>
+        <span class="g-group-logo">
+          <img src="/src/images/guide/logo_slogan.png" width="106" alt="통합개발플랫폼">
+          <img src="/src/images/guide/img_admin.png" width="36" class="g-img-admin" alt="관리자">
+        </span>
+        <!-- // 2025-06-16 수정 끝 -->
+      <%_ } else { _%>
+        <img src="/src/images/guide/logo_comin.svg" width="140" alt="">
+      <%_ } _%>
+    </strong>
+    <ul class="g-list-nav">
+      <!-- 디자인 -->
+      <li class="active"><!-- 2025-05-27 : 화면 최초 접근시 .g-tit-cate (디자인)이 활성화 됐을 때 active 클래스 추가 -->
+        <div class="g-tit-cate"><a href="#none" class="g-link-cate">디자인 컴포넌트 가이드<i class="fa-solid fa-angle-down"></i></a></div><!-- 2025-05-27 수정 -->
+        <ul class="g-list-depth1" style="display: block"><!-- 2025-05-27 : 화면 최초 접근시 .g-tit-cate (디자인)이 활성화 됐을 때 display: block 추가 -->
+          <li><a href="<%= _src %>html/guide/intro.html" class="g-link-depth1<% if (menuName === 'intro') { %> active<% } %>">소개</a></li>
+          <li><a href="<%= _src %>html/guide/font-and-icon.html" class="g-link-depth1<% if (menuName === 'font-and-icon') { %> active<% } %>">폰트와 아이콘</a></li>
+          <li><a href="<%= _src %>html/guide/color.html" class="g-link-depth1<% if (menuName === 'color') { %> active<% } %>">색상</a></li>
+          <li>
+            <%_ if (userType === 'admin') { _%>
+              <a href="#none" class="g-link-depth1<% if (folderName === 'compo') { %> active<% } %>">컴포넌트<i class="fa-solid fa-square-caret-down"></i></a><!-- 2025-06-16 아이콘 수정 -->
+            <%_ } else { _%>
+              <a href="#none" class="g-link-depth1<% if (folderName === 'compo') { %> active<% } %>">컴포넌트<i class="fa-solid fa-angle-down"></i></a>
+            <%_ } _%>
+            <div class="g-cont-menu">
+              <ul class="g-sublist">
+                <li><a href="<%= compo %>text.html"<% if (menuName === 'text') { %> class="active"<% } %>><span>텍스트</span></a></li>
+                <li><a href="<%= compo %>button.html"<% if (menuName === 'button') { %> class="active"<% } %>><span>버튼</span></a></li>
+                <li><a href="<%= compo %>tab.html"<% if (menuName === 'tab') { %> class="active"<% } %>><span>탭 메뉴</span></a></li>
+                <li><a href="<%= compo %>list.html"<% if (menuName === 'list') { %> class="active"<% } %>><span>목록</span></a></li>
+                <li><a href="<%= compo %>table.html"<% if (menuName === 'table') { %> class="active"<% } %>><span>테이블</span></a></li>
+                <li><a href="<%= compo %>input.html"<% if (menuName === 'input') { %> class="active"<% } %>><span>인풋</span></a></li>
+                <li><a href="<%= compo %>select.html"<% if (menuName === 'select') { %> class="active"<% } %>><span>셀렉트 박스</span></a></li>
+                <li><a href="<%= compo %>checkbox.html"<% if (menuName === 'checkbox') { %> class="active"<% } %>><span>체크 박스</span></a></li>
+                <li><a href="<%= compo %>radio.html"<% if (menuName === 'radio') { %> class="active"<% } %>><span>라디오 버튼</span></a></li>
+                <li><a href="<%= compo %>switch.html"<% if (menuName === 'switch') { %> class="active"<% } %>><span>스위치 버튼</span></a></li>
+                <li><a href="<%= compo %>textarea.html"<% if (menuName === 'textarea') { %> class="active"<% } %>><span>텍스트에어리어</span></a></li>
+                <li><a href="<%= compo %>accordion.html"<% if (menuName === 'accordion') { %> class="active"<% } %>><span>아코디언</span></a></li>
+                <li><a href="<%= compo %>loader.html"<% if (menuName === 'loader') { %> class="active"<% } %>><span>로더</span></a></li>
+                <li><a href="<%= compo %>layer.html"<% if (menuName === 'layer') { %> class="active"<% } %>><span>레이어</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <%_ if (userType === 'admin') { _%>
+              <a href="#none" class="g-link-depth1<% if (folderName === 'templates') { %> active<% } %>">템플릿<i class="fa-solid fa-square-caret-down"></i></a><!-- 2025-06-16 아이콘 수정 -->
+            <%_ } else { _%>
+              <a href="#none" class="g-link-depth1<% if (folderName === 'templates') { %> active<% } %>">템플릿<i class="fa-solid fa-angle-down"></i></a>
+            <%_ } _%>
+
+            <div class="g-cont-menu">
+              <ul class="g-sublist">
+                <li><a href="<%= templates %>layout.html"<% if (menuName === 'layout') { %> class="active"<% } %>><span>레이아웃</span></a></li>
+                <li><a href="<%= templates %>img-align.html"<% if (menuName === 'img-align') { %> class="active"<% } %>><span>이미지 정렬</span></a></li>
+                <li><a href="<%= templates %>step-box.html"<% if (menuName === 'step-box') { %> class="active"<% } %>><span>스텝 박스</span></a></li>
+                <li><a href="<%= templates %>form.html"<% if (menuName === 'form') { %> class="active"<% } %>><span>폼</span></a></li>
+                <li><a href="<%= templates %>infobox.html"<% if (menuName === 'infobox') { %> class="active"<% } %>><span>Info 박스</span></a></li>
+                <li><a href="<%= templates %>img-slide.html"<% if (menuName === 'img-slide') { %> class="active"<% } %>><span>이미지 슬라이드</span></a></li>
+                <li><a href="<%= templates %>description-list.html"<% if (menuName === 'data-list') { %> class="active"<% } %>><span>정의/설명 목록(dl)</span></a></li>
+                <li><a href="<%= templates %>gallery-list.html"<% if (menuName === 'gallery-list') { %> class="active"<% } %>><span>갤러리 리스트</span></a></li>
+                <li><a href="<%= templates %>timeline.html"<% if (menuName === 'timeline') { %> class="active"<% } %>><span>타임라인</span></a></li>
+                <li><a href="<%= templates %>login.html"<% if (menuName === 'login') { %> class="active"<% } %>><span>로그인</span></a></li>
+                <li><a href="<%= templates %>prepare.html"<% if (menuName === 'prepare') { %> class="active"<% } %>><span>페이지 준비</span></a></li>
+              </ul>
+            </div>
+          </li>
+          
+          <li>
+            <%_ if (userType === 'admin') { _%>
+              <a href="#none" class="g-link-depth1<% if (folderName === 'util') { %> active<% } %>">유틸리티 클래스<i class="fa-solid fa-square-caret-down"></i></a><!-- 2025-06-16 아이콘 수정 -->
+            <%_ } else { _%>
+              <a href="#none" class="g-link-depth1<% if (folderName === 'util') { %> active<% } %>">유틸리티 클래스<i class="fa-solid fa-angle-down"></i></a>
+            <%_ } _%>
+            <div class="g-cont-menu">
+              <ul class="g-sublist">
+                <li><a href="<%= util %>util-display.html"<% if (menuName === 'util-display') { %> class="active"<% } %>><span>display</span></a></li>
+                <li><a href="<%= util %>util-flex.html"<% if (menuName === 'util-flex') { %> class="active"<% } %>><span>flex</span></a></li>
+                <li><a href="<%= util %>util-flex-wrap.html"<% if (menuName === 'util-flex-wrap') { %> class="active"<% } %>><span>flex-wrap</span></a></li>
+                <li><a href="<%= util %>util-gap.html"<% if (menuName === 'util-gap') { %> class="active"<% } %>><span>gap</span></a></li>
+                <li><a href="<%= util %>util-flex-direction.html"<% if (menuName === 'util-flex-direction') { %> class="active"<% } %>><span>flex-direction</span></a></li>
+                <li><a href="<%= util %>util-justify.html"<% if (menuName === 'util-justify') { %> class="active"<% } %>><span>justify</span></a></li>
+                <li><a href="<%= util %>util-align.html"<% if (menuName === 'util-align') { %> class="active"<% } %>><span>align</span></a></li>
+                <li><a href="<%= util %>util-grow.html"<% if (menuName === 'util-grow') { %> class="active"<% } %>><span>grow</span></a></li>
+                <li><a href="<%= util %>util-shrink.html"<% if (menuName === 'util-shrink') { %> class="active"<% } %>><span>shrink</span></a></li>
+                <li><a href="<%= util %>util-order.html"<% if (menuName === 'util-order') { %> class="active"<% } %>><span>order</span></a></li>
+                <li><a href="<%= util %>util-overflow.html"<% if (menuName === 'util-overflow') { %> class="active"<% } %>><span>overflow</span></a></li>
+                <li><a href="<%= util %>util-float.html"<% if (menuName === 'util-float') { %> class="active"<% } %>><span>float</span></a></li>
+                <li><a href="<%= util %>util-position.html"<% if (menuName === 'util-position') { %> class="active"<% } %>><span>position</span></a></li>
+                <li><a href="<%= util %>util-inset.html"<% if (menuName === 'util-inset') { %> class="active"<% } %>><span>inset</span></a></li>
+                <li><a href="<%= util %>util-width.html"<% if (menuName === 'util-width') { %> class="active"<% } %>><span>width</span></a></li>
+                <li><a href="<%= util %>util-height.html"<% if (menuName === 'util-height') { %> class="active"<% } %>><span>height</span></a></li>
+                <li><a href="<%= util %>util-min-width.html"<% if (menuName === 'util-min-width') { %> class="active"<% } %>><span>min-width</span></a></li>
+                <li><a href="<%= util %>util-min-height.html"<% if (menuName === 'util-min-height') { %> class="active"<% } %>><span>min-height</span></a></li>
+                <li><a href="<%= util %>util-max-width.html"<% if (menuName === 'util-max-width') { %> class="active"<% } %>><span>max-width</span></a></li>
+                <li><a href="<%= util %>util-max-height.html"<% if (menuName === 'util-max-height') { %> class="active"<% } %>><span>max-height</span></a></li>
+                <li><a href="<%= util %>util-margin.html"<% if (menuName === 'util-margin') { %> class="active"<% } %>><span>margin</span></a></li>
+                <li><a href="<%= util %>util-padding.html"<% if (menuName === 'util-padding') { %> class="active"<% } %>><span>padding</span></a></li>
+                <li><a href="<%= util %>util-border.html"<% if (menuName === 'util-border') { %> class="active"<% } %>><span>border</span></a></li>
+                <li><a href="<%= util %>util-font-size.html"<% if (menuName === 'util-font-size') { %> class="active"<% } %>><span>font-size</span></a></li>
+                <li><a href="<%= util %>util-line-height.html"<% if (menuName === 'util-line-height') { %> class="active"<% } %>><span>line-height</span></a></li>
+                <li><a href="<%= util %>util-font-weight.html"<% if (menuName === 'util-font-weight') { %> class="active"<% } %>><span>font-weight</span></a></li>
+                <li><a href="<%= util %>util-background-attachment.html"<% if (menuName === 'util-background-attachment') { %> class="active"<% } %>><span>background-attachment</span></a></li>
+                <li><a href="<%= util %>util-background-clip.html"<% if (menuName === 'util-background-clip') { %> class="active"<% } %>><span>background-clip</span></a></li>
+                <li><a href="<%= util %>util-background-color.html"<% if (menuName === 'util-background-color') { %> class="active"<% } %>><span>background-color</span></a></li>
+                <li><a href="<%= util %>util-background-image.html"<% if (menuName === 'util-background-image') { %> class="active"<% } %>><span>background-image</span></a></li>
+                <li><a href="<%= util %>util-background-origin.html"<% if (menuName === 'util-background-origin') { %> class="active"<% } %>><span>background-origin</span></a></li>
+                <li><a href="<%= util %>util-background-position.html"<% if (menuName === 'util-background-position') { %> class="active"<% } %>><span>background-position</span></a></li>
+                <li><a href="<%= util %>util-background-repeat.html"<% if (menuName === 'util-background-repeat') { %> class="active"<% } %>><span>background-repeat</span></a></li>
+                <li><a href="<%= util %>util-background-size.html"<% if (menuName === 'util-background-size') { %> class="active"<% } %>><span>background-size</span></a></li>
+                
+                <li><a href="<%= util %>util-white-space.html"<% if (menuName === 'util-white-space') { %> class="active"<% } %>><span>white-space</span></a></li>
+                <li><a href="<%= util %>util-text-overflow.html"<% if (menuName === 'util-text-overflow') { %> class="active"<% } %>><span>text-overflow</span></a></li>
+                <li><a href="<%= util %>util-word-break.html"<% if (menuName === 'util-word-break') { %> class="active"<% } %>><span>word-break</span></a></li>
+                <li><a href="<%= util %>util-overflow-wrap.html"<% if (menuName === 'util-overflow-wrap') { %> class="active"<% } %>><span>overflow-wrap</span></a></li>
+                <li><a href="<%= util %>util-table-layout.html"<% if (menuName === 'util-table-layout') { %> class="active"<% } %>><span>table-layout</span></a></li>
+                <li><a href="<%= util %>util-text-align.html"<% if (menuName === 'util-text-align') { %> class="active"<% } %>><span>text-align</span></a></li>
+                <li><a href="<%= util %>util-vertical-align.html"<% if (menuName === 'util-vertical-align') { %> class="active"<% } %>><span>vertical-align</span></a></li>
+                <li><a href="<%= util %>util-decoration.html"<% if (menuName === 'util-decoration') { %> class="active"<% } %>><span>decoration</span></a></li>
+                <li><a href="<%= util %>util-box-sizing.html"<% if (menuName === 'util-box-sizing') { %> class="active"<% } %>><span>box-sizing</span></a></li>
+                <li><a href="<%= util %>util-object.html"<% if (menuName === 'util-object') { %> class="active"<% } %>><span>object</span></a></li>
+                <li><a href="<%= util %>util-cursor.html"<% if (menuName === 'util-cursor') { %> class="active"<% } %>><span>cursor</span></a></li>
+                <li><a href="<%= util %>util-opacity.html"<% if (menuName === 'util-opacity') { %> class="active"<% } %>><span>opacity</span></a></li>
+                <li><a href="<%= util %>util-visibility.html"<% if (menuName === 'util-visibility') { %> class="active"<% } %>><span>visibility</span></a></li>
+                <li><a href="<%= util %>util-isolate.html"<% if (menuName === 'util-isolate') { %> class="active"<% } %>><span>isolate</span></a></li>
+                <li><a href="<%= util %>util-pointer-events.html"<% if (menuName === 'util-pointer-events') { %> class="active"<% } %>><span>pointer-events</span></a></li>
+                <li><a href="<%= util %>util-resize.html"<% if (menuName === 'util-resize') { %> class="active"<% } %>><span>resize</span></a></li>
+                <li><a href="<%= util %>util-clear.html"<% if (menuName === 'util-clear') { %> class="active"<% } %>><span>clear</span></a></li>
+                <li><a href="<%= util %>util-hidden.html"<% if (menuName === 'util-hidden') { %> class="active"<% } %>><span>hidden</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <a href="#none" class="g-btn-fold">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12">
+      <path id="arrow-left-to-line" d="M0,65a1,1,0,0,1,2,0V75a1,1,0,0,1-2,0Zm4.294,5.706a1,1,0,0,1,0-1.416l4-4a1,1,0,1,1,1.416,1.416L7.416,69H13a1,1,0,1,1,0,2H7.416l2.294,2.294a1,1,0,1,1-1.416,1.416l-4-4Z" transform="translate(0 -64)" fill="#fff"/>
+    </svg>
+  </a>
+</div>

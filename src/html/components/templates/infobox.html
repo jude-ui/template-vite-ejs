@@ -1,0 +1,341 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'infobox', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/infobox.html">info 박스</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">Info 박스</h3>
+
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <!-- 2025-05-27 수정 시작 -->
+  <li><span class="d_color_red">.d_info_box</span>를 <strong class="d_color_red">a 태그로 감싸서 사용</strong>도 가능</li>
+  <li>박스 <span class="d_color_red">2개 부터 <strong>.d_info_box</strong></span>를 <strong class="d_color_red">.d_box_wrap</strong> 구조로 감싸줘야 함</li>
+  <li>박스 <span class="d_color_red">3개와 4개는 <strong>.d_box_wrap.wrap3</strong></span>, <strong class="d_color_red">.d_box_wrap.wrap4</strong> 래퍼 클래스를 추가해줘야 함.</li>
+  <li>박스에 장식 요소가 필요할 때 <strong class="d_color_red">.deco</strong> 클래스 추가</li>
+  <li class="mt10">
+    <strong class="d_color_teal">박스가 2개 이상일 때 화면 너비에 따른 박스 간 간격</strong>
+    <ul class="d_list type8 pt0">
+      <li><span class="d_color_red">~ 768px</span> : gap 8px</li>
+      <li><span class="d_color_red">769px ~ 1000px</span> : gap 10px</li>
+      <li><span class="d_color_red">1001px ~ 1400px</span> : gap 15px</li>
+      <li><span class="d_color_red">1401px ~ 1800px</span> : gap 20px</li>
+      <li><span class="d_color_red">1801px ~</span> : gap 25px</li>
+    </ul>
+  </li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 120px">
+      <col style="width: 100px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="5">공통</th>
+        <td class="tl"><span class="d_color_black">--box-radius</span></td>
+        <td>10px</td>
+        <td class="tl">박스 둥글기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">장식 요소 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-size</span></td>
+        <td>없음</td>
+        <td class="tl">장식 요소 크기 (너비와 높이 동일 설정 시)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-width</span></td>
+        <td>50px</td>
+        <td class="tl">장식 요소 가로 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-height</span></td>
+        <td>50px</td>
+        <td class="tl">장식 요소 세로 사이즈</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap gap_20 reverse">
+  <div class="d_info_box">
+    <strong class="d_tit1">.d_tit1 페이지 타이틀 1</strong>
+    <p>
+      기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+    </p>
+  </div>
+  <!-- // d_info_box -->
+
+  <div class="d_info_box d_ico_info1">
+    <strong class="d_tit1">.d_tit1 페이지 타이틀 1 (아이콘 클래스 .d_ico_info1)</strong>
+    <p>
+      기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+    </p>
+  </div>
+  <!-- // d_info_box -->
+
+  <!-- 코드 하이라이트 -->
+  <div class="g-code-wrap">
+    <button type="button" class="g-btn-toggle">코드 보기</button>
+    <pre><code class="lang-html">
+      <div class="d_info_box">
+        <strong class="d_tit1">.d_tit1 페이지 타이틀 1</strong>
+        <p>
+          기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+        </p>
+      </div>
+
+      <div class="d_info_box d_ico_info1">
+        <strong class="d_tit1">.d_tit1 페이지 타이틀 1 (아이콘 클래스 .d_ico_info1)</strong>
+        <p>
+          기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+        </p>
+      </div>
+    </code></pre>
+  </div>
+  <!-- // 코드 하이라이트 -->
+
+  
+
+  <div class="d_info_box deco">
+    <strong class="d_tit1">박스에 장식 요소가 필요할 때 deco 클래스 추가</strong>
+    <p>
+      박스에 장식 요소가 필요할 때 deco 클래스 추가
+    </p>
+  </div>
+  <!-- // d_info_box -->
+
+  <!-- 코드 하이라이트 -->
+  <div class="g-code-wrap">
+    <button type="button" class="g-btn-toggle">코드 보기</button>
+    <pre><code class="lang-html">
+      <div class="d_info_box deco"><!-- deco 클래스 추가 -->
+        <strong class="d_tit1">박스에 장식 요소가 필요할 때 deco 클래스 추가</strong>
+        <p>
+          박스에 장식 요소가 필요할 때 deco 클래스 추가
+        </p>
+      </div>
+    </code></pre>
+  </div>
+  <!-- // 코드 하이라이트 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="d_box_wrap">
+    <div class="d_info_box d_ico_info2">
+      <strong class="d_tit2">.d_tit2 페이지 타이틀 2 (아이콘 클래스 .d_ico_info2)</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+
+    <div class="d_info_box d_ico_info3">
+      <strong class="d_tit2">.d_tit2 페이지 타이틀 2 (아이콘 클래스 .d_ico_info3)</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+  </div>
+  <!-- // d_box_wrap -->
+
+  <!-- 코드 하이라이트 -->
+  <div class="g-code-wrap">
+    <button type="button" class="g-btn-toggle">코드 보기</button>
+    <pre><code class="lang-html">
+      <div class="d_box_wrap">
+        <div class="d_info_box d_ico_info2">
+          <strong class="d_tit2">.d_tit2 페이지 타이틀 2 (아이콘 클래스 .d_ico_info2)</strong>
+          <p>
+            기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+          </p>
+        </div>
+    
+        <div class="d_info_box d_ico_info3">
+          <strong class="d_tit2">.d_tit2 페이지 타이틀 2 (아이콘 클래스 .d_ico_info3)</strong>
+          <p>
+            기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+          </p>
+        </div>
+      </div>
+    </code></pre>
+  </div>
+  <!-- // 코드 하이라이트 -->
+
+  <div class="d_box_wrap wrap3">
+    <div class="d_info_box d_ico_info4">
+      <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info4)</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+
+    <div class="d_info_box d_ico_info5">
+      <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info5)</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+    
+    <div class="d_info_box dash d_ico_info6">
+      <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info6)</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 dash의 경우 #858585,  최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+  </div>
+  <!-- // d_box_wrap wrap3 -->
+
+  <!-- 코드 하이라이트 -->
+  <div class="g-code-wrap">
+    <button type="button" class="g-btn-toggle">코드 보기</button>
+    <pre><code class="lang-html">
+      <div class="d_box_wrap wrap3">
+        <div class="d_info_box d_ico_info4">
+          <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info4)</strong>
+          <p>
+            기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+          </p>
+        </div>
+    
+        <div class="d_info_box d_ico_info5">
+          <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info5)</strong>
+          <p>
+            기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+          </p>
+        </div>
+        
+        <div class="d_info_box dash d_ico_info6">
+          <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info6)</strong>
+          <p>
+            기본 P 스타일에 모든 기본 박스의 라인은 dash의 경우 #858585,  최소 박스의 크기는 140px입니다.
+          </p>
+        </div>
+      </div>
+    </code></pre>
+  </div>
+  <!-- // 코드 하이라이트 -->
+
+  <div class="d_box_wrap wrap4">
+    <a href="#none">
+      <div class="d_info_box d_ico_info7">
+        <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info7)</strong>
+        <p>
+          기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+        </p>
+      </div>
+    </a>
+
+    <div class="d_info_box d_ico_info8">
+      <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info8)</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+    
+    <div class="d_info_box dash">
+      <strong class="d_tit3">.d_tit3 페이지 타이틀 3</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 dash의 경우 #858585,  최소 박스의 크기는 140px입니다.
+      </p>
+    </div>
+
+    <div class="d_info_box bg">
+      <strong class="d_tit3">.d_tit3 페이지 타이틀 3</strong>
+      <p>
+        기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다. 길게 작성될 경우는 참고 하셔서 마크업 해주시기 바랍니다. 기본적인 스타일이며, 모든 항목은 그때그때 추가 될 수도 있음을 알려드립니다.
+      </p>
+    </div>
+  </div>
+  <!-- // d_box_wrap wrap4 -->
+</div>
+<!-- // d_align_wrap -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_box_wrap wrap4">
+      <a href="#none">
+        <div class="d_info_box d_ico_info7">
+          <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info7)</strong>
+          <p>
+            기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+          </p>
+        </div>
+      </a>
+  
+      <div class="d_info_box d_ico_info8">
+        <strong class="d_tit3">.d_tit3 페이지 타이틀 3 (아이콘 클래스 .d_ico_info8)</strong>
+        <p>
+          기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다.
+        </p>
+      </div>
+      
+      <div class="d_info_box dash">
+        <strong class="d_tit3">.d_tit3 페이지 타이틀 3</strong>
+        <p>
+          기본 P 스타일에 모든 기본 박스의 라인은 dash의 경우 #858585,  최소 박스의 크기는 140px입니다.
+        </p>
+      </div>
+  
+      <div class="d_info_box bg">
+        <strong class="d_tit3">.d_tit3 페이지 타이틀 3</strong>
+        <p>
+          기본 P 스타일에 모든 기본 박스의 라인은 #ddd, 최소 박스의 크기는 140px입니다. 길게 작성될 경우는 참고 하셔서 마크업 해주시기 바랍니다. 기본적인 스타일이며, 모든 항목은 그때그때 추가 될 수도 있음을 알려드립니다.
+        </p>
+      </div>
+    </div>
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/form.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>폼</a>
+  <a href="<%= _src %>html/components/templates/img-slide.html" class="g-bottom-link">이미지 슬라이드<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

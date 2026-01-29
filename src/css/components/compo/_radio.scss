@@ -1,0 +1,4 @@
+.d_item_choice.radio label .d_ico_choice {background-image: url(../../../images/components/ico_radio.png)}
+.d_item_choice.radio input:checked+label .d_ico_choice {background-image: url(../../../images/components/ico_radio_on.png)}
+.d_item_choice.radio input:checked+label i {font-weight: 400}
+.d_item_choice.radio input:checked+label i::before {content: '\f192'}

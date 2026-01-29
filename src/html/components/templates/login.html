@@ -1,0 +1,783 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'login', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/login.html">로그인</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">로그인</h3>
+
+<!-- 설명 -->
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto pb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 150px">
+      <col style="width: 200px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="5">공통</th>
+        <td class="tl"><span class="d_color_black">--box-radius</span></td>
+        <td>10px</td>
+        <td class="tl">박스 둥근 모서리 값</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--box-border</span></td>
+        <td>0</td>
+        <td class="tl">박스 border</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--box-shadow</span></td>
+        <td>0 0 11px rgba(47,110,255,.08)</td>
+        <td class="tl">박스 shadow</td>
+      </tr>
+
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-value</span></td>
+        <td>normal</td>
+        <td class="tl">박스 모서리 데코 요소의 content 속성, 사용시 --deco-value: ''</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">박스 모서리 데코 색상</td>
+      </tr>
+      <!-- 모바일 및 태블릿 -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="2">모바일 및 태블릿</th>
+        <td class="tl"><span class="d_color_black">--gap</span></td>
+        <td>40px</td>
+        <td class="tl">폼 그룹 간 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--deco-size</span></td>
+        <td>70px</td>
+        <td class="tl">박스 모서리 데코 사이즈</td>
+      </tr>
+      <!-- 1024px 이상 -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="2">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-gap</span></td>
+        <td>50px</td>
+        <td class="tl">폼 그룹 간 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-deco-size</span></td>
+        <td>80px</td>
+        <td class="tl">박스 모서리 데코 사이즈</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<strong class="g-tit3 d_color_blue mt50 mb20">회원 로그인</strong>
+<div class="d_wrap_certify">
+  <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+    <form action="#" class="d_form_etc">
+      <fieldset>
+        <legend>로그인 입력 양식</legend>
+        <div class="d_wrap_img">
+          <img src="https://placehold.co/180x180" width="90" alt="">
+        </div>
+        <strong class="d_tit_txt">회원 로그인</strong>
+        <p class="d_desc_txt">ㅇㅇㅇ 사이트에 오신것을 환영합니다!</p>
+  
+        <div class="d_group_form">
+          <dl class="d_list_form_info">
+            <dt class="blind">
+              <label for="userId">아이디</label>
+            </dt>
+            <dd>
+              <input type="text" id="userId" class="d_inp_comm" title="아이디 입력" placeholder="아이디 입력">
+            </dd>
+            <dt class="blind">
+              <label for="userPassword">비밀번호</label>
+            </dt>
+            <dd>
+              <input type="password" id="userPassword" class="d_inp_comm" title="비밀번호 입력" placeholder="비밀번호 입력">
+            </dd>
+          </dl>
+  
+          <div class="d_etc_info">
+            <div class="d_item_choice check">
+              <input type="checkbox" id="saveId" name="saveId">
+              <label for="saveId">
+                <span class="d_ico_choice"></span>아이디 저장
+              </label>
+            </div>
+            <a href="#none" class="d_link_txt">아이디/비밀번호 찾기</a>
+          </div>
+  
+          <div class="d_group_btns">
+            <a href="#none" class="d_btn d_btn_navy d_btn_etc">로그인</a>
+          </div>
+  
+          <p class="d_desc_more">
+            ※ 기타 추가 메세지를 이 곳에 작성해 주세요. 필요 없으면 태그 제거
+          </p>
+        </div>
+        <!-- // d_group_form -->
+      </fieldset>
+    </form>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+    <div class="d_wrap_certify">
+      <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+        <form action="#" class="d_form_etc">
+          <fieldset>
+            <legend>로그인 입력 양식</legend>
+            <div class="d_wrap_img">
+              <img src="https://placehold.co/180x180" width="90" alt="">
+            </div>
+            <strong class="d_tit_txt">회원 로그인</strong>
+            <p class="d_desc_txt">ㅇㅇㅇ 사이트에 오신것을 환영합니다!</p>
+      
+            <div class="d_group_form">
+              <dl class="d_list_form_info">
+                <dt class="blind">
+                  <label for="userId">아이디</label>
+                </dt>
+                <dd>
+                  <input type="text" id="userId" class="d_inp_comm" title="아이디 입력" placeholder="아이디 입력">
+                </dd>
+                <dt class="blind">
+                  <label for="userPassword">비밀번호</label>
+                </dt>
+                <dd>
+                  <input type="password" id="userPassword" class="d_inp_comm" title="비밀번호 입력" placeholder="비밀번호 입력">
+                </dd>
+              </dl>
+      
+              <div class="d_etc_info">
+                <div class="d_item_choice check">
+                  <input type="checkbox" id="saveId" name="saveId">
+                  <label for="saveId">
+                    <span class="d_ico_choice"></span>아이디 저장
+                  </label>
+                </div>
+                <a href="#none" class="d_link_txt">아이디/비밀번호 찾기</a>
+              </div>
+      
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_navy d_btn_etc">로그인</a>
+              </div>
+      
+              <p class="d_desc_more">
+                ※ 기타 추가 메세지를 이 곳에 작성해 주세요. 필요 없으면 태그 제거
+              </p>
+            </div>
+            <!-- // d_group_form -->
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue mt50 mb20">SNS 로그인</strong>
+
+<div class="d_wrap_certify">
+  <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+    <form action="#" class="d_form_etc">
+      <fieldset>
+        <legend>로그인 입력 양식</legend>
+        <div class="d_wrap_img">
+          <img src="https://placehold.co/180x180" width="90" alt="">
+        </div>
+        <strong class="d_tit_txt">SNS 로그인</strong>
+        <p class="d_desc_txt">ㅇㅇㅇ 사이트에 오신것을 환영합니다!</p>
+        
+        <strong class="blind">일반 로그인 탭</strong>
+        
+        <div class="d_group_form">
+          <ul class="d_list_sns_login">
+            <li><a href="#none" class="d_link_login"><img src="../../../images/components/ico_sns_naver.png" class="d_img_sns" alt="">네이버로 로그인 하기</a></li>
+            <li><a href="#none" class="d_link_login"><img src="../../../images/components/ico_sns_talk.png" class="d_img_sns" alt="">카카오톡으로 로그인 하기</a></li>
+            <li><a href="#none" class="d_link_login"><img src="../../../images/components/ico_sns_google.png" class="d_img_sns" alt="">구글로 로그인 하기</a></li>
+          </ul>
+        </div>
+        <!-- // d_group_form -->
+      </fieldset>
+    </form>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_wrap_certify">
+      <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+        <form action="#" class="d_form_etc">
+          <fieldset>
+            <legend>로그인 입력 양식</legend>
+            <div class="d_wrap_img">
+              <img src="https://placehold.co/180x180" width="90" alt="">
+            </div>
+            <strong class="d_tit_txt">SNS 로그인</strong>
+            <p class="d_desc_txt">ㅇㅇㅇ 사이트에 오신것을 환영합니다!</p>
+            
+            <strong class="blind">일반 로그인 탭</strong>
+            
+            <div class="d_group_form">
+              <ul class="d_list_sns_login">
+                <li><a href="#none" class="d_link_login"><img src="../../../images/components/ico_sns_naver.png" class="d_img_sns" alt="">네이버로 로그인 하기</a></li>
+                <li><a href="#none" class="d_link_login"><img src="../../../images/components/ico_sns_talk.png" class="d_img_sns" alt="">카카오톡으로 로그인 하기</a></li>
+                <li><a href="#none" class="d_link_login"><img src="../../../images/components/ico_sns_google.png" class="d_img_sns" alt="">구글로 로그인 하기</a></li>
+              </ul>
+            </div>
+            <!-- // d_group_form -->
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue mt50 mb20">아이디/패스워드 찾기</strong>
+
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>필요에 따라 하단 메세지(<span class="d_color_red">.d_box_etc_txt 요소</span>) 부분은 사용자 액션에 따라 none / block 처리할 것</li>
+</ul>
+
+<div class="d_wrap_certify">
+  <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+    <form action="#" class="d_form_etc">
+      <fieldset>
+        <legend>ID/PW 찾기 입력 양식</legend>
+        <div class="d_wrap_img">
+          <img src="https://placehold.co/180x180" width="90" alt="">
+        </div>
+        <strong class="d_tit_txt">ID/PW 찾기</strong>
+  
+        <div class="d_container_tab">
+          <ul role="tablist" class="d_tab_login">
+            <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">아이디 찾기</a></li>
+            <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">비밀번호 변경</a></li>
+          </ul>
+          <div class="d_tab_panel active" data-tab-panel="tab1">
+            <strong class="blind">아이디 찾기 탭</strong>
+            
+            <div class="d_group_form">
+              <dl class="d_list_form_info">
+                <dt class="blind">
+                  <label for="userName">이름</label>
+                </dt>
+                <dd>
+                  <input type="text" id="userName" class="d_inp_comm" title="이름 입력" placeholder="이름 입력">
+                </dd>
+  
+                <dt class="blind">
+                  <label for="userBirthday">생년월일</label>
+                </dt>
+                <dd>
+                  <input type="password" id="userBirthday" class="d_inp_comm" title="생년월일 입력" placeholder="생년월일 입력">
+                </dd>
+              </dl>
+  
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_black d_btn_etc">로그인</a>
+                <a href="#none" class="d_btn d_btn_navy d_btn_etc">아이디 찾기</a>
+              </div>
+  
+              <div class="d_box_etc_txt">
+                <em class="d_color_blue">홍길동</em> 님의 아이디는 <em class="d_color_blue">abc1234</em> 입니다.
+              </div>
+              <div class="d_box_etc_txt">
+                <em class="d_color_red">
+                  전송 시스템에 오류가 발생했습니다<br>
+                  관리자에게 문의해 주세요
+                </em>
+              </div>
+              <div class="d_box_etc_txt">
+                <em class="d_color_red">
+                  입력하신 정보와 일치하는 아이디가 없습니다.<br>
+                  정보를 확인하시고 다시 시도해 주십시오.
+                </em>
+              </div>
+              <div class="d_box_etc_txt">
+                <em class="d_color_red">시스템 오류가 발생했습니다.</em>
+              </div>
+            </div>
+            <!-- // d_group_form -->
+          </div>
+          <div class="d_tab_panel" data-tab-panel="tab2">
+            <strong class="blind">비밀번호 변경 탭</strong>
+  
+            <div class="d_group_form">
+              <dl class="d_list_form_info">
+                <dt class="blind">
+                  <label for="userId">아이디</label>
+                </dt>
+                <dd>
+                  <input type="text" id="userId" class="d_inp_comm" title="아이디 입력" placeholder="아이디 입력">
+                </dd>
+                
+                <dt class="blind">
+                  <label for="userPassword">현재 비밀번호</label>
+                </dt>
+                <dd>
+                  <input type="password" id="userPassword" class="d_inp_comm" title="현재 비밀번호 입력" placeholder="현재 비밀번호 입력">
+                </dd>
+  
+                <dt class="blind">
+                  <label for="userNewPassword">새 비밀번호</label>
+                </dt>
+                <dd>
+                  <input type="password" id="userNewPassword" class="d_inp_comm" title="새 비밀번호 입력" placeholder="새 비밀번호 입력">
+                </dd>
+  
+                <dt class="blind">
+                  <label for="userNewPassword2">새 비밀번호 확인</label>
+                </dt>
+                <dd>
+                  <input type="password" id="userNewPassword2" class="d_inp_comm" title="새 비밀번호 확인 입력" placeholder="새 비밀번호 확인 입력">
+                </dd>
+              </dl>
+  
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_black d_btn_etc">로그인</a>
+                <a href="#none" class="d_btn d_btn_navy d_btn_etc">비밀번호 변경</a>
+              </div>
+  
+              <div class="d_box_etc_txt">
+                비밀번호가 변경되었습니다.
+              </div>
+              <div class="d_box_etc_txt">
+                <em class="d_color_red">
+                  전송 시스템에 오류가 발생했습니다<br>
+                  관리자에게 문의해 주세요
+                </em>
+              </div>
+              <div class="d_box_etc_txt">
+                <em class="d_color_red">
+                  입력하신 정보와 일치하는 아이디가 없습니다.<br>
+                  정보를 확인하시고 다시 시도해 주십시오.
+                </em>
+              </div>
+              <div class="d_box_etc_txt">
+                <em class="d_color_red">시스템 오류가 발생했습니다.</em>
+              </div>
+            </div>
+            <!-- // d_group_form -->
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+    <div class="d_wrap_certify">
+      <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+        <form action="#" class="d_form_etc">
+          <fieldset>
+            <legend>ID/PW 찾기 입력 양식</legend>
+            <div class="d_wrap_img">
+              <img src="https://placehold.co/180x180" width="90" alt="">
+            </div>
+            <strong class="d_tit_txt">ID/PW 찾기</strong>
+      
+            <div class="d_container_tab">
+              <ul role="tablist" class="d_tab_login">
+                <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">아이디 찾기</a></li>
+                <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">비밀번호 변경</a></li>
+              </ul>
+              <div class="d_tab_panel active" data-tab-panel="tab1">
+                <strong class="blind">아이디 찾기 탭</strong>
+                
+                <div class="d_group_form">
+                  <dl class="d_list_form_info">
+                    <dt class="blind">
+                      <label for="userName">이름</label>
+                    </dt>
+                    <dd>
+                      <input type="text" id="userName" class="d_inp_comm" title="이름 입력" placeholder="이름 입력">
+                    </dd>
+      
+                    <dt class="blind">
+                      <label for="userBirthday">생년월일</label>
+                    </dt>
+                    <dd>
+                      <input type="password" id="userBirthday" class="d_inp_comm" title="생년월일 입력" placeholder="생년월일 입력">
+                    </dd>
+                  </dl>
+      
+                  <div class="d_group_btns">
+                    <a href="#none" class="d_btn d_btn_black d_btn_etc">로그인</a>
+                    <a href="#none" class="d_btn d_btn_navy d_btn_etc">아이디 찾기</a>
+                  </div>
+      
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_blue">홍길동</em> 님의 아이디는 <em class="d_color_blue">abc1234</em> 입니다.
+                  </div>
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_red">
+                      전송 시스템에 오류가 발생했습니다<br>
+                      관리자에게 문의해 주세요
+                    </em>
+                  </div>
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_red">
+                      입력하신 정보와 일치하는 아이디가 없습니다.<br>
+                      정보를 확인하시고 다시 시도해 주십시오.
+                    </em>
+                  </div>
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_red">시스템 오류가 발생했습니다.</em>
+                  </div>
+                </div>
+                <!-- // d_group_form -->
+              </div>
+              <div class="d_tab_panel" data-tab-panel="tab2">
+                <strong class="blind">비밀번호 변경 탭</strong>
+      
+                <div class="d_group_form">
+                  <dl class="d_list_form_info">
+                    <dt class="blind">
+                      <label for="userId">아이디</label>
+                    </dt>
+                    <dd>
+                      <input type="text" id="userId" class="d_inp_comm" title="아이디 입력" placeholder="아이디 입력">
+                    </dd>
+                    
+                    <dt class="blind">
+                      <label for="userPassword">현재 비밀번호</label>
+                    </dt>
+                    <dd>
+                      <input type="password" id="userPassword" class="d_inp_comm" title="현재 비밀번호 입력" placeholder="현재 비밀번호 입력">
+                    </dd>
+      
+                    <dt class="blind">
+                      <label for="userNewPassword">새 비밀번호</label>
+                    </dt>
+                    <dd>
+                      <input type="password" id="userNewPassword" class="d_inp_comm" title="새 비밀번호 입력" placeholder="새 비밀번호 입력">
+                    </dd>
+      
+                    <dt class="blind">
+                      <label for="userNewPassword2">새 비밀번호 확인</label>
+                    </dt>
+                    <dd>
+                      <input type="password" id="userNewPassword2" class="d_inp_comm" title="새 비밀번호 확인 입력" placeholder="새 비밀번호 확인 입력">
+                    </dd>
+                  </dl>
+      
+                  <div class="d_group_btns">
+                    <a href="#none" class="d_btn d_btn_black d_btn_etc">로그인</a>
+                    <a href="#none" class="d_btn d_btn_navy d_btn_etc">비밀번호 변경</a>
+                  </div>
+      
+                  <div class="d_box_etc_txt">
+                    비밀번호가 변경되었습니다.
+                  </div>
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_red">
+                      전송 시스템에 오류가 발생했습니다<br>
+                      관리자에게 문의해 주세요
+                    </em>
+                  </div>
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_red">
+                      입력하신 정보와 일치하는 아이디가 없습니다.<br>
+                      정보를 확인하시고 다시 시도해 주십시오.
+                    </em>
+                  </div>
+                  <div class="d_box_etc_txt">
+                    <em class="d_color_red">시스템 오류가 발생했습니다.</em>
+                  </div>
+                </div>
+                <!-- // d_group_form -->
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue mt50 mb20">휴대폰 인증 / 공동인증서</strong>
+
+<div class="d_wrap_certify">
+  <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+    <form action="#" class="d_form_etc">
+      <fieldset>
+        <legend>휴대폰 인증 입력 양식</legend>
+        
+        <div class="d_container_tab">
+          <ul role="tablist" class="d_tab_login">
+            <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">휴대폰인증</a></li>
+            <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">공동인증서</a></li>
+          </ul>
+          <div class="d_tab_panel active" data-tab-panel="tab1">
+            <strong class="blind">휴대폰인증 탭</strong>
+            
+            <div class="d_group_form">
+              <div class="d_wrap_img">
+                <img src="../../../images/components/ico_phone.png" width="90" alt="">
+              </div>
+              <strong class="d_tit_txt">휴대폰인증</strong>
+              <p class="d_desc_txt">
+                휴대폰 인증 서비스는 본인의 휴대전화번호를 이용하여<br>
+                가상 식별번호를 부여받아 활용하는 본인확인 서비스입니다.
+              </p>
+  
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_black d_btn_etc">인증하기</a>
+              </div>
+  
+              
+            </div>
+            <!-- // d_group_form -->
+          </div>
+          <div class="d_tab_panel" data-tab-panel="tab2">
+            <strong class="blind">공동인증서 탭</strong>
+  
+            <div class="d_group_form">
+              <div class="d_wrap_img">
+                <img src="../../../images/components/ico_certify.png" width="90" alt="">
+              </div>
+              <strong class="d_tit_txt">공동인증서</strong>
+              <p class="d_desc_txt">
+                공동인증서는 사용자의 신원 확인과 전자 서명 기능을<br>
+                제공하는 디지털 인증서입니다.
+              </p>
+  
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_black d_btn_etc">인증하기</a>
+              </div>
+            </div>
+            <!-- // d_group_form -->
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+    <div class="d_wrap_certify">
+      <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+        <form action="#" class="d_form_etc">
+          <fieldset>
+            <legend>휴대폰 인증 입력 양식</legend>
+            
+            <div class="d_container_tab">
+              <ul role="tablist" class="d_tab_login">
+                <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">휴대폰인증</a></li>
+                <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">공동인증서</a></li>
+              </ul>
+              <div class="d_tab_panel active" data-tab-panel="tab1">
+                <strong class="blind">휴대폰인증 탭</strong>
+                
+                <div class="d_group_form">
+                  <div class="d_wrap_img">
+                    <img src="../../../images/components/ico_phone.png" width="90" alt="">
+                  </div>
+                  <strong class="d_tit_txt">휴대폰인증</strong>
+                  <p class="d_desc_txt">
+                    휴대폰 인증 서비스는 본인의 휴대전화번호를 이용하여<br>
+                    가상 식별번호를 부여받아 활용하는 본인확인 서비스입니다.
+                  </p>
+      
+                  <div class="d_group_btns">
+                    <a href="#none" class="d_btn d_btn_black d_btn_etc">인증하기</a>
+                  </div>
+      
+                  
+                </div>
+                <!-- // d_group_form -->
+              </div>
+              <div class="d_tab_panel" data-tab-panel="tab2">
+                <strong class="blind">공동인증서 탭</strong>
+      
+                <div class="d_group_form">
+                  <div class="d_wrap_img">
+                    <img src="../../../images/components/ico_certify.png" width="90" alt="">
+                  </div>
+                  <strong class="d_tit_txt">공동인증서</strong>
+                  <p class="d_desc_txt">
+                    공동인증서는 사용자의 신원 확인과 전자 서명 기능을<br>
+                    제공하는 디지털 인증서입니다.
+                  </p>
+      
+                  <div class="d_group_btns">
+                    <a href="#none" class="d_btn d_btn_black d_btn_etc">인증하기</a>
+                  </div>
+                </div>
+                <!-- // d_group_form -->
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+<strong class="g-tit3 d_color_blue mt50 mb20">일반 / 75세 이상 회원가입</strong>
+
+<div class="d_wrap_certify">
+  <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+    <form action="#" class="d_form_etc">
+      <fieldset>
+        <legend>회원가입 입력 양식</legend>
+        
+        <div class="d_container_tab">
+          <ul role="tablist" class="d_tab_login">
+            <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">일반 회원가입</a></li>
+            <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">75세 이상 가입</a></li>
+          </ul>
+          <div class="d_tab_panel active" data-tab-panel="tab1">
+            <strong class="blind">일반 회원가입 탭</strong>
+            
+            <div class="d_group_form">
+              <div class="d_wrap_img">
+                <img src="../../../images/components/ico_young.png" width="90" alt="">
+              </div>
+              <strong class="d_tit_txt">일반 회원가입</strong>
+  
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_navy d_btn_etc">가입하기</a>
+              </div>
+  
+              
+            </div>
+            <!-- // d_group_form -->
+          </div>
+          <div class="d_tab_panel" data-tab-panel="tab2">
+            <strong class="blind">75세 이상 회원가입 탭</strong>
+  
+            <div class="d_group_form">
+              <div class="d_wrap_img">
+                <img src="../../../images/components/ico_old.png" width="90" alt="">
+              </div>
+              <strong class="d_tit_txt">75세 이상 회원가입</strong>
+  
+              <div class="d_group_btns">
+                <a href="#none" class="d_btn d_btn_navy d_btn_etc">가입하기</a>
+              </div>
+            </div>
+            <!-- // d_group_form -->
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+    <div class="d_wrap_certify">
+      <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+        <form action="#" class="d_form_etc">
+          <fieldset>
+            <legend>회원가입 입력 양식</legend>
+            
+            <div class="d_container_tab">
+              <ul role="tablist" class="d_tab_login">
+                <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">일반 회원가입</a></li>
+                <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">75세 이상 가입</a></li>
+              </ul>
+              <div class="d_tab_panel active" data-tab-panel="tab1">
+                <strong class="blind">일반 회원가입 탭</strong>
+                
+                <div class="d_group_form">
+                  <div class="d_wrap_img">
+                    <img src="../../../images/components/ico_young.png" width="90" alt="">
+                  </div>
+                  <strong class="d_tit_txt">일반 회원가입</strong>
+      
+                  <div class="d_group_btns">
+                    <a href="#none" class="d_btn d_btn_navy d_btn_etc">가입하기</a>
+                  </div>
+      
+                  
+                </div>
+                <!-- // d_group_form -->
+              </div>
+              <div class="d_tab_panel" data-tab-panel="tab2">
+                <strong class="blind">75세 이상 회원가입 탭</strong>
+      
+                <div class="d_group_form">
+                  <div class="d_wrap_img">
+                    <img src="../../../images/components/ico_old.png" width="90" alt="">
+                  </div>
+                  <strong class="d_tit_txt">75세 이상 회원가입</strong>
+      
+                  <div class="d_group_btns">
+                    <a href="#none" class="d_btn d_btn_navy d_btn_etc">가입하기</a>
+                  </div>
+                </div>
+                <!-- // d_group_form -->
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/timeline.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>타임라인</a>
+  <a href="<%= _src %>html/components/templates/prepare.html" class="g-bottom-link">페이지 준비<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

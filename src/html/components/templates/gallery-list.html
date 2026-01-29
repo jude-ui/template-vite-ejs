@@ -1,0 +1,1026 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'gallery-list', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/gallery-list.html">갤러리 리스트</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">갤러리 리스트</h3>
+
+<strong class="g-tit3 d_color_blue">갤러리 리스트 타입 1 (제목 + 날짜)</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>다른 갤러리 리스트 타입들의 기본이 되는 타입</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)은 기본 2줄 말줄임</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)에 <span class="d_color_red">.line_clamp1</span> 클래스 추가하여 1줄 말줄임 처리 가능</li>
+  <li><span class="d_color_red">.d_txt_date</span>(날짜)는 말줄임 없음</li>
+  <li>a태그 제거해서 사용 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 130px">
+      <col style="width: 80px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row">공통</th>
+        <td class="tl"><span class="d_color_black">--img-ratio</span></td>
+        <td>4 / 3</td>
+        <td class="tl">갤러리 리스트 썸네일 비율</td>
+      </tr>
+      <tr>
+        <th scope="row">모바일</th>
+        <td class="tl"><span class="d_color_black">--grid-col</span></td>
+        <td>1</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-grid-col</span></td>
+        <td>3</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1420px 이상</th>
+        <td class="tl"><span class="d_color_black">--1420-grid-col</span></td>
+        <td>4</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_gallery">
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/400x300" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt">링크가 필요 없다면 a태그만 제거</strong>
+      <div class="d_txt_date">2024-01-01</div>
+    </div>
+  </li>
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄</strong>
+        <div class="d_txt_date">2024-01-01</div>
+      </div>
+    </a>
+  </li>
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄</strong>
+        <div class="d_txt_date">2024-01-01</div>
+      </div>
+    </a>
+  </li>
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄 제목은 2줄</strong>
+        <div class="d_txt_date">2024-01-01</div>
+      </div>
+    </a>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_gallery" style="--grid-col-1420: 4">
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x300" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">제목</strong>
+            <div class="d_txt_date">2024-01-01</div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x300" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">제목</strong>
+            <div class="d_txt_date">2024-01-01</div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue">갤러리 리스트 타입 1-1 (제목 + 설명 + 주소)</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li class="d_color_red">타입 1과 컬럼 시스템 동일</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)은 기본 2줄 말줄임</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)에 <span class="d_color_red">.line_clamp1</span> 클래스 추가하여 1줄 말줄임 처리 가능</li>
+  <li><span class="d_color_red">.d_txt_desc</span>(설명)은 기본 2줄 말줄임</li>
+  <li><span class="d_color_red">.d_txt_location</span>(주소)는 말줄임 없음</li>
+  <li>a태그 제거해서 사용 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 130px">
+      <col style="width: 80px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row">공통</th>
+        <td class="tl"><span class="d_color_black">--img-ratio</span></td>
+        <td>4 / 3</td>
+        <td class="tl">갤러리 리스트 썸네일 비율</td>
+      </tr>
+      <tr>
+        <th scope="row">모바일</th>
+        <td class="tl"><span class="d_color_black">--grid-col</span></td>
+        <td>1</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-grid-col</span></td>
+        <td>3</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1420px 이상</th>
+        <td class="tl"><span class="d_color_black">--1420-grid-col</span></td>
+        <td>4</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- 실제 코드 -->
+<ul class="d_list_gallery">
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/400x300" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt line_clamp1">링크가 필요 없는 경우</strong>
+      <p class="d_txt_desc">
+        a 태그를 제거
+      </p>
+      <div class="d_txt_location">
+        <i class="fa-solid fa-location-dot d_color_blue"></i>
+        광주 광산구 광산로 26번길 15
+      </div>
+    </div>
+  </li>
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt line_clamp1">제목은 1줄 말줄임 제목은 1줄 말줄임 제목은 1줄 말줄임 제목은 1줄 말줄임 제목은 1줄 말줄임 제목은 1줄 말줄임 제목은 1줄 말줄임</strong>
+        <p class="d_txt_desc">
+          설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임 설명은 2줄 말줄임
+        </p>
+        <div class="d_txt_location">
+          <i class="fa-solid fa-location-dot d_color_blue"></i>
+          주소는 말줄임 없음
+        </div>
+      </div>
+    </a>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_gallery">
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/400x300" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong class="d_tit_txt line_clamp1">제목</strong>
+          <p class="d_txt_desc">
+            설명
+          </p>
+          <div class="d_txt_location">
+            <i class="fa-solid fa-location-dot d_color_blue"></i>
+            주소
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x300" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt line_clamp1">제목</strong>
+            <p class="d_txt_desc">
+              설명
+            </p>
+            <div class="d_txt_location">
+              <i class="fa-solid fa-location-dot d_color_blue"></i>
+              주소
+            </div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">갤러리 리스트 타입 2</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li><span class="d_color_red">.d_wrap_thumb</span> 제거로 이미지 유/무 대응 가능</li>
+  <li>하단에 버튼을 넣을 경우 감싸는 a태그를 제거해서 사용</li>
+  <li class="mt5"><span class="d_color_red">.d_tit_txt</span>(타이틀)은 기본 2줄 말줄임</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)에 <span class="d_color_red">.line_clamp1</span> 클래스 추가하여 1줄 말줄임 처리 가능</li>
+  <li><span class="d_color_red">.d_txt_date</span>(날짜)는 말줄임 없음</li>
+  <li>a태그 제거해서 사용 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 130px">
+      <col style="width: 80px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row">공통</th>
+        <td class="tl"><span class="d_color_black">--img-ratio</span></td>
+        <td>4 / 3</td>
+        <td class="tl">갤러리 리스트 썸네일 비율</td>
+      </tr>
+      <tr>
+        <th scope="row">모바일</th>
+        <td class="tl"><span class="d_color_black">--grid-col</span></td>
+        <td>1</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-grid-col</span></td>
+        <td>3</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1420px 이상</th>
+        <td class="tl"><span class="d_color_black">--1420-grid-col</span></td>
+        <td>4</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_gallery type2">
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">1층 소회관1</strong>
+        <dl>
+          <dt>수용인원</dt>
+          <dd>6명</dd>
+          <dt>사용방법</dt>
+          <dd>.d_wrap_thumb과 .d_cont_thumb을 <span class="d_color_red">a태그로 감싸서</span> 사용가능</dd>
+        </dl>
+      </div>
+    </a>
+  </li>
+
+  <li>
+    <a href="#none">
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">1층 소회관1</strong>
+        <dl>
+          <dt>이용시간</dt>
+          <dd>09:00~18:00 (점심시간12:00~13:00)</dd>
+          <dt>사용방법</dt>
+          <dd>이미지를 안쓸 경우 .d_wrap_thumb 구조를 제거</dd>
+        </dl>
+      </div>
+    </a>
+  </li>
+
+  <li>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt">1층 소회관1</strong>
+      <dl>
+        <dt>수용인원</dt>
+        <dd>6명</dd>
+        <dt>사용방법</dt>
+        <dd><span class="d_color_red">a태그는 중첩 X</span> 때문에 a태그로 된 버튼이 들어가야할 경우 .d_wrap_thumb과 .d_cont_thumb을 감싸고 있는 a태그를 제거</dd>
+      </dl>
+      <div class="d_group_btn">
+        <a href="#none" class="d_btn d_btn_white">상세보기</a>
+        <a href="#none" class="d_btn d_btn_blue">예약하기</a>
+      </div>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_gallery type2">
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x300" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">타이틀</strong>
+            <dl>
+              <dt>제목</dt>
+              <dd>설명</dd>
+              <dt>제목</dt>
+              <dd>설명</dd>
+            </dl>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a href="#none">
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">타이틀</strong>
+            <dl>
+              <dt>제목</dt>
+              <dd>설명</dd>
+              <dt>제목</dt>
+              <dd>설명</dd>
+            </dl>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <div class="d_cont_thumb">
+          <strong class="d_tit_txt">타이틀</strong>
+            <dl>
+              <dt>제목</dt>
+              <dd>설명</dd>
+              <dt>제목</dt>
+              <dd>설명</dd>
+            </dl>
+          <div class="d_group_btn">
+            <a href="#none" class="d_btn d_btn_teal">버튼</a>
+            <a href="#none" class="d_btn d_btn_teal">버튼</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">갤러리 리스트 타입 3</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>갤러리 리스트 타입 1과 다른 점은 제목이 조금 더 큼</li>
+  <li class="mt5"><span class="d_color_red">.d_tit_txt</span>(타이틀)은 기본 2줄 말줄임</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)에 <span class="d_color_red">.line_clamp1</span> 클래스 추가하여 1줄 말줄임 처리 가능</li>
+  <li>
+    <strong class="d_color_black">기본 태그는 색상 3가지</strong>
+    <ul class="d_list type8 pt5">
+      <li>.tag1 : <span style="color:#3F8E00">#3F8E00</span></li>
+      <li>.tag2 : <span style="color:#3F68B6">#3F68B6</span></li>
+      <li>.tag3 : <span style="color:#666">#666</span></li>
+      <li>다른 색상이 필요할 경우 기본 색상 번호를 추가 또는 공통 컬러(ex. <span class="d_bg_red d_color_white">.d_bg_red</span>)를 사용하여 적용</li>
+    </ul>
+  </li>
+  <li>
+    <strong class="d_color_black">아래 재고 없음 케이스처럼 딤 처리는 <span class="d_color_red">.dim</span> 요소를 이미지 태그 다음에 넣어줘서 적용 가능</strong>
+  </li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 130px">
+      <col style="width: 80px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row">공통</th>
+        <td class="tl"><span class="d_color_black">--img-ratio</span></td>
+        <td>4 / 3</td>
+        <td class="tl">갤러리 리스트 썸네일 비율</td>
+      </tr>
+      <tr>
+        <th scope="row">모바일</th>
+        <td class="tl"><span class="d_color_black">--grid-col</span></td>
+        <td>1</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-grid-col</span></td>
+        <td>3</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1420px 이상</th>
+        <td class="tl"><span class="d_color_black">--1420-grid-col</span></td>
+        <td>4</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_gallery type3">
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+        <div class="d_group_tag">
+          <div class="tag1">물품공유</div>
+          <div class="tag2">일이삼</div>
+          <div class="tag3">생활</div>
+        </div>
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">요가매트 NBR 16mm</strong>
+        <dl>
+          <dt>보유량</dt>
+          <dd>3</dd>
+          <dt>재고량</dt>
+          <dd>1</dd>
+        </dl>
+      </div>
+    </a>
+  </li>
+
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/400x300" alt="">
+      <div class="d_group_tag">
+        <div class="tag1">물품공유</div>
+        <div class="tag3">생활</div>
+      </div>
+    </div>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt">링크가 필요 없는 경우 제거</strong>
+      <dl>
+        <dt>보유량</dt>
+        <dd>3</dd>
+        <dt>재고량</dt>
+        <dd>1</dd>
+      </dl>
+    </div>
+  </li>
+
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x300" alt="">
+        <div class="dim">재고없음</div>
+        <div class="d_group_tag">
+          <div class="tag2">물품공유방</div>
+          <div class="tag3">캠핑</div>
+        </div>
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">요가매트 NBR 16mm</strong>
+        <dl>
+          <dt>보유량</dt>
+          <dd>3</dd>
+          <dt>재고량</dt>
+          <dd>1</dd>
+        </dl>
+      </div>
+    </a>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_gallery type3">
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x300" alt="">
+            <div class="d_group_tag">
+              <div class="tag1">태그1</div>
+              <div class="tag2">태그2</div>
+              <div class="tag3">태그3</div>
+            </div>
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">타이틀</strong>
+            <dl>
+              <dt>제목</dt>
+              <dd>설명</dd>
+              <dt>제목</dt>
+              <dd>설명</dd>
+            </dl>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/400x300" alt="">
+          <div class="d_group_tag">
+            <div class="tag1">태그1</div>
+            <div class="tag2">태그2</div>
+            <div class="tag3">태그3</div>
+          </div>
+        </div>
+        <div class="d_cont_thumb">
+          <strong class="d_tit_txt">타이틀</strong>
+          <dl>
+            <dt>제목</dt>
+            <dd>설명</dd>
+            <dt>제목</dt>
+            <dd>설명</dd>
+          </dl>
+        </div>
+      </li>
+
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x300" alt="">
+            <div class="dim">딤드</div>
+            <div class="d_group_tag">
+              <div class="tag1">태그1</div>
+              <div class="tag2">태그2</div>
+              <div class="tag3">태그3</div>
+            </div>
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">타이틀</strong>
+            <dl>
+              <dt>제목</dt>
+              <dd>설명</dd>
+              <dt>제목</dt>
+              <dd>설명</dd>
+            </dl>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue">갤러리 리스트 poster 타입</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li class="mt5"><span class="d_color_red">.d_tit_txt</span>(타이틀)은 기본 2줄 말줄임</li>
+  <li><span class="d_color_red">.d_tit_txt</span>(타이틀)에 <span class="d_color_red">.line_clamp1</span> 클래스 추가하여 1줄 말줄임 처리 가능</li>
+  <li>
+    <strong class="d_color_black">네모난 태그 기본 색상 2가지</strong>
+    <ul class="d_list type8">
+      <li>.tag1 : <span style="color:#FF6363">#FF6363</span></li>
+      <li>.tag2 : <span style="color:#515151">#515151</span></li>
+    </ul>
+  </li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 130px">
+      <col style="width: 80px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row">공통</th>
+        <td class="tl"><span class="d_color_black">--img-ratio</span></td>
+        <td>195 / 260</td>
+        <td class="tl">갤러리 리스트 썸네일 비율</td>
+      </tr>
+      <tr>
+        <th scope="row">모바일</th>
+        <td class="tl"><span class="d_color_black">--grid-col</span></td>
+        <td>1</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1420px 이상</th>
+        <td class="tl"><span class="d_color_black">--1420-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_gallery type_poster">
+  <li>
+    <div class="d_wrap_thumb">
+      <a href="#none">
+        <img src="https://placehold.co/195x260" alt="">
+        <div class="d_group_tag d_type_rect">
+          <div class="tag1">접수중</div>
+        </div>
+      </a>
+    </div>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt">가을맞이 퀄트클래스, 에코백 만들기</strong>
+      <dl>
+        <dt>인원</dt>
+        <dd>15/15명 (대기자 1/3명)</dd>
+        <dt>일시</dt>
+        <dd>2023-10-28(토) 14:00~16:00</dd>
+        <dt>참가비</dt>
+        <dd>5,000원</dd>
+        <dt>장소</dt>
+        <dd>광산공유센터 2층 공유체험실</dd>
+      </dl>
+      <div class="d_group_btn">
+        <a href="#none" class="d_btn d_btn_white">상세보기</a>
+        <a href="#none" class="d_btn d_btn_blue">예약하기</a>
+      </div>
+    </div>
+  </li>
+  
+  <li>
+    <div class="d_wrap_thumb">
+      <a href="#none">
+        <img src="https://placehold.co/195x260" alt="">
+        <div class="d_group_tag d_type_rect">
+          <div class="tag2">접수마감</div>
+        </div>
+      </a>
+    </div>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt">가을맞이 퀄트클래스, 에코백 만들기</strong>
+      <dl>
+        <dt>인원</dt>
+        <dd>15/15명 (대기자 1/3명)</dd>
+        <dt>일시</dt>
+        <dd>2023-10-28(토) 14:00~16:00</dd>
+        <dt>참가비</dt>
+        <dd>5,000원</dd>
+        <dt>장소</dt>
+        <dd>광산공유센터 2층 공유체험실</dd>
+      </dl>
+      <div class="d_group_btn">
+        <a href="#none" class="d_btn d_btn_white">상세보기</a>
+        <a href="#none" class="d_btn d_btn_gray">신청불가</a>
+      </div>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_gallery type_poster">
+      <li>
+        <div class="d_wrap_thumb">
+          <a href="#none">
+            <img src="https://placehold.co/195x260" alt="">
+            <div class="d_group_tag d_type_rect">
+              <div class="tag1">태그 1</div>
+            </div>
+          </a>
+        </div>
+        <div class="d_cont_thumb">
+          <strong class="d_tit_txt">타이틀</strong>
+          <dl>
+            <dt>제목</dt>
+            <dd>설명</dd>
+            <dt>제목</dt>
+            <dd>설명</dd>
+          </dl>
+          <div class="d_group_btn">
+            <a href="#none" class="d_btn d_btn_white">상세보기</a>
+            <a href="#none" class="d_btn d_btn_blue">예약하기</a>
+          </div>
+        </div>
+      </li>
+      
+      <li>
+        <div class="d_wrap_thumb">
+          <a href="#none">
+            <img src="https://placehold.co/195x260" alt="">
+            <div class="d_group_tag d_type_rect">
+              <div class="tag2">태그 2</div>
+            </div>
+          </a>
+        </div>
+        <div class="d_cont_thumb">
+          <strong class="d_tit_txt">타이틀</strong>
+          <dl>
+            <dt>제목</dt>
+            <dd>설명</dd>
+            <dt>제목</dt>
+            <dd>설명</dd>
+          </dl>
+          <div class="d_group_btn">
+            <a href="#none" class="d_btn d_btn_white">상세보기</a>
+            <a href="#none" class="d_btn d_btn_teal">신청불가</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">갤러리 리스트 배너 타입</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>배너 이미지 처럼 가로가 긴 이미지를 위한 타입</li>
+  <li>type2, type3 등과 함께 사용 가능</li>
+  <li>.d_list_gallery 요소에 .d_type_bnr을 추가로 붙여서 구현</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 130px">
+      <col style="width: 80px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row">모바일</th>
+        <td class="tl"><span class="d_color_black">--grid-col</span></td>
+        <td>1</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-grid-col</span></td>
+        <td>2</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-grid-col</span></td>
+        <td>3</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+      <tr>
+        <th scope="row">1420px 이상</th>
+        <td class="tl"><span class="d_color_black">--1420-grid-col</span></td>
+        <td>4</td>
+        <td class="tl">갤러리 리스트 컬럼 수</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_gallery d_type_bnr">
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/200x64" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong class="d_tit_txt">a태그로 된 버튼이 있을 경우 li > a를 제거 / 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄</strong>
+      <dl>
+        <dt>사용방법</dt>
+        <dd>.d_wrap_thumb 요소와 .d_cont_thumb 요소를 감싸고 있는 a 태그를 제거</dd>
+      </dl>
+
+      <div class="d_group_btn">
+        <a href="#none" class="d_btn d_btn_white">상세보기</a>
+        <a href="#none" class="d_btn d_btn_blue">예약하기</a>
+      </div>
+    </div>
+  </li>
+  <li>
+    <a href="#none">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/200x64" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong class="d_tit_txt">타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄 타이틀 2줄</strong>
+        <dl>
+          <dt>사용방법</dt>
+          <dd>.d_wrap_thumb 요소와 .d_cont_thumb 요소를 감싸고 있는 a 태그를 제거</dd>
+        </dl>
+      </div>
+    </a>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_gallery d_type_bnr">
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/200x64" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong class="d_tit_txt">타이틀</strong>
+          <dl>
+            <dt>제목</dt>
+            <dd>설명</dd>
+          </dl>
+  
+          <div class="d_group_btn">
+            <a href="#none" class="d_btn d_btn_teal">버튼</a>
+            <a href="#none" class="d_btn d_btn_teal">버튼</a>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <a href="#none">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/200x64" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong class="d_tit_txt">타이틀</strong>
+            <dl>
+              <dt>제목</dt>
+              <dd>설명</dd>
+            </dl>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/description-list.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>정의/설명 목록(dl)</a>
+  <a href="<%= _src %>html/components/templates/timeline.html" class="g-bottom-link">타임라인<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

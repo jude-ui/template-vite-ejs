@@ -1,0 +1,57 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-cursor';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName,
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+<!-- ////////////////////////////////////////////////// -->
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.cursor_auto</td><td>cursor: auto</td></tr>
+    <tr><td>.cursor_default</td><td>cursor: default</td></tr>
+    <tr><td>.cursor_pointer</td><td>cursor: pointer</td></tr>
+    <tr><td>.cursor_not_allowed</td><td>cursor: not-allowed</td></tr>
+    <tr><td>.cursor_move</td><td>cursor: move</td></tr>
+    <tr><td>.cursor_wait</td><td>cursor: wait</td></tr>
+    <tr><td>.cursor_text</td><td>cursor: text</td></tr>
+    <tr><td>.cursor_help</td><td>cursor: help</td></tr>
+    <tr><td>.cursor_grab</td><td>cursor: grab</td></tr>
+    <tr><td>.cursor_grabbing</td><td>cursor: grabbing</td></tr>
+    <tr><td>.cursor_all-scroll</td><td>cursor: all-scroll</td></tr>
+    <tr><td>.cursor_zoom_in</td><td>cursor: zoom-in</td></tr>
+    <tr><td>.cursor_zoom_out</td><td>cursor: zoom-out</td></tr>
+  </tbody>
+</table>
+
+<!-- ////////////////////////////////////////////////// -->
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

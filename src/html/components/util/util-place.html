@@ -1,0 +1,76 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-place';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName,
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+<!-- ////////////////////////////////////////////////// -->
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.place_c_center</td><td>place-content: center</td></tr>
+    <tr><td>.place_c_center_safe</td><td>place-content: safe center</td></tr>
+    <tr><td>.place_c_start</td><td>place-content: start</td></tr>
+    <tr><td>.place_c_end</td><td>place-content: end</td></tr>
+    <tr><td>.place_c_end_safe</td><td>place-content: safe end</td></tr>
+    <tr><td>.place_c_between</td><td>place-content: space-between</td></tr>
+    <tr><td>.place_c_around</td><td>place-content: space-around</td></tr>
+    <tr><td>.place_c_evenly</td><td>place-content: space-evenly</td></tr>
+    <tr><td>.place_c_baseline</td><td>place-content: baseline</td></tr>
+    <tr><td>.place_c_stretch</td><td>place-content: stretch</td></tr>
+
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.place_i_start</td><td>place-items: start</td></tr>
+    <tr><td>.place_i_end</td><td>place-items: end</td></tr>
+    <tr><td>.place_i_end_safe</td><td>place-items: safe</td> end</tr>
+    <tr><td>.place_i_center</td><td>place-items: center</td></tr>
+    <tr><td>.place_i_center_safe</td><td>place-items: safe</td> center</tr>
+    <tr><td>.place_i_baseline</td><td>place-items: baseline</td></tr>
+    <tr><td>.place_i_stretch</td><td>place-items: stretch</td></tr>
+
+    <tr><td></td><td></td></tr>
+    
+    <tr><td>.place_s_auto</td><td>place-self: auto</td></tr>
+    <tr><td>.place_s_start</td><td>place-self: start</td></tr>
+    <tr><td>.place_s_end</td><td>place-self: end</td></tr>
+    <tr><td>.place_s_end_safe</td><td>place-self: safe</td> end</tr>
+    <tr><td>.place_s_center</td><td>place-self: center</td></tr>
+    <tr><td>.place_s_center_safe</td><td>place-self: safe</td> center</tr>
+    <tr><td>.place_s_stretch</td><td>place-self: stretch</td></tr>
+  </tbody>
+</table>
+
+
+
+<!-- ////////////////////////////////////////////////// -->
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

@@ -1,0 +1,11 @@
+@use '../common/variable' as *;
+.d_img_box{display: flex;gap:20px;flex-wrap: wrap;align-items: flex-start;justify-content: center}
+.d_img_box img{max-width: 100%;min-width: 0}
+.d_img_box .d_cont_img{width: 100%;text-align: left}
+.d_info_box .d_img_box [class*=tit_type]{justify-content: flex-start}
+@media
+only screen and (min-width: $breakpoint-pc) {
+  .d_img_box{flex-wrap: nowrap}
+  .d_img_box .d_img_box{max-width: 40%}
+  .d_img_box .d_cont_img{flex:1;min-width: 0}
+}

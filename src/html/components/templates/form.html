@@ -1,0 +1,238 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'form', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/form.html">폼</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">폼</h3>
+
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>.d_form_wrap 요소에 .type_col 클래스 추가하여 1024 이상시에도 모바일 레이아웃 유지 가능</li>
+  <li>기본 dt 264px / dd 나머지 공간</li>
+  <li>하나의 dl에 dt dd dt dd 와 같이 2개 타이틀 삽입 가능</li>
+  <li>요소 요소 사이 간격은 <strong>.d_align_wrap 중첩과 .gap 클래스</strong>를 사용하여 해결</li>
+  <li><strong>기본 1024px</strong> 이하일 경우 컬럼 형태로 레이아웃 변경</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_form_wrap">
+
+  <dl>
+    <dt>일반 인풋 스타일<em class="txt_req">*</em></dt>
+    <dd>
+      <div class="d_align_wrap gap_10">
+        <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요">
+        <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요" value="내용을 입력중일 때">
+        <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요" value="비활성화 &amp; 입력된 상태" disabled="">
+      </div>
+    </dd>
+  </dl>
+
+  <dl>
+    <dt>셀렉트</dt>
+    <dd>
+      <div class="d_align_wrap gap_30">
+        <div class="d_align_wrap gap_10">
+          <div class="d_opt_comm max_w_200">
+            <select name="opt" id="opt">
+              <option value="0" selected="selected" disabled="disabled">내용을 선택하세요. 일이삼사오육칠팔구십일이삼사오육칠팔구십</option>
+              <option value="1">내용 1</option>
+              <option value="2">내용 2</option>
+            </select>
+            <i class="fa-solid fa-angle-down"></i>
+          </div>
+          
+          <button type="button" class="btn btn8">중복확인</button>
+        </div>
+
+        <div class="d_align_wrap gap_10">
+          <div class="d_date_comm">
+            <input type="date" class="d_inp_comm" data-placeholder="시작일">
+            <i class="fa-regular fa-calendar"></i>
+          </div>
+          부터
+          <div class="d_date_comm">
+            <input type="date" class="d_inp_comm" data-placeholder="종료일">
+            <i class="fa-regular fa-calendar"></i>
+          </div>
+          까지
+        </div>
+      </div>
+    </dd>
+  </dl>
+
+  <dl>
+    <dt>체크박스와 라디오 박스</dt>
+    <dd>
+      <div class="d_align_wrap gap_50">
+        <div class="d_align_wrap gap_20">
+          <div class="d_item_choice check">
+            <input type="checkbox" id="check50" name="check">
+            <label for="check50">
+              <span class="d_ico_choice"></span>미선택
+            </label>
+          </div>
+          
+          <div class="d_item_choice check">
+            <input type="checkbox" id="check51" name="check" checked="">
+            <label for="check51">
+              <span class="d_ico_choice"></span>선택했을때
+            </label>
+          </div>
+        </div>
+
+        <div class="d_align_wrap gap_20">
+          <div class="d_item_choice radio">
+            <input type="radio" id="radio50" name="radio50">
+            <label for="radio50">
+              <span class="d_ico_choice"></span>미선택
+            </label>
+          </div>
+
+          <div class="d_item_choice radio">
+            <input type="radio" id="radio51" name="radio50" checked="">
+            <label for="radio51">
+              <span class="d_ico_choice"></span>선택했을때
+            </label>
+          </div>
+        </div>
+      </div>
+    </dd>
+  </dl>
+
+  <dl>
+    <dt>일반 텍스트에어리어</dt>
+    <dd>
+      <textarea class="d_tf_comm" placeholder="내용을 입력하세요"></textarea>
+    </dd>
+  </dl>
+  
+</div>
+<!-- // d_form_wrap -->
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_form_wrap">
+
+      <dl>
+        <dt>일반 인풋 스타일</dt>
+        <dd>
+          <div class="d_align_wrap gap_10">
+            <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요">
+            <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요" value="내용을 입력중일 때">
+            <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요" value="비활성화 &amp; 입력된 상태" disabled="">
+          </div>
+        </dd>
+      </dl>
+      
+      <dl>
+        <dt>셀렉트</dt>
+        <dd>
+          <div class="d_align_wrap gap_30">
+            <div class="d_align_wrap gap_10">
+              <div class="d_opt_comm max_w_200">
+                <select name="opt" id="opt">
+                  <option value="0" selected="selected" disabled="disabled">내용을 선택하세요. 일이삼사오육칠팔구십일이삼사오육칠팔구십</option>
+                  <option value="1">내용 1</option>
+                  <option value="2">내용 2</option>
+                </select>
+                <i class="fa-solid fa-angle-down"></i>
+              </div>
+              
+              <button type="button" class="btn btn8">중복확인</button>
+            </div>
+
+            <div class="d_align_wrap gap_10">
+              <div class="d_date_comm">
+                <input type="date" class="d_inp_comm" data-placeholder="시작일">
+                <i class="fa-regular fa-calendar"></i>
+              </div>
+              부터
+              <div class="d_date_comm">
+                <input type="date" class="d_inp_comm" data-placeholder="종료일">
+                <i class="fa-regular fa-calendar"></i>
+              </div>
+              까지
+            </div>
+          </div>
+        </dd>
+      </dl>
+
+      <dl>
+        <dt>체크박스와 라디오 박스</dt>
+        <dd>
+          <div class="d_align_wrap gap_50">
+            <div class="d_align_wrap gap_20">
+              <div class="d_item_choice check">
+                <input type="checkbox" id="check52" name="check">
+                <label for="check52">
+                  <span class="d_ico_choice"></span>미선택
+                </label>
+              </div>
+              
+              <div class="d_item_choice check">
+                <input type="checkbox" id="check54" name="check" checked="">
+                <label for="check54">
+                  <span class="d_ico_choice"></span>선택했을때
+                </label>
+              </div>
+            </div>
+
+            <div class="d_align_wrap gap_20">
+              <div class="d_item_choice radio">
+                <input type="radio" id="radio55" name="radio51">
+                <label for="radio55">
+                  <span class="d_ico_choice"></span>미선택
+                </label>
+              </div>
+
+              <div class="d_item_choice radio">
+                <input type="radio" id="radio56" name="radio51" checked="">
+                <label for="radio56">
+                  <span class="d_ico_choice"></span>선택했을때
+                </label>
+              </div>
+            </div>
+          </div>
+        </dd>
+      </dl>
+
+      <dl>
+        <dt>일반 텍스트에어리어</dt>
+        <dd>
+          <textarea class="d_tf_comm" placeholder="내용을 입력하세요"></textarea>
+        </dd>
+      </dl>
+
+    </div>
+    <!-- // d_form_wrap -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/step-box.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>스텝 박스</a>
+  <a href="<%= _src %>html/components/templates/infobox.html" class="g-bottom-link">info 박스<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

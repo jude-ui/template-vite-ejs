@@ -1,0 +1,11 @@
+@use '../common/variable' as *;
+.d_page_prepare{display: flex;align-items: center;justify-content: center;flex-direction: column;margin-bottom: 30px;padding: 50px 0 60px;background:#F8F8F8;text-align: center}
+.d_page_prepare .d_ico_prepare{display: flex;align-items: center;justify-content: center;width: 90px;height: 90px;border-radius: 50%;font-size: 30px;color:#C4C4C4;background: #fff}
+.d_page_prepare .d_ico_prepare i{margin-left: 6px}
+.d_page_prepare .d_desc_prepare{width: 100%;padding-top: 26px;font-size: 15px;line-height: 22px;color:#7B7B7B;font-weight: 600;word-break: keep-all;word-wrap: break-word}
+@media only screen and (min-width: $breakpoint-pc) {
+  .d_page_prepare{margin: 0 auto 60px;padding: 80px 0;max-width: 1400px;width: 100%}
+  .d_page_prepare .d_ico_prepare{width: 130px;height: 130px;font-size: 48px}
+  .d_page_prepare .d_ico_prepare i{margin-left: 12px}
+  .d_page_prepare .d_desc_prepare{padding-top: 43px;font-size: 18px;line-height: 26px}
+}

@@ -1,0 +1,82 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '0. 공통',
+    'depth': '2. 로그인 관련__4. 회원가입',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const title = '회원가입';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title}) %>
+<body>
+<main id="mainContent">
+  <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+  <div class="d_wrap_certify">
+    <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+      <form action="#" class="d_form_etc">
+        <fieldset>
+          <legend>회원가입 입력 양식</legend>
+
+          <div class="d_container_tab">
+            <ul role="tablist" class="d_tab_login">
+              <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">일반 회원가입</a></li>
+              <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">75세 이상 가입</a></li>
+            </ul>
+            <div class="d_tab_panel active" data-tab-panel="tab1">
+              <strong class="blind">일반 회원가입 탭</strong>
+
+              <div class="d_group_form">
+                <div class="d_wrap_img">
+                  <img src="../../../images/components/ico_young.png" width="90" alt="">
+                </div>
+                <strong class="d_tit_txt">일반 회원가입</strong>
+
+                <div class="d_group_btns">
+                  <a href="#none" class="d_btn d_btn_primary d_btn_etc">가입하기</a>
+                </div>
+
+
+              </div>
+              <!-- // d_group_form -->
+            </div>
+            <div class="d_tab_panel" data-tab-panel="tab2">
+              <strong class="blind">75세 이상 회원가입 탭</strong>
+
+              <div class="d_group_form">
+                <div class="d_wrap_img">
+                  <img src="../../../images/components/ico_old.png" width="90" alt="">
+                </div>
+                <strong class="d_tit_txt">75세 이상 회원가입</strong>
+
+                <div class="d_group_btns">
+                  <a href="#none" class="d_btn d_btn_primary d_btn_etc">가입하기</a>
+                </div>
+              </div>
+              <!-- // d_group_form -->
+            </div>
+          </div>
+        </fieldset>
+      </form>
+      <div class="info_foot">
+        <a href="#none" class="link_logo"><img src="https://placehold.co/300x60" class="max_w_full" alt=""></a>
+        <small class="txt_copy">Copyright © 가민정보시스템. all rights reserved.</small>
+      </div>
+    </div>
+  </div>
+  <!-- // d_wrap_certify -->
+</main>
+<%- include('/html/app/include/_foot.html') %>
+</body>
+</html>

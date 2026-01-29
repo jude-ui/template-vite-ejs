@@ -1,0 +1,24 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '1. 메인',
+    'depth': '1. 메인',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const title = '메인 페이지';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+_%>
+<%- include('/html/app/layout/_header.html', { lang, title, isMain: true }) %>
+<main id="mainContent">
+  <!-- 메인 -->
+  <h2>메인 TEST<i class="fa-thin fa-circle-xmark"></i></h2>
+</main>
+<%- include('/html/app/layout/_footer.html') %>

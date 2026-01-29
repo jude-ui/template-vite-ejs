@@ -1,0 +1,27 @@
+@use '../common/variable' as *;
+.d_layer_comm, dialog{--layer-width: 650px;--layer-radius: 5px;--layer-head-bg-color: #000;display: flex;align-items: center;justify-content: center;position: fixed;top: 0;left: 0;right: 0;bottom: 0;z-index: 9999;background: rgba(0, 0, 0, 0.6);opacity: 0;visibility: hidden;transition: .3s}
+.d_layer_comm.on, dialog[open]{opacity: 1;visibility: visible}
+dialog::backdrop{display: none}
+.d_layer_comm .d_inner_layer, dialog .d_inner_layer{display: flex;flex-direction: column;position: relative;max-width: calc(100% - 40px);max-height: calc(100% - 60px);width: var(--layer-width)}
+.d_layer_comm .d_layer_body, dialog .d_layer_body{border-radius: 0 0 var(--layer-radius) var(--layer-radius);background: #fff}
+.d_layer_comm .d_layer_head, dialog .d_layer_head{flex:none;border-radius: var(--layer-radius) var(--layer-radius) 0 0;background: var(--layer-head-bg-color)}
+.d_layer_comm.sm, dialog.sm{--layer-width: 340px}
+.d_layer_comm.md, dialog.md{--layer-width: 520px}
+.d_layer_comm.lg, dialog.lg{--layer-width: 900px}
+.d_layer_comm.xlg, dialog.xlg{--layer-width: 1350px}
+
+.d_layer_comm .d_layer_head > .d_head_txt{display: flex;align-items: center;gap:8px;padding:15px 65px 15px 20px;font-size: 16px;line-height: 20px;color:#fff;text-align: left}
+.d_layer_comm .d_layer_head > .d_head_txt i{font-size: 1em}
+.d_layer_comm .d_layer_body{flex:1;overflow: auto;padding:20px}
+.d_layer_comm .d_layer_body > .d_tit_layer{display: flex;gap:10px;align-items: flex-start;padding-bottom: 20px;font-weight: 800;font-size: 22px;line-height: 27px;color:#000}
+.d_layer_comm .d_list li{font-size: 14px;line-height: 19px}
+.d_layer_comm .d_btn_close{display: flex;justify-content: center;align-items: center;position: absolute;top:0;right: 0;width: 55px;height: 50px;font-size: 28px;color:#fff}
+
+@media
+only screen and (min-width: $breakpoint-pc) {
+  .d_layer_comm .d_layer_body{padding:30px}
+  .d_layer_comm .d_layer_head > .d_head_txt{padding:15px 69px 15px 30px;font-size: 20px;line-height: 24px}
+  .d_layer_comm .d_layer_body > .d_tit_layer{font-size: 26px;line-height: 29px}
+  .d_layer_comm .d_list li{font-size: 16px;line-height: 22px}
+  .d_layer_comm .d_btn_close{width: 59px;height: 54px}
+}

@@ -1,0 +1,731 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'layer', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/layer.html">레이어</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">레이어 팝업</h3>
+
+<strong class="block d_color_blue pt30">팝업 샘플</strong>
+<ul class="d_list type2 ">
+  <li class="mt10">
+    <strong class="d_color_teal">타입별 레이어 사이즈</strong>
+    <ul class="d_list type8 pt0">
+      <li><strong class="d_color_danger fw500">.sm</strong> : width: 340px</li>
+      <li><strong class="d_color_danger fw500">.md</strong> : width: 520px</li>
+      <li><strong class="d_color_danger fw500">기본(클래스 추가x)</strong> : width: 650px</li>
+      <li><strong class="d_color_danger fw500">.lg</strong> : width: 900px</li>
+      <li><strong class="d_color_danger fw500">.xlg</strong> : width: 1350px</li>
+    </ul>
+  </li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 css 변수 속성</strong>
+<div class="overflow_auto mb50">
+  <table class="d_tbl_comm min_w_650">
+    <colgroup>
+      <col style="width: 70px">
+      <col style="width: 170px">
+      <col style="width: 170px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="3">공통</th>
+        <td class="tl"><span class="d_color_black">--layer-width</span></td>
+        <td>레이어 사이즈별 기본값</td>
+        <td class="tl">레이어 팝업의 최대 너비</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--layer-head-bg-color</span></td>
+        <td>#000</td>
+        <td class="tl">레이어 타이틀 영역의 bg 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--layer-radius</span></td>
+        <td>5px</td>
+        <td class="tl">레이어 팝업의 border-radius</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 실제 코드 -->
+<div class="d_align_wrap gap_10 pb15">
+  <button type="button" class="d_btn d_btn_blue" data-open-layer="layerSm">sm 팝업 오픈</button>
+  <button type="button" class="d_btn d_btn_blue" data-open-layer="layerMd">md 팝업 오픈</button>
+  <button type="button" class="d_btn d_btn_blue" data-open-layer="layerDefault">default 팝업 오픈</button>
+  <button type="button" class="d_btn d_btn_blue" data-open-layer="layerLg">lg 팝업 오픈</button>
+  <button type="button" class="d_btn d_btn_blue" data-open-layer="layerXlg">xlg 팝업 오픈</button>
+</div>
+
+<div id="layerSm" class="d_layer_comm sm" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+  <div class="d_inner_layer">
+    <div class="d_layer_head">
+      <strong class="d_head_txt">레이어 타이틀</strong>
+    </div>
+    <div class="d_layer_body">
+      <div>레이어 팝업 내용은 자유롭게</div>
+      <button type="button" class="d_btn d_btn_teal xsm" data-open-layer="layerMd">md 팝업 열기</button>
+    </div>
+    <div class="d_layer_foot">
+      <button type="button" class="d_btn_close" data-close-layer>
+        <span class="blind">팝업 닫기</span>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+    </div>
+  </div>
+</div>
+
+<div id="layerMd" class="d_layer_comm md" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+  <div class="d_inner_layer">
+    <div class="d_layer_head">
+      <strong class="d_head_txt">레이어 타이틀</strong>
+    </div>
+    <div class="d_layer_body">
+      <div>레이어 팝업 내용은 자유롭게</div>
+      <button type="button" class="d_btn d_btn_blue xsm" data-open-layer="layerDefault">default 팝업 열기</button>
+    </div>
+    <div class="d_layer_foot">
+      <button type="button" class="d_btn_close" data-close-layer>
+        <span class="blind">팝업 닫기</span>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+    </div>
+  </div>
+</div>
+
+<div id="layerDefault" class="d_layer_comm" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+  <div class="d_inner_layer">
+    <div class="d_layer_head">
+      <strong class="d_head_txt"><i class="fa-regular fa-code"></i> 레이어 타이틀</strong>
+    </div>
+    <div class="d_layer_body">
+      <div>레이어 팝업 내용은 자유롭게</div>
+    </div>
+    <div class="d_layer_foot">
+      <button type="button" class="d_btn_close" data-close-layer>
+        <span class="blind">팝업 닫기</span>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+    </div>
+  </div>
+</div>
+
+<div id="layerLg" class="d_layer_comm lg" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+  <div class="d_inner_layer">
+    <div class="d_layer_head">
+      <strong class="d_head_txt">레이어 타이틀</strong>
+    </div>
+    <div class="d_layer_body">
+      <div>레이어 팝업 내용은 자유롭게</div>
+    </div>
+    <div class="d_layer_foot">
+      <button type="button" class="d_btn_close" data-close-layer>
+        <span class="blind">팝업 닫기</span>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+    </div>
+  </div>
+</div>
+
+<div id="layerXlg" class="d_layer_comm xlg" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+  <div class="d_inner_layer">
+    <div class="d_layer_head">
+      <strong class="d_head_txt">레이어 타이틀</strong>
+    </div>
+    <div class="d_layer_body">
+      <div>레이어 팝업 내용은 자유롭게</div>
+    </div>
+    <div class="d_layer_foot">
+      <button type="button" class="d_btn_close" data-close-layer>
+        <span class="blind">팝업 닫기</span>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+    </div>
+  </div>
+</div>
+
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <button type="button" class="d_btn d_btn_blue" data-open-layer="layer-sm">sm 레이어 오픈</button><!-- 오픈 버튼 -->
+    <button type="button" class="d_btn d_btn_blue" data-open-layer="layer-md">md 레이어 오픈</button><!-- 오픈 버튼 -->
+    <button type="button" class="d_btn d_btn_blue" data-open-layer="layer-default">default 레이어 오픈</button><!-- 오픈 버튼 -->
+    <button type="button" class="d_btn d_btn_blue" data-open-layer="layer-lg">lg 레이어 오픈</button><!-- 오픈 버튼 -->
+    <button type="button" class="d_btn d_btn_blue" data-open-layer="layer-xlg">xlg 레이어 오픈</button><!-- 오픈 버튼 -->
+
+    <!-- layer sm -->
+    <div id="layer-sm" class="d_layer_comm sm" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+      <div class="d_inner_layer">
+        <div class="d_layer_head">
+          <strong class="d_head_txt">레이어 타이틀</strong>
+        </div>
+        <div class="d_layer_body">
+          <div>레이어 팝업 내용은 자유롭게</div>
+        </div>
+        <div class="d_layer_foot">
+          <button type="button" class="d_btn_close" data-close-layer>
+            <span class="blind">팝업 닫기</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- layer md -->
+    <div id="layer-md" class="d_layer_comm md" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+      <div class="d_inner_layer">
+        <div class="d_layer_head">
+          <strong class="d_head_txt">레이어 타이틀</strong>
+        </div>
+        <div class="d_layer_body">
+          <div>레이어 팝업 내용은 자유롭게</div>
+        </div>
+        <div class="d_layer_foot">
+          <button type="button" class="d_btn_close" data-close-layer>
+            <span class="blind">팝업 닫기</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- layer default -->
+    <div id="layer-default" class="d_layer_comm" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+      <div class="d_inner_layer">
+        <div class="d_layer_head">
+          <strong class="d_head_txt">레이어 타이틀</strong>
+        </div>
+        <div class="d_layer_body">
+          <div>레이어 팝업 내용은 자유롭게</div>
+        </div>
+        <div class="d_layer_foot">
+          <button type="button" class="d_btn_close" data-close-layer>
+            <span class="blind">팝업 닫기</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- layer lg -->
+    <div id="layer-lg" class="d_layer_comm lg" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+      <div class="d_inner_layer">
+        <div class="d_layer_head">
+          <strong class="d_head_txt">레이어 타이틀</strong>
+        </div>
+        <div class="d_layer_body">
+          <div>레이어 팝업 내용은 자유롭게</div>
+        </div>
+        <div class="d_layer_foot">
+          <button type="button" class="d_btn_close" data-close-layer>
+            <span class="blind">팝업 닫기</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- layer xlg -->
+    <div id="layer-xlg" class="d_layer_comm xlg" data-close-layer><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+      <div class="d_inner_layer">
+        <div class="d_layer_head">
+          <strong class="d_head_txt">레이어 타이틀</strong>
+        </div>
+        <div class="d_layer_body">
+          <div>레이어 팝업 내용은 자유롭게</div>
+        </div>
+        <div class="d_layer_foot">
+          <button type="button" class="d_btn_close" data-close-layer>
+            <span class="blind">팝업 닫기</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button><!-- 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가 -->
+        </div>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="block d_color_blue pt60">팝업 기능</strong>
+<ul class="d_list type11 pt10 fw700">
+  <li class="d_color_black">콜백 함수(<span class="d_color_teal fw500">beforeOpen</span>)를 통해 <span class="d_color_danger fw500">ajax</span> 호출 지원</li>
+  <li class="d_color_black">메서드로 팝업 열거나 닫기 지원</li>
+  <li class="d_color_black"><span class="d_color_danger fw500">esc</span> 키 눌러서 팝업 닫기</li>
+  <li class="d_color_black">중첩 팝업 지원</li>
+  <li class="d_color_black">팝업 내에서만 이동되는 포커스 트랩</li>
+  <li class="d_color_black">팝업 열었을 때 초점 이동 가능 첫번째 요소로 포커스 이동</li>
+  <li class="d_color_black">팝업 닫았을 때 열었던 버튼으로 포커스 이동</li>
+  <li class="d_color_black">팝업 열었을 때 스크롤 고정 기능 지원</li>
+</ul>
+
+<strong class="block d_color_blue pt60">사용법</strong>
+<strong class="block d_tit5 pt10">1. 팝업 마크업 추가</strong>
+<div class="g-code-wrap pt10">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- [1] -->
+    <button type="button" class="d_btn d_btn_blue" data-open-layer="layerPopup">팝업 열기</button>
+
+    <!-- [2] -->
+    <div id="layerPopup" class="d_layer_comm" data-close-layer><!-- [4] -->
+
+      <!-- [3] -->
+      <div class="d_inner_layer">
+        <div class="d_layer_head">
+          <strong class="d_head_txt">레이어 팝업 제목</strong>
+        </div>
+        <div class="d_layer_body">
+          <div>레이어 팝업 내용은 자유롭게</div>
+        </div>
+        <div class="d_layer_foot">
+          <button type="button" class="d_btn_close" data-close-layer><!-- [4] -->
+            <span class="blind">팝업 닫기</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+    
+  </code></pre>
+</div>
+<ol class="d_list fw500">
+  <li><span class="num">[1]</span> : 팝업 열기 버튼에 팝업의 <span class="d_color_danger fw500">id</span>값과 <span class="d_color_teal fw500">동일한 값</span>을 <span class="d_color_danger fw500">data-open-layer</span> 속성에 작성</li>
+  <li><span class="num">[2]</span> : 레이어 팝업 제어를 위한 id 또는 클래스 적용 구조</li>
+  <li><span class="num">[3]</span> : 자유롭게 구성</li>
+  <li><span class="num">[4]</span> : 레이어 닫기 기능을 붙일 요소에 data-close-layer 속성 추가</li>
+</ol>
+
+<strong class="block d_tit5 pt70">2. components.js 페이지 로드</strong>
+<p class="fs14 pt10">
+  페이지에 <span class="d_color_teal fw500">components.js</span>가 연결되면 기본으로 <span class="d_color_danger fw500">.d_layer_comm</span> 클래스(공통 팝업)를 가진 요소들을 대상으로 초기화 됩니다.
+</p>
+<p class="fs14">
+  이 공통 인스턴스는 <span class="d_color_danger fw500">uiCompo.layerComm</span> 으로 접근하세요.(<span class="d_color_danger fw500">주의 : 공통 인스턴스 이름은 카멜 케이스입니다.</span>)
+</p>
+
+<strong class="block d_tit5 pt70">3. data 속성 적용</strong>
+<p class="fs14 pt10">
+  팝업을 여는 버튼에는 열고자 하는 팝업의 <span class="d_color_red fw500">id</span> 값과 <span class="d_color_teal fw500">동일한 값</span>을 <span class="d_color_red fw500">data-open-layer</span> 속성을 추가하여 적용하세요.
+</p>
+<p class="fs14">
+  팝업을 닫는 요소에는 <span class="d_color_red fw500">data-close-layer</span> 속성을 값 없이 추가하면 닫기 기능이 등록됩니다.
+</p>
+
+<strong class="block d_tit5 pt70">4. 화면에 미리 열어놓아야 하는 팝업 적용시 주의사항</strong>
+<p class="fs14 pt10">
+  단순히 on 클래스를 추가해서 팝업을 열어 놓으면, <span class="d_color_teal fw500">화면 스크롤 막기 기능</span>과 <span class="d_color_teal fw500">팝업 초점 이동 기능</span>이 작동하지 않기 때문에 <span class="d_color_danger fw500">open()</span> 메서드를 통해 팝업을 열어 주세요.
+</p>
+
+
+
+<strong class="block d_tit5 pt70">5. 자바스크립트 활용</strong>
+
+<strong class="block d_color_teal pt10 pb5">Properties</strong>
+<p class="fs14 pb5">콜백 안에서는 self.currentLayer 와 같이 첫번째 매개변수(인스턴스 객체)를 통해 접근<br></p>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm min_w_650">
+    <colgroup>
+      <col style="width: 240px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Type</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl fw700">layerComm.currentLayer</td>
+        <td class="tc d_color_teal fw500">jQuery 객체</td>
+        <td class="tl">현재 열린 팝업</td>
+      </tr>
+      <tr>
+        <td class="tl fw700">layerComm.prevLayer</td>
+        <td class="tc d_color_teal fw500">jQuery 객체</td>
+        <td class="tl">
+          레이어 팝업 안에서 다른 팝업을 열었을 경우 이전 레이어 팝업
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">layerComm.closedLayer</td>
+        <td class="tc d_color_teal fw500">jQuery 객체</td>
+        <td class="tl">
+          닫힌 레이어 팝업
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<strong class="block d_color_teal pt20 pb5">Methods</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm min_w_650">
+    <colgroup>
+      <col style="width: 240px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl fw700">layerComm.on(<span class="d_color_danger">event, callback</span>)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">특정 이벤트에 콜백 함수 등록 (ex. 'beforeOpen')</div>
+          <ul class="d_list type2 pl5 mt10">
+            <li><strong class="d_color_danger fw500">event</strong> - <strong class="d_color_teal fw500">'init' | 'beforeOpen' | 'afterOpen' | 'beforeClose' | 'afterClose'</strong> : 콜백함수 명칭</li>
+            <li><strong class="d_color_danger fw500">callback</strong> - <strong class="d_color_teal fw500">'function'</strong> : 콜백함수 내용</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">layerComm.open(<span class="d_color_danger">layerId</span>)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">지정된 레이어 팝업 열기. 레이어 팝업 고유의 id값을 전달 (ex. '#layerSm')</div>
+          <ul class="d_list type2 pl5 mt10">
+            <li><strong class="d_color_danger fw500">layerId</strong> - <strong class="d_color_teal fw500">'string'</strong> : 열고자 하는 팝업 id</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">layerComm.close(<span class="d_color_danger">layerId</span>)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">지정된 레이어 팝업 닫기. 레이어 팝업 고유의 id값을 전달 (ex. '#layerMd')</div>
+          <ul class="d_list type2 pl5 mt10">
+            <li><strong class="d_color_danger fw500">layerId</strong> - <strong class="d_color_teal fw500">'string'</strong> : 닫고자 하는 팝업 id</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">layerComm.destroy()</td>
+        <td class="tl">
+          <div class="py10 fs14 fw500 pl5">해당 인스턴스 객체를 파괴 및 이벤트 제거</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<strong class="block d_color_teal pt20 pb5">Parameters (옵션)</strong>
+<div class="overflow_auto mb10">
+  <table class="d_tbl_comm min_w_650">
+    <colgroup>
+      <col style="width: 150px">
+      <col style="width: 150px">
+      <col style="width: 150px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Type</th>
+        <th scope="col">Default</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl fw700">openClass</td>
+        <td class="d_color_teal fw500">string</td>
+        <td class="d_color_danger fw500">'on'</td>
+        <td class="tl">레이어 팝업이 열릴 때 추가되는 클래스명</td>
+      </tr>
+      <tr>
+        <td class="tl fw700">activeClass</td>
+        <td class="d_color_teal fw500">string</td>
+        <td class="d_color_danger fw500">'active'</td>
+        <td class="tl">현재 초점이 있는 레이어 팝업에만 추가되는 클래스명</td>
+      </tr>
+      <tr>
+        <td class="tl fw700">openAttr</td>
+        <td class="d_color_teal fw500">string</td>
+        <td class="d_color_danger fw500">'data-open-layer'</td>
+        <td class="tl">팝업 열기 버튼에 적용하는 data 속성 값</td>
+      </tr>
+      <tr>
+        <td class="tl fw700">closeAttr</td>
+        <td class="d_color_teal fw500">string</td>
+        <td class="d_color_danger fw500">'data-close-layer'</td>
+        <td class="tl">팝업 닫기 버튼에 적용하는 data 속성 값</td>
+      </tr>
+      <tr>
+        <td class="tl fw700">on</td>
+        <td class="d_color_teal fw500">object</td>
+        <td class="d_color_danger fw500">{}</td>
+        <td class="tl">콜백 함수 객체. <strong>init, beforeOpen, afterOpen, beforeClose, afterClose</strong> 등을 키로 가짐</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="fs14 pt10 pb5">아래와 같이 특정 팝업의 인스턴스를 생성하여 옵션으로 <span class="d_color_teal fw500">openClass</span>나 <span class="d_color_teal fw500">activeClass</span>를 변경할 수 있습니다.</p>
+<div class="g-code-wrap pt5">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-javascript">
+    new uiCompo.LayerComm('#layerStore', {
+      openClass: 'on', // 기본값
+      activeClass: 'active', // 기본값
+      openAttr: 'data-open-layer', // 기본값
+      closeAttr: 'data-close-layer', // 기본값
+    })
+  </code></pre>
+</div>
+
+
+
+
+
+
+
+
+<strong class="block d_color_teal pt20 pb5">Events (콜백 함수)</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 270px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Arguments</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl fw700">init</td>
+        <td class="d_color_danger fw500">(self)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">인스턴스 초기화 이후 호출.</div>
+          <ul class="d_list type2 mt10 pl5">
+            <li><strong class="d_color_danger fw500">self</strong> - <strong class="d_color_teal fw500">'클래스 객체 자체'</strong> : 열리는 팝업의 인스턴스 객체 자체</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">beforeOpen</td>
+        <td class="d_color_danger fw500">(self, $layer, layerId, $openedBtn)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">팝업 열기 전 호출. AJAX 로드 등 동적 콘텐츠 준비에 적합</div>
+          <ul class="d_list type2 mt10 pl5">
+            <li><strong class="d_color_danger fw500">self</strong> - <strong class="d_color_teal fw500">'클래스 객체 자체'</strong> : 열리는 팝업의 인스턴스 객체 자체</li>
+            <li><strong class="d_color_danger fw500">$layer</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 열리는 팝업 요소의 제이쿼리 객체</li>
+            <li><strong class="d_color_danger fw500">layerId</strong> - <strong class="d_color_teal fw500">'string'</strong> : 열리는 팝업 요소의 ID값</li>
+            <li><strong class="d_color_danger fw500">$openedBtn</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 열리는 팝업을 열었던 버튼 요소의 제이쿼리 객체</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">afterOpen</td>
+        <td class="d_color_danger fw500">(self, $layer, layerId, $openedBtn)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">팝업 열린 후 호출. UI 초기화나 이벤트 바인딩</div>
+          <ul class="d_list type2 mt10 pl5">
+            <li><strong class="d_color_danger fw500">self</strong> - <strong class="d_color_teal fw500">'클래스 객체 자체'</strong> : 열리는 팝업의 인스턴스 객체 자체</li>
+            <li><strong class="d_color_danger fw500">$layer</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 열리는 팝업 요소의 제이쿼리 객체</li>
+            <li><strong class="d_color_danger fw500">layerId</strong> - <strong class="d_color_teal fw500">'string'</strong> : 열리는 팝업 요소의 ID값</li>
+            <li><strong class="d_color_danger fw500">$openedBtn</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 열리는 팝업을 열었던 버튼 요소의 제이쿼리 객체</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">beforeClose</td>
+        <td class="d_color_danger fw500">(self, $layer, layerId, $openedBtn)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">팝업 닫기 전 호출. 데이터 저장이나 cleanup</div>
+          <ul class="d_list type2 mt10 pl5">
+            <li><strong class="d_color_danger fw500">self</strong> - <strong class="d_color_teal fw500">'클래스 객체 자체'</strong> : 닫으려고 하는 팝업의 인스턴스 객체 자체</li>
+            <li><strong class="d_color_danger fw500">$layer</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 닫으려고 하는 팝업 요소의 제이쿼리 객체</li>
+            <li><strong class="d_color_danger fw500">layerId</strong> - <strong class="d_color_teal fw500">'string'</strong> : 닫으려고 하는 팝업 요소의 ID값</li>
+            <li><strong class="d_color_danger fw500">$openedBtn</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 닫으려고 하는 팝업을 열었던 버튼 요소의 제이쿼리 객체</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td class="tl fw700">afterClose</td>
+        <td class="d_color_danger fw500">(self, $layer, layerId, $openedBtn)</td>
+        <td class="tl">
+          <div class="pt10 fs14 fw500 pl5">팝업 닫힌 후 호출. 후속 작업 처리</div>
+          <ul class="d_list type2 mt10 pl5">
+            <li><strong class="d_color_danger fw500">self</strong> - <strong class="d_color_teal fw500">'클래스 객체 자체'</strong> : 닫으려고 하는 팝업의 인스턴스 객체 자체</li>
+            <li><strong class="d_color_danger fw500">$layer</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 닫으려고 하는 팝업 요소의 제이쿼리 객체</li>
+            <li><strong class="d_color_danger fw500">layerId</strong> - <strong class="d_color_teal fw500">'string'</strong> : 닫으려고 하는 팝업 요소의 ID값</li>
+            <li><strong class="d_color_danger fw500">$openedBtn</strong> - <strong class="d_color_teal fw500">'jQuery 객체'</strong> : 닫으려고 하는 팝업을 열었던 버튼 요소의 제이쿼리 객체</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h4 class="g-tit3 pt100">JavaScript 초기화 및 사용 방법</h4>
+<p class="g-desc">
+  <strong class="d_color_danger fw500">LayerComm</strong> 클래스는 <span class="d_color_danger fw500">jQuery 1.7</span> 버전 이상의 의존성이 필요합니다.
+</p>
+<p class="g-desc">
+  <strong class="d_color_danger fw500">components.js</strong> 파일에서 기본 인스턴스 <strong class="d_color_teal fw500">layerComm</strong>이 <strong class="d_color_teal fw500">'.d_layer_comm'</strong> 셀렉터로 생성되어 있습니다.
+</p>
+<p class="g-desc">
+  <strong class="d_color_danger fw500">AJAX</strong> 호출 등 동적 콘텐츠 로드 시 <strong class="d_color_danger fw500">beforeOpen</strong> 콜백 함수를 활용하세요.
+</p>
+
+<strong class="block d_color_teal pt50 pb5">components.js 파일 안에 기본 인스턴스 구조</strong>
+<p class="fs16 d_color_danger fw500">*** components.js 파일의 내용을 수정하지 말고 바깥에서 uiCompo.layerComm 또는 uiCompo.LayerComm 과 같이 접근하여 콜백함수를 등록하세요.</p>
+<div class="g-code-wrap pt5">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-javascript">
+    const uiCompo = (function () {
+      ... 기타 코드들
+      class LayerComm {
+        ... 기타 코드들
+      }
+      
+      const layerComm = new LayerComm('.d_layer_comm');
+
+      ... 기타 코드들
+
+      return {
+        ...
+        layerComm, // 기본 인스턴스의 콜백 함수를 활용하기 위해 반환
+        LayerComm, // 다른 셀렉터로 새 인스턴스 생성을 위한 클래스 자체 반환
+      }
+    })();
+  </code></pre>
+</div>
+
+<strong class="block d_color_teal pt80 pb5">프로젝트에서 AJAX 호출 예시(beforeOpen에서 데이터 로드)</strong>
+<p class="g-desc"><strong class="d_color_danger fw500">AJAX</strong>로 동적 콘텐츠를 로드할 때 <strong class="d_color_danger fw500">beforeOpen</strong> 콜백을 사용하세요. 로딩 중 UI를 표시하거나 에러 처리 가능합니다.</p>
+
+<div class="g-code-wrap pt5">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-javascript">
+    
+
+    // beforeOpen 콜백 함수 사용 예시
+    uiCompo.layerComm.on('beforeOpen', (self, $layer, layerId, $openedBtn) => {
+      // 로딩 표시 (옵션)
+      $layer.find('.d_layer_body').html('&lt;div class="d_loader mx_auto my30"&gt;&lt;/div&gt;');
+
+      $.ajax({
+        url: '/api/data',
+        method: 'GET',
+        success: (data) => {
+          $layer.find('.d_layer_body').html(data.content);  // 콘텐츠 업데이트
+        },
+        error: () => {
+          // 에러시 대응 코드
+        }
+      });
+    });
+  </code></pre>
+</div>
+
+<strong class="block d_color_teal pt80 pb5">공통 콜백 호출 예시</strong>
+<p class="g-desc">하나의 인스턴스로 여러 팝업을 관리할 때는, 콜백 함수의 매개변수인 <sapn class="d_color_danger fw500">layerId</sapn>를 활용해 각 팝업에 대한 로직을 분기 처리할 수 있습니다.</p>
+<div class="g-code-wrap pt5">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-javascript">
+    uiCompo.layerComm.on('init', (self) => {
+      // 이곳에 코드 작성 ...
+    });
+    
+    uiCompo.layerComm.on('beforeOpen', (self, $layer, layerId, $openedBtn) => {
+      // 이곳에 코드 작성 ...
+    });
+
+    uiCompo.layerComm.on('afterOpen', (self, $layer, layerId, $openedBtn) => {
+      // 이곳에 코드 작성 ...
+    });
+
+    uiCompo.layerComm.on('beforeClose', (self, $layer, layerId, $openedBtn) => {
+      // 이곳에 코드 작성 ...
+    });
+
+    uiCompo.layerComm.on('afterClose', (self, $layer, layerId, $openedBtn) => {
+      // 이곳에 코드 작성 ...
+    });
+  </code></pre>
+</div>
+
+<strong class="block d_color_teal pt80 pb5">개별 콜백 호출 방법 2가지 예시</strong>
+<p class="g-desc">특정 레이어 팝업의 콜백을 별도로 관리하려면, 해당 팝업의 ID 값으로 새로운 인스턴스를 생성한 후 on 메서드를 통해 콜백을 등록하세요.</p>
+<div class="g-code-wrap pt5">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-javascript">
+    // 대소문자 주의! (클래스 객체 네이밍은 관용적으로 파스칼 케이스를 사용합니다.)
+
+    // 인스턴스의 on 메서드로 콜백 호출 하거나
+    const layerStore = new uiCompo.LayerComm('#layerStore');
+    layerStore.on('beforeOpen', (self, $layer, layerId, $openedBtn) => {
+      // 이곳에 코드 작성
+    })
+
+    // 또는 생성자 2번째 매개변수의 on 객체를 통해 콜백 호출
+    new uiCompo.LayerComm('#layerStore', {
+      on: {
+        beforeOpen: (self, $layer, layerId, $openedbtn) => {
+          // 이곳에 코드 작성 ...
+        },
+      }
+    });
+  </code></pre>
+</div>
+
+<strong class="block d_color_teal pt80 pb5">특정 팝업 메서드로 열기 / 닫기 예시</strong>
+<div class="g-code-wrap pt5">
+  <button type="button" class="g-btn-toggle active">코드 보기</button>
+  <pre><code class="lang-javascript">
+    // #laeyrInfo 레이어 팝업 메서드로 열고 닫기 예시
+    
+    // 팝업 열기
+    uiCompo.layerComm.open('#laeyrInfo');
+    
+    // 팝업 닫기
+    uiCompo.layerComm.close('#laeyrInfo');
+  </code></pre>
+</div>
+<!-- // 설명 -->
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/loader.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>로더</a>
+  <a href="<%= _src %>html/components/templates/layout.html" class="g-bottom-link">레이아웃<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

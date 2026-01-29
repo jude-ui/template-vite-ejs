@@ -1,0 +1,14 @@
+.d_tf_comm{
+  --min-height: 260px;
+  --resize: none;
+  width: 100%;min-height: var(--min-height);padding: 15px 17px 20px;border:1px solid #858585;border-radius: 3px;font-size: 16px;line-height: 19px;color: #232323;resize: var(--resize);box-sizing: border-box
+}
+.d_tf_comm.error{border-color: var(--d-color-danger-100)}
+.d_tf_comm::-webkit-input-placeholder{opacity: .38}
+.d_tf_comm::-moz-placeholder{opacity: .38}
+.d_tf_comm:-ms-input-placeholder{opacity: .38}
+.d_tf_comm:-moz-placeholder{opacity: .38}
+
+.d_tf_comm:disabled,
+.d_tf_comm[disabled],
+.d_tf_comm[readonly]{border-color: #ddd;color: #858585;background-color: #f9f9f9}

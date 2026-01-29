@@ -1,0 +1,727 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'tab', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/tab.html">탭 메뉴</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">탭 메뉴</h3>
+<p class="g-desc">
+  서브메뉴 및 콘텐츠에 들어가는 탭메뉴들을 정의합니다. 콘텐츠의 성격에 따라 수정 및 추가하여 사용합니다.
+</p>
+
+<strong class="g-tit3">탭 메뉴 공통</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>모든 탭은 최소 너비 230px</li>
+  <li>
+    모바일 탭 스타일로 변경되는 시점을 지정하려면 <span class="fw700 d_color_red">data-breakpoint</span> 속성에 작성
+    <ul class="d_list type5">
+      <li>Ex. [data-breakpoint="1024"] 요소는 브라우저 너비가 1024px 이상이면 min-breakpoint 클래스가, 미만이면 max-breakpoint 클래스가 적용되어 스타일이 조정됩니다.</li>
+    </ul>
+  </li>
+  <!-- <li class="mt10">
+    <strong class="d_color_teal">변경 가능한 css 변수 속성</strong>
+    <ul class="d_list type8 pt0">
+      <li><span class="d_color_red">--tab-minmax</span> : 탭 최소 너비 (기본값 : 230px)</li>
+    </ul>
+  </li> -->
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 120px">
+      <col style="width: 100px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- PC -->
+      <tr>
+        <th scope="row" rowspan="1">PC</th>
+        <td class="tl"><span class="d_color_black">--tab-minmax</span></td>
+        <td>230px</td>
+        <td class="tl">탭 최소 너비</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="g-code-box pt20">
+  <div class="d_tab_comm type1" data-breakpoint="1024">
+    <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+    <ul role="tablist" class="d_tab_list">
+      <li role="presentation">
+        <a href="#none" role="tab" class="d_tab" aria-selected="true">탭</a>
+      </li>
+      <li role="presentation">
+        <a href="#none" role="tab" class="d_tab" aria-selected="false">탭</a>
+      </li>
+      <li role="presentation">
+        <a href="#none" role="tab" class="d_tab" aria-selected="false">탭</a>
+      </li>
+    </ul>
+  </div>
+  <!-- // d_tab_comm -->
+</div>
+<!-- // 실제 코드 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type1" data-breakpoint="1024" style="--tab-minmax: 230px"><!-- 이 곳에서 변수 속성 값 및 data-breakpoint 속성을 설정하여 커스텀 가능 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30">탭 메뉴 사이즈</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li>xsm : 폰트 사이즈 14px / 행간 19px / 최소 높이값 40px</li>
+    <li>sm : 폰트 사이즈 15px / 행간 20px / 최소 높이값 45px</li>
+    <li class="d_color_red"><span class="fw700">기본</span> : 폰트 사이즈 16px / 행간 21px / 최소 높이값 50px</li>
+    <li>lg : 폰트 사이즈 17px / 행간 22px / 최소 높이값 55px</li>
+    <li>xlg : 폰트 사이즈 18px / 행간 23px / 최소 높이값 60px</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type1 xsm" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">xsm</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">xsm</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">xsm</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+    <br>
+    <div class="d_tab_comm type1 sm" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">sm</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">sm</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">sm</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+    <br>
+    <div class="d_tab_comm type1" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">기본</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">기본</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">기본</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+    <br>
+    <div class="d_tab_comm type1 lg" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">lg</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">lg</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">lg</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+    <br>
+    <div class="d_tab_comm type1 xlg" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">xlg</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">xlg</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">xlg</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type1 lg" data-breakpoint="1024"><!-- 이곳에 xsm, sm, lg, xlg 클래스 등을 추가하여 사이즈 조정 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30">탭 메뉴(type_fit)</strong><!-- 2025-05-27 수정 -->
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type_fit</span> 클래스를 추가하면 탭은 빈 여백 없이 너비 100%로 설정됨</li><!-- 2025-05-27 수정 -->
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type1 type_fit" data-breakpoint="1024"><!-- 2025-05-27 수정 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type1 type_fit" data-breakpoint="1024"><!-- 이곳에 type_fit 클래스 추가 --><!-- 2025-05-27 수정 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30">탭 메뉴(type_center)</strong><!-- 2025-05-27 수정 -->
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type_center</span> 클래스를 추가하면 가운데 정렬로 설정됨</li><!-- 2025-05-27 수정 -->
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type1 type_center" data-breakpoint="1024"><!-- 2025-05-27 수정 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type1 type_center" data-breakpoint="1024"><!-- 이곳에 type_center 클래스 추가 --><!-- 2025-05-27 수정 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30 d_color_blue">탭 메뉴(type1)</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type1</span> 클래스를 추가하여 스타일 타입2로 변경</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type1" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type1" data-breakpoint="1024"><!-- 이곳에 클래스 추가 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30 d_color_blue">탭 메뉴(type2)</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type2</span> 클래스를 추가하여 스타일 타입2로 변경</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type2" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+   <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type2" data-breakpoint="1024"><!-- 이곳에 클래스 추가 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30 d_color_blue">탭 메뉴(type3)</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type3</span> 클래스를 추가하여 스타일 타입3로 변경</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type3" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type3" data-breakpoint="1024"><!-- 이곳에 클래스 추가 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30 d_color_blue">탭 메뉴(type4)</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type4</span> 클래스를 추가하여 스타일 타입4로 변경</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type4" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type4" data-breakpoint="1024"><!-- 이곳에 클래스 추가 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30 d_color_blue">탭 메뉴(type5)</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li><span class="d_color_red">.type5</span> 클래스를 추가하여 스타일 타입5로 변경</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_comm type5" data-breakpoint="1024">
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true">탭1</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭2</a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false">탭3</a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </div>
+  <!-- // 실제 코드 -->
+
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_comm type5" data-breakpoint="1024"><!-- 이곳에 클래스 추가 -->
+      <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+      <ul role="tablist" class="d_tab_list">
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="true"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+        <li role="presentation">
+          <a href="#none" role="tab" class="d_tab" aria-selected="false"></a>
+        </li>
+      </ul>
+    </div>
+    <!-- // d_tab_comm -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 pt30">공통 탭과 탭 패널</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li>탭과 탭 패널 연동을 하고 싶을 경우 기본적으로 <span class="d_color_red">.d_tab_container</span> 요소로 탭(<span class="d_color_red">.d_tab_comm</span>)과 탭 패널(<span class="d_color_red">.d_tab_panel</span>)을 감싸서 사용 가능</li>
+    <li>탭의 <span class="d_color_red">data-tab</span> 속성과 탭패널의 <span class="d_color_red">data-tabpanel</span> 속성을 연결</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_container">
+      <div class="d_tab_comm type1" data-breakpoint="1024">
+        <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+        <ul role="tablist" class="d_tab_list">
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab1" aria-selected="true">탭1</a>
+          </li>
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab2" aria-selected="false">탭2</a>
+          </li>
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab3" aria-selected="false">탭3</a>
+          </li>
+        </ul>
+      </div>
+      <!-- // d_tab_comm -->
+
+      <div data-tabpanel="tab1" class="d_tab_panel on">
+        <div style="max-width:500px;height:100px;padding:20px;margin-top:10px;color:#fff;background: royalblue">탭 패널 1</div>
+      </div>
+      <div data-tabpanel="tab2" class="d_tab_panel">
+        <div style="max-width:500px;height:100px;padding:20px;margin-top:10px;color:#fff;background: sandybrown">탭 패널 22</div>
+      </div>
+      <div data-tabpanel="tab3" class="d_tab_panel">
+        <div style="max-width:500px;height:100px;padding:20px;margin-top:10px;color:#fff;background: seagreen">탭 패널 333</div>
+      </div>
+    </div>
+    <!-- // d_tab_container -->
+  </div>
+  <!-- // 실제 코드 -->
+   <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_container">
+      <div class="d_tab_comm type1" data-breakpoint="1024">
+        <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+        <ul role="tablist" class="d_tab_list">
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab1" aria-selected="true">탭1</a>
+          </li>
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab2" aria-selected="false">탭2</a>
+          </li>
+        </ul>
+      </div>
+      <!-- // d_tab_comm -->
+
+      <div data-tabpanel="tab1" class="d_tab_panel on">
+        탭패널1
+      </div>
+      <div data-tabpanel="tab2" class="d_tab_panel">
+        탭패널2
+      </div>
+    </div>
+    <!-- // d_tab_container -->
+  </code></pre>
+
+</div>
+
+
+
+
+
+  <strong class="g-tit3 pt30">공통 탭과 탭 패널(링크 연결이 필요한 탭이 같이 있는 경우)</strong>
+  <!-- 설명 -->
+  <ul class="d_list type5">
+    <li>링크 연결이 필요한 링크엔 <span class="d_color_red">data-tab</span> 속성 제거</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="g-code-box pt20">
+    <div class="d_tab_container">
+      <div class="d_tab_comm type1" data-breakpoint="1024">
+        <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+        <ul role="tablist" class="d_tab_list">
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab1" aria-selected="true">탭1</a>
+          </li>
+          <li role="presentation">
+            <a href="https://daum.net" role="tab" class="d_tab" target="_blank" aria-selected="false">외부 링크</a>
+          </li>
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab2" aria-selected="false">탭2</a>
+          </li>
+          <li role="presentation">
+            <a href="https://naver.com" role="tab" class="d_tab" aria-selected="false">내부 링크</a>
+          </li>
+        </ul>
+      </div>
+      <!-- // d_tab_comm -->
+
+      <div data-tabpanel="tab1" class="d_tab_panel on">
+        <div style="max-width:500px;height:100px;padding:20px;margin-top:10px;color:#fff;background: royalblue">탭 패널 1</div>
+      </div>
+      <div data-tabpanel="tab2" class="d_tab_panel">
+        <div style="max-width:500px;height:100px;padding:20px;margin-top:10px;color:#fff;background: sandybrown">탭 패널 22</div>
+      </div>
+      <div data-tabpanel="tab3" class="d_tab_panel">
+        <div style="max-width:500px;height:100px;padding:20px;margin-top:10px;color:#fff;background: seagreen">탭 패널 333</div>
+      </div>
+    </div>
+    <!-- // d_tab_container -->
+  </div>
+  <!-- // 실제 코드 -->
+
+  <div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_tab_container">
+      <div class="d_tab_comm type1" data-breakpoint="1024">
+        <a href="#none" role="button" class="d_tit_tab" title="탭 선택됨"></a>
+        <ul role="tablist" class="d_tab_list">
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab1" aria-selected="true">탭1</a>
+          </li>
+          <li role="presentation">
+            <a href="https://daum.net" role="tab" class="d_tab" target="_blank" aria-selected="false">외부 링크</a>
+          </li>
+          <li role="presentation">
+            <a href="#none" role="tab" class="d_tab" data-tab="tab2" aria-selected="false">탭2</a>
+          </li>
+          <li role="presentation">
+            <a href="https://naver.com" role="tab" class="d_tab" aria-selected="false">내부 링크</a>
+          </li>
+        </ul>
+      </div>
+      <!-- // d_tab_comm -->
+
+      <div data-tabpanel="tab1" class="d_tab_panel on">
+        탭패널1
+      </div>
+      <div data-tabpanel="tab2" class="d_tab_panel">
+        탭패널2
+      </div>
+    </div>
+    <!-- // d_tab_container -->
+  </code></pre>
+
+</div>
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/button.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>버튼</a>
+  <a href="<%= _src %>html/components/compo/list.html" class="g-bottom-link">목록<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

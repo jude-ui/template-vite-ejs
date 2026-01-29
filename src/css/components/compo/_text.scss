@@ -1,0 +1,18 @@
+@use '../common/variable' as *;
+.d_tit1, .d_tit2, .d_tit3, .d_tit4, .d_tit5{display: inline-block;font-weight: 700;line-height: var(--line-height);color:#000;vertical-align: top}
+.d_tit1{--line-height: 32px;font-size: 26px}
+.d_tit2{--line-height: 24px;font-size: 18px}
+.d_tit3{--line-height: 22px;font-size: 16px}
+.d_tit4{--line-height: 20px;font-size: 14px}
+.d_tit5{--line-height: 16px;font-size: 12px}
+[class*="d_tit"] .d_img_bullet, [class*="d_tit"] i{margin-right: .4em;font-size: 0.8em;margin-top: calc(var(--line-height) / 2 - .5em);vertical-align: top}
+[class*="d_tit"] .d_img_bullet{height: 1em}
+
+@media
+only screen and (min-width: $breakpoint-pc) {
+  .d_tit1{--line-height: 36px;font-size: 30px}
+  .d_tit2{--line-height: 32px;font-size: 26px}
+  .d_tit3{--line-height: 24px;font-size: 18px}
+  .d_tit4{--line-height: 22px;font-size: 16px}
+  .d_tit5{--line-height: 20px;font-size: 14px}
+}

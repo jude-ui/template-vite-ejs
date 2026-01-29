@@ -1,0 +1,498 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'layout', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">레이아웃</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">레이아웃</h3>
+<p class="g-desc pt10">
+</p>
+<ul class="d_list type2">
+  <li>부트스트랩의 그리드 시스템에 많은 영감을 얻어서 만들었습니다.</li>
+  <li>하지만 .cols의 너비 지정이 달라서 12그리드 시스템이 아니기 때문에 부트스트랩과 차이가 있습니다.</li>
+  <li>.rows (행), .cols (열) 에 따라 그리드 시스템을 구현하도록 설계됐습니다.</li>
+  <li>부트스트랩의 네이밍과 겹치지 않도록 네이밍을 조정했습니다.</li>
+  
+</ul>
+
+
+<strong class="g-tit3 d_color_blue">같은 너비</strong>
+<p class="g-desc my10">
+  필요한 만큼 .cols 클래스를 사용하면 모든 디바이스에서 모든 열의 너비가 동일해집니다.
+</p>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="tc">
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </div>
+</div>
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">하나의 열 너비 설정</strong>
+<p class="g-desc my10">
+  아래와 같이 열 하나의 너비를 설정하면 너비를 설정하지 않은 열들은 자동으로 동일하게 축소됩니다.<br>
+</p>
+<ul class="d_list type2 pb20">
+  <li>
+    .cols 클래스 구분
+    <ul class="d_list type8">
+      <li>.cols : 균등 or 남은 너비</li>
+      <li>.cols_auto : auto</li>
+      <li>.cols_5 : 5%</li>
+      <li>.cols_10 : 10%</li>
+      <li>.cols_15 : 15%</li>
+      <li>.cols_20 : 20%</li>
+      <li>.cols_25 : 25%</li>
+      <li>.cols_30 : 30%</li>
+      <li>.cols_33 : 33.33333333%</li>
+      <li>.cols_35 : 35%</li>
+      <li>.cols_40 : 40%</li>
+      <li>.cols_45 : 45%</li>
+      <li>.cols_50 : 50%</li>
+      <li>.cols_55 : 55%</li>
+      <li>.cols_60 : 60%</li>
+      <li>.cols_65 : 65%</li>
+      <li>.cols_66 : 66.66666666%</li>
+      <li>.cols_70 : 70%</li>
+      <li>.cols_75 : 75%</li>
+      <li>.cols_80 : 80%</li>
+      <li>.cols_85 : 85%</li>
+      <li>.cols_90 : 90%</li>
+      <li>.cols_95 : 95%</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="tc">
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols_25">25%</div>
+      <div class="cols">.cols</div>
+    </div>
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols_40">40%</div>
+      <div class="cols">.cols</div>
+    </div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols_25">25%</div>
+      <div class="cols">.cols</div>
+    </div>
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols_40">40%</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue">auto 열 너비 설정</strong>
+<ul class="d_list type2 pb20">
+  <li>auto 키워드를 사용하면 컨텐츠 고유 너비로 설정됩니다.</li>
+  <li>
+    뷰포트 사이즈에 따라 레이아웃 너비 지정이 가능합니다. (ex. .cols_md_50, .rows_cols_lg_2)
+    <ul class="d_list type8">
+      <li>sm: 576px</li>
+      <li>md: 768px</li>
+      <li>lg: 1024px</li>
+      <li>xl: 1200px</li>
+      <li>xxl: 1440px</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="rows j_center">
+    <div class="cols cols_lg_30">.cols .cols_lg_30</div>
+    <div class="cols_lg_auto">.cols_lg_auto</div>
+    <div class="cols cols_lg_30">.cols .cols_lg_30</div>
+  </div>
+  <div class="rows">
+    <div class="cols">.cols</div>
+    <div class="cols_md_auto">.cols_md_auto</div>
+    <div class="cols cols_lg_50">.cols .cols_lg_50</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows j_center">
+      <div class="cols cols_lg_30">.cols .cols_lg_30</div>
+      <div class="cols_lg_auto">.cols_lg_auto</div>
+      <div class="cols cols_lg_30">.cols .cols_lg_30</div>
+    </div>
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols_md_auto">.cols_md_auto</div>
+      <div class="cols cols_lg_50">.cols .cols_lg_50</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue">디바이스 상관없이 동일한 너비 설정</strong>
+<ul class="d_list type2 pb20">
+  <li>모든 디바이스에 상관없이 동일한 너비로 그리드를 설정하고 싶다면 .cols 또는 .cols_* 클래스를 사용합니다.</li>
+  <li>별도로 너비를 지정하고 싶을 땐 번호가 매겨진 클래스를 사용합니다.</li>
+</ul>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="tc">
+    <div class="rows">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+    <div class="rows">
+      <div class="cols_60">.cols_60</div>
+      <div class="cols_40">.cols_40</div>
+    </div>
+  </div>
+</div>
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="tc">
+      <div class="rows">
+        <div class="cols">.cols</div>
+        <div class="cols">.cols</div>
+        <div class="cols">.cols</div>
+        <div class="cols">.cols</div>
+      </div>
+      <div class="rows">
+        <div class="cols_60">.cols_60</div>
+        <div class="cols_40">.cols_40</div>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">수직 정렬에서 수평정렬로 설정</strong>
+<ul class="d_list type2 pb20">
+  <li>.cols_sm_* 클래스를 사용하여 수직 정렬로 시작하여 sm 뷰포트 이상부터 수평 정렬로 설정할 수 있습니다.</li>
+</ul>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="rows">
+    <div class="cols_sm_60">.cols_sm_60</div>
+    <div class="cols_sm_40">.cols_sm_40</div>
+  </div>
+  <div class="rows">
+    <div class="cols_sm">.cols_sm</div>
+    <div class="cols_sm">.cols_sm</div>
+    <div class="cols_sm">.cols_sm</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows">
+      <div class="cols_sm_60">.cols_sm_60</div>
+      <div class="cols_sm_40">.cols_sm_40</div>
+    </div>
+    <div class="rows">
+      <div class="cols_sm">.cols_sm</div>
+      <div class="cols_sm">.cols_sm</div>
+      <div class="cols_sm">.cols_sm</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue">혼합 사용</strong>
+<ul class="d_list type2 pb20">
+  <li>단순히 수직 정렬에서 수평 정렬로 설정하는 것이 아닌 개별 커스텀을 하고 싶다면, 서로 다른 클래스를 아래와 같이 혼합하여 적용 가능합니다.</li>
+</ul>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="rows">
+    <div class="cols_md">.cols_md</div>
+    <div class="cols_50 cols_md_25">.cols_50 .cols_md_25</div>
+  </div>
+  <div class="rows">
+    <div class="cols_50 cols_md">.cols_50 .cols_md</div>
+    <div class="cols_50 cols_md">.cols_50 .cols_md</div>
+    <div class="cols_50 cols_md">.cols_50 .cols_md</div>
+  </div>
+  <div class="rows">
+    <div class="cols_50">.cols_50</div>
+    <div class="cols_50">.cols_50</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows">
+      <div class="cols_md">.cols_md</div>
+      <div class="cols_50 cols_md_25">.cols_50 .cols_md_25</div>
+    </div>
+    <div class="rows">
+      <div class="cols_50 cols_md">.cols_50 .cols_md</div>
+      <div class="cols_50 cols_md">.cols_50 .cols_md</div>
+      <div class="cols_50 cols_md">.cols_50 .cols_md</div>
+    </div>
+    <div class="rows">
+      <div class="cols_50">.cols_50</div>
+      <div class="cols_50">.cols_50</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">행마다 동일한 열너비로 설정</strong>
+<ul class="d_list type2 pb20">
+  <li>.rows_cols_* 클래스로 행마다 동일한 열너비를 설정할 수 있습니다.</li>
+</ul>
+
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="rows rows_cols_2">
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+  </div>
+</div>
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows rows_cols_2">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-example pt30"><!-- 가이드 스타일용 -->
+  <div class="rows rows_cols_3">
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows rows_cols_3">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-example pt30"><!-- 가이드 스타일용 -->
+  <div class="rows rows_cols_auto">
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows rows_cols_auto">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-example pt30"><!-- 가이드 스타일용 -->
+  <div class="rows rows_cols_4">
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows rows_cols_4">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-example pt30"><!-- 가이드 스타일용 -->
+  <div class="rows rows_cols_4">
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols_50">.cols_50</div>
+    <div class="cols">.cols</div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows rows_cols_4">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols_50">.cols_50</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-example pt30"><!-- 가이드 스타일용 -->
+  <div class="rows rows_cols_1 rows_cols_sm_2 rows_cols_md_4">
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+    <div class="cols">.cols</div>
+  </div>
+</div>
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="rows rows_cols_1 rows_cols_sm_2 rows_cols_md_4">
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+      <div class="cols">.cols</div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+
+
+<strong class="g-tit3 d_color_blue">중첩</strong>
+<ul class="d_list type2 pb20">
+  <li>그리드를 중첩시키려면 기존 .cols 안에 .rows 와 .cols 집합을 추가합니다.</li>
+</ul>
+<div class="g-example"><!-- 가이드 스타일용 -->
+  <div class="tc">
+    <div class="rows">
+      <div class="cols_lg_30">.cols_lg_30</div>
+      <div class="cols_lg_70">
+        <div class="rows">
+          <div class="cols_70 cols_lg_50">.cols_70 .cols_lg_50</div>
+          <div class="cols_30 cols_lg_50">.cols_30 .cols_lg_50</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="tc">
+      <div class="rows">
+        <div class="cols_lg_30">.cols_lg_30</div>
+        <div class="cols_lg_70">
+          <div class="rows">
+            <div class="cols_70 cols_lg_50">.cols_70 .cols_lg_50</div>
+            <div class="cols_30 cols_lg_50">.cols_30 .cols_lg_50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/list.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>목록</a>
+  <a href="<%= _src %>html/components/templates/img-align.html" class="g-bottom-link">이미지 정렬<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

@@ -1,0 +1,137 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '# 스니펫',
+    'depth': '2. 푸터 타입__2. 타입 2'
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 1;
+  const _src = '../'.repeat(depth + 1);
+  const title = '타이틀';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/snippet/include/_snp-head.html', {lang, title}) %>
+<%- include('/html/snippet/include/_snp-footer-type2-css.html') %><%# 스니펫 CSS %>
+<body>
+  <div class="wrap" style="display: flex;flex-direction: column;min-height: 100vh">
+    <main id="mainContent" style="flex:1;min-height: 0;overflow: hidden;display: flex;flex-direction: column;align-items: center;justify-content: flex-start;padding: 110px 20px;font-size: 30px;line-height: 1.4;background-color: powderblue">
+      <h2>메인 콘텐츠 영역</h2>
+
+      <p style="word-break: break-all;word-wrap: break-word;overflow: hidden;max-width: 1000px;margin:30px auto 0;font-size: 0.6em;line-height: 1.3">
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam ullam quia atque corporis ducimus autem consequatur dignissimos placeat delectus excepturi! Facilis, magni voluptates? Dolorem officiis qui in exercitationem nemo nobis.
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam ullam quia atque corporis ducimus autem consequatur dignissimos placeat delectus excepturi! Facilis, magni voluptates? Dolorem officiis qui in exercitationem nemo nobis.
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam ullam quia atque corporis ducimus autem consequatur dignissimos placeat delectus excepturi! Facilis, magni voluptates? Dolorem officiis qui in exercitationem nemo nobis.
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam ullam quia atque corporis ducimus autem consequatur dignissimos placeat delectus excepturi! Facilis, magni voluptates? Dolorem officiis qui in exercitationem nemo nobis.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="btn_top" title="맨 위로">
+        <i class="far fa-arrow-up-long" aria-hidden="true"></i>
+      </button>
+      <h2 class="blind">사이트 기타 정보</h2>
+      
+      <div class="inner_foot">
+        <div class="foot_area_top">
+          <a href="#none" class="link_foot_logo">
+            <img src="https://placehold.co/324x92" class="logo_foot" alt="복구청 소상공인 AI 지원플랫폼">
+          </a>
+        </div>
+        <!-- // foot_area_top -->
+  
+        <div class="foot_area_bottom">
+          <ul class="list_foot_etc">
+            <li><a href="#none" class="link_txt link_emph">개인정보처리방침</a></li>
+            <li><a href="#none" class="link_txt">저작권보호정책</a></li>
+            <li><a href="#none" class="link_txt">이메일무단수집거부</a></li>
+            <li><a href="#none" class="link_txt">사이트맵</a></li>
+          </ul>
+          
+          <div class="info_site">
+            <address>61187 광주광역시 북구 우치로 77 (용봉동) 대표전화 : 062-410-8000 FAX : 062-510-1480</address>
+            <span class="txt_info">북구청·동행정복지센터 운영시간 : 평일 09:00~18:00 (점심시간 12:00~13:00) ※ 주말, 공휴일 휴무</span>
+            <small>Copyright &copy; GWANGJU BUKGU. All Rights Reserved.</small>
+          </div>
+        </div>
+        <!-- // foot_area_bottom -->
+      </div>
+      <!-- // inner_foot -->
+    </footer>
+
+  </div>
+  <!-- // wrap -->
+  <%- include('/html/snippet/include/_snp-foot.html', {_src}) %>
+  <script>
+    // Footer - 맨 위로 버튼
+    const $btnTop = $('.footer .btn_top');
+    if ($btnTop.length) {
+      const $window = $(window);
+      const $header = $('.header')
+      const $footer = $('.footer');
+      const bottomVal = parseFloat($btnTop.css('bottom'))
+
+      // 쓰로틀 함수 정의
+      function throttle(func, delay) {
+        let lastCall = 0;
+        return function (...args) {
+          const now = Date.now();
+          if (now - lastCall >= delay) {
+            lastCall = now;
+            return func.apply(this, args);
+          }
+        };
+      }
+
+      function btnScrollTop() {
+        $('html, body').animate({
+          scrollTop: 0
+        }, 300)
+      }
+      // Footer - 맨 위로 버튼 > 버튼 고정 시점 체크
+      function isBtnTopFixed() {
+        const windowHeight = $window.outerHeight();
+        const documentHeight = $(document).outerHeight();
+        const footerHeight = $footer.outerHeight();
+        const windowScroll = $window.scrollTop();
+        const btnFixedValue = $btnTop.outerHeight() / 2 + bottomVal;
+        const fixedBtnTop = documentHeight - windowHeight - footerHeight + btnFixedValue;
+        
+        $btnTop.toggleClass('btn_fix', windowScroll >= fixedBtnTop)
+      }
+      // Footer - 맨 위로 버튼 > 버튼 노출 시점 체크
+      function isBtnTopVisible (scrollThreshold) {
+        const windowScroll = $window.scrollTop();
+        const headerHeight = $header.outerHeight();
+
+        // 기본값으로 헤더의 높이를 사용
+        const threshold = typeof scrollThreshold === 'number' ? scrollThreshold : headerHeight;
+
+        // 스크롤 위치가 scrollThreshold 값을 초과하면 버튼 노출
+        const isVisible = windowScroll > threshold;
+        $btnTop.toggleClass('on', isVisible)
+      }
+      // Footer - 맨 위로 버튼 > 이벤트 등록
+      function handleBtnTopScroll() {
+        isBtnTopFixed();
+        isBtnTopVisible(10); // 최상단에 다다랐을 때 버튼을 감추려면 인자로 0 , 기본값 : 헤더가 보이기 시작할 때
+      }
+      
+      // 쓰로틀 적용된 스크롤 이벤트
+      const throttledScroll = throttle(handleBtnTopScroll, 30); // 100ms 간격
+      $window.on('scroll', throttledScroll);
+
+      // 버튼 클릭 이벤트
+      $btnTop.on('click', btnScrollTop);
+      handleBtnTopScroll();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<style>
+/* Footer */
+.footer{position: relative;padding:23px 0 30px;background-color: #191919}
+.footer .inner_foot{max-width: 1400px;margin:0 auto;padding:0 15px;box-sizing: content-box}
+.footer .foot_etc{display: flex;flex-direction: column;align-items: center;gap:13px}
+.footer .foot_area_top{display: flex;flex-direction: column;gap: 26px;align-items: center}
+.footer .list_menu_more{display: flex;justify-content: center;flex-wrap: wrap;gap:5px 30px;max-width: 100%}
+.footer .list_menu_more .link_txt{display: block;padding:5px 0;font-weight: 700;font-size: 18px;line-height: 24px;color:#fff}
+.footer .list_sns{display: flex;gap:23px;max-width: 100%}
+.footer .list_sns .link_sns{display: block;font-size: 22px;line-height: 1;color:#fff}
+.footer .link_foot_logo{display: inline-block;width: 240px;vertical-align: top}
+.footer .logo_foot{width: 100%}
+
+.footer .foot_area_bottom{display: flex;flex-direction: column;gap:24px;align-items: center;padding-top: 24px}
+.footer .list_foot_etc{display: flex;gap:0 20px;flex-wrap: wrap;justify-content: center}
+.footer .list_foot_etc .link_txt{display: block;padding:5px 0;font-size: 12px;line-height: 16px;color:#fff}
+.footer .list_foot_etc .link_emph{color:#ffcd00}
+.footer .info_site{font-size: 12px;line-height: 16px;color:#fff;word-break: keep-all;text-align: center}
+.footer .info_site small{display: block;font-size: inherit}
+.footer .info_site small span{display: block}
+
+@media all and (min-width: 768px) {
+  .footer{padding: 50px 0 80px}
+  .footer .foot_area_top{flex-direction: row-reverse;justify-content: space-between;align-items: center}
+  .footer .foot_etc{gap:10px;align-items: flex-end}
+  .footer .list_sns{padding-top: 0}
+  .footer .foot_area_bottom{flex-direction: row;justify-content: space-between;align-items: flex-end}
+  .footer .info_site{text-align: right}
+  .footer .info_site small span{display: inline}
+}
+@media all and (min-width: 1400px) {
+  .footer .link_foot_logo{width: 324px}
+  .footer .foot_etc{flex-direction: row;align-items: center;gap:60px}
+  .footer .list_menu_more{gap:5px 58px}
+  .footer .list_menu_more .link_txt{font-size: 25px;line-height: 30px}
+  .footer .list_sns{align-items: center;gap:26px}
+  .footer .list_sns .link_sns{font-size: 26px}
+  .footer .foot_area_bottom{padding-top: 17px}
+  .footer .info_site{font-size: 18px;line-height: 26px}
+  .footer .list_foot_etc{gap:0 40px}
+  .footer .list_foot_etc .link_txt{font-size: 16px;line-height: 22px}
+}
+
+/* top 버튼 */
+@keyframes topBtnAni {
+  0%   {opacity: .5;transform: translate(-50%, -50%) scale(.8)}
+  100% {opacity: 0;transform: translate(-50%, -50%) scale(1.2)}
+}
+.footer .btn_top{
+  --circle-size: 50px; /* 바깥쪽 원 크기 */
+  --circle-size-pc: 84px; /* 바깥쪽 원 크기(PC) */
+  --circle-gap: 6px; /* 바깥쪽 원과 안쪽 원 사이 간격 */
+  --circle-gap-pc: 10px; /* 바깥쪽 원과 안쪽 원 사이 간격(PC) */
+  --circle-color: #13C1A7; /* 원 색상 */
+  --arrow-color: #fff; /* 화살표 색상 */
+  --outer-circle-opacity: .3; /* 바깥쪽 원 투명도 */
+  --ico-arrow-size: 16px; /* 아이콘 크기 */
+  --ico-arrow-size-pc: 26px; /* 아이콘 크기(PC) */
+  position: fixed;bottom: 30px;right: 15px;z-index: 90;width: var(--circle-size, 45px);height: var(--circle-size, 45px);padding: 0;border-radius: 50%;border: 0;line-height: 0;background: none;opacity: 0;visibility: hidden;cursor: pointer;transition: right .4s;
+}
+.footer .btn_top i{position: relative;font-size: var(--ico-arrow-size);color:var(--arrow-color);z-index: 10} /* 화살표 아이콘 스타일 */
+.footer .btn_top:before, .footer .btn_top:after{position: absolute;border-radius: 50%;background:var(--circle-color);top: 50%;left: 50%;transform: translate(-50%, -50%);content:''} /* 바깥쪽 원, 안쪽 원 공통 스타일 */
+.footer .btn_top:before{width: 100%;height: 100%;opacity: var(--outer-circle-opacity, .3)} /* 바깥쪽 원 스타일(사용 안할시 주석처리) */
+.footer .btn_top:hover:before, .footer .btn_top:focus:before{animation: topBtnAni 1.5s infinite} /* 바깥쪽 원 hover 애니메이션 */
+.footer .btn_top:after{width: calc(100% - var(--circle-gap) * 2);height: calc(100% - var(--circle-gap) * 2);box-sizing: content-box} /* 안쪽 원 크기는 (circle-size) - (circle-gap) */
+.footer .btn_top span{display: block}
+.footer .btn_top.on{opacity: 1;visibility: visible}
+.footer .btn_top.btn_fix{position: absolute;top: 0;bottom:auto;transform: translateY(-50%)}
+@media only screen and (min-width: 1200px) {
+  /* top 버튼 */
+  .footer .btn_top{width: var(--circle-size-pc, 60px);height: var(--circle-size-pc, 60px)}
+  .footer .btn_top:after{width: calc(100% - var(--circle-gap-pc) * 2);height: calc(100% - var(--circle-gap-pc) * 2)}
+  .footer .btn_top i{font-size: var(--ico-arrow-size-pc)} /* PC 화살표 아이콘 크기 */
+}
+@media only screen and (min-width: 1600px) {
+/* top 버튼 */
+  .footer .btn_top{right: 80px}
+}
+</style>

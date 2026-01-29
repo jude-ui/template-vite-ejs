@@ -1,0 +1,68 @@
+@use '../common/mixins' as *;
+@use '../common/variable' as *;
+.d_list_accordion > li > a{display: block;position: relative;padding:20px 50px 20px 20px;border:1px solid rgba(255,255,255,.15);border-left: 0;border-right: 0;font-weight: 700;font-size: 16px;line-height: 20px;color:#fff;background: var(--d-color-blue-100)}
+.d_list_accordion > li > a:after{position: absolute;top:50%;right: 20px;@include fa;font-size: 20px;transform:translateY(-50%);content:'\2b'}
+.d_list_accordion [aria-expanded=true]:after{content:'\f068'}
+.d_list_accordion > li + li > a{border-top:0}
+.d_list_accordion > li:first-child > a{border-top: 0;border-radius: 5px 5px 0 0}
+.d_list_accordion > li:last-child > a{border-bottom:0;border-radius: 0 0 5px 5px}
+.d_list_accordion > li:last-child > [aria-expanded=true]{border-radius: 0}
+.d_list_accordion [aria-expanded=true]{border-bottom:0}
+.d_list_accordion .d_cont_desc{display: none;padding:20px;background: #f4faff}
+.d_list_accordion > li:last-child .d_cont_desc{border-radius: 0 0 5px 5px}
+
+/* 아코디언 type2,3 공통 */
+.d_list_accordion.type2 > li > a,
+.d_list_accordion.type3 > li > a{border:0;border-top:1px solid #ddd;font-weight: 700;color:#333;background:#fff}
+.d_list_accordion.type2 .d_cont_desc,
+.d_list_accordion.type3 .d_cont_desc{margin-bottom: 10px;background: #f6f6f6;border-radius: 0 0 5px 5px}
+.d_list_accordion.type2 > li:first-child > a,
+.d_list_accordion.type3 > li:first-child > a,
+.d_list_accordion.type2 > li:last-child > a,
+.d_list_accordion.type3 > li:last-child > a{border-radius: 0}
+.d_list_accordion.type2 > li:first-child > a,
+.d_list_accordion.type3 > li:first-child > a{border-top: 0}
+.d_list_accordion.type2 > li:first-child,
+.d_list_accordion.type3 > li:first-child{border-top: 2px solid #2D2D2D}
+.d_list_accordion.type2 > li:last-child,
+.d_list_accordion.type3 > li:last-child{border-bottom:1px solid #000}
+.d_list_accordion.type2 [aria-expanded=true],
+.d_list_accordion.type3 [aria-expanded=true]{color:var(--d-color-blue-100)}
+.d_list_accordion.type2 > li > a:after,
+.d_list_accordion.type3 > li > a:after{color:#848484}
+.d_list_accordion.type2 [aria-expanded=true]:after,
+.d_list_accordion.type3 [aria-expanded=true]:after{color:var(--d-color-blue-100)}
+
+/* 아코디언 type3 */
+.d_list_accordion.type3{--txt-a: 'A';--txt-q: 'Q'}
+.d_list_accordion.type3 > li > a{padding-left: 60px}
+.d_list_accordion.type3 > li > a:before, .d_list_accordion.type3 .d_cont_desc:before{display: flex;align-items: center;justify-content: center;position: absolute;top:50%;left:20px;width:30px;height:30px;border-radius: 50%;font-weight: 700;font-size: 16px;line-height: 20px;color:#fff;background: var(--d-color-blue-100);transform:translateY(-50%);content:var(--txt-q)}
+.d_list_accordion.type3 .d_cont_desc{position: relative;padding-left: 60px}
+.d_list_accordion.type3 .d_cont_desc:before{top:20px;opacity: 0;background: #333;transform:translateY(0);transition: all .3s;content:var(--txt-a)}
+.d_list_accordion.type3 [aria-expanded=true] + .d_cont_desc:before{opacity: 1}
+
+@media
+only screen and (min-width: $breakpoint-pc) {
+  /* 아코디언 type2,3 공통 */
+  .d_list_accordion.type2 > li > a,
+  .d_list_accordion.type3 > li > a{padding:26px 60px 25px 30px;font-size: 22px;line-height: 28px}
+  .d_list_accordion.type2.sm > li > a,
+  .d_list_accordion.type3.sm > li > a{padding:20px 50px 20px 20px;font-size: 16px;line-height: 20px}
+  .d_list_accordion.type2 .d_cont_desc,
+  .d_list_accordion.type3 .d_cont_desc{margin-bottom: 20px;padding:30px}
+  .d_list_accordion.type2.sm .d_cont_desc,
+  .d_list_accordion.type3.sm .d_cont_desc{margin-bottom: 10px;padding: 20px}
+  
+  /* 아코디언 type3 */
+  .d_list_accordion.type3 > li > a,
+  .d_list_accordion.type3 .d_cont_desc{padding-left: 75px}
+  .d_list_accordion.type3.sm > li > a,
+  .d_list_accordion.type3.sm .d_cont_desc{padding-left: 65px}
+
+  .d_list_accordion.type3 > li > a:before,
+  .d_list_accordion.type3 .d_cont_desc:before{left: 30px;width: 35px;height: 35px;font-size: 18px}
+  .d_list_accordion.type3.sm > li > a:before,
+  .d_list_accordion.type3.sm .d_cont_desc:before{left: 20px;width: 30px;height: 30px;font-size: 16px}
+  .d_list_accordion.type3 .d_cont_desc:before{top:30px}
+  .d_list_accordion.type3.sm .d_cont_desc:before{top:20px}
+}

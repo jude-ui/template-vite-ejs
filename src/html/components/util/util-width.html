@@ -1,0 +1,85 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-width';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.w_0.5/10</td><td>width: 5%</td></tr>
+    <tr><td>.w_1/10</td><td>width: 10%</td></tr>
+    <tr><td>.w_1.5/10</td><td>width: 15%</td></tr>
+    <tr><td>.w_2/10</td><td>width: 20%</td></tr>
+    <tr><td>.w_2.5/10</td><td>width: 25%</td></tr>
+    <tr><td>.w_3/10</td><td>width: 30%</td></tr>
+    <tr><td>.w_3.5/10</td><td>width: 35%</td></tr>
+    <tr><td>.w_4/10</td><td>width: 40%</td></tr>
+    <tr><td>.w_4.5/10</td><td>width: 45%</td></tr>
+    <tr><td>.w_5/10</td><td>width: 50%</td></tr>
+    <tr><td>.w_5.5/10</td><td>width: 55%</td></tr>
+    <tr><td>.w_6/10</td><td>width: 60%</td></tr>
+    <tr><td>.w_6.5/10</td><td>width: 65%</td></tr>
+    <tr><td>.w_7/10</td><td>width: 70%</td></tr>
+    <tr><td>.w_7.5/10</td><td>width: 75%</td></tr>
+    <tr><td>.w_8/10</td><td>width: 80%</td></tr>
+    <tr><td>.w_8.5/10</td><td>width: 85%</td></tr>
+    <tr><td>.w_9/10</td><td>width: 90%</td></tr>
+    <tr><td>.w_9.5/10</td><td>width: 95%</td></tr>
+
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.w_full</td><td>width: 100%</td></tr>
+    <tr><td>.w_auto</td><td>width: auto</td></tr>
+    <tr><td>.w_screen</td><td>width: 100vw</td></tr>
+
+    <tr><td></td><td></td></tr>
+
+    <% for(let width = 0; width <= 500; width += 5) { %>
+    <tr>
+        <td>.w_<%= width %></td>
+        <td>width: <%= width %>px</td>
+    </tr>
+    <% } %>
+
+    <tr><td></td><td></td></tr>
+    
+    <% for(let width = 525; width <= 2000; width += 25) { %>
+    <tr>
+        <td>.w_<%= width %></td>
+        <td>width: <%= width %>px</td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>
+
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

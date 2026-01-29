@@ -1,0 +1,243 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-border';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl" style="--max-width: 660px">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 30%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="2"><strong>/* border-width */</strong></td></tr>
+    <tr><td colspan="2">:root {--d-border-style: solid}</td></tr>
+    <tr><td>.border</td><td>border-style: var(--d-border-style)<br>border-width: 1px</td></tr>
+    <tr><td>.border_2</td><td>border-style: var(--d-border-style)<br>border-width: 2px</td></tr>
+    <tr><td>.border_3</td><td>border-style: var(--d-border-style)<br>border-width: 3px</td></tr>
+    <tr><td>.border_3</td><td>border-style: var(--d-border-style)<br>border-width: 4px</td></tr>
+    <tr><td>.border_5</td><td>border-style: var(--d-border-style)<br>border-width: 5px</td></tr>
+    <tr><td>.border_6</td><td>border-style: var(--d-border-style)<br>border-width: 6px</td></tr>
+    <tr><td>.border_7</td><td>border-style: var(--d-border-style)<br>border-width: 7px</td></tr>
+    <tr><td>.border_8</td><td>border-style: var(--d-border-style)<br>border-width: 8px</td></tr>
+    <tr><td>.border_9</td><td>border-style: var(--d-border-style)<br>border-width: 9px</td></tr>
+    <tr><td>.border_10</td><td>border-style: var(--d-border-style)<br>border-width: 10px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_0</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 0</td></tr>
+    <tr><td>.border_r_0</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 0</td></tr>
+    <tr><td>.border_b_0</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 0</td></tr>
+    <tr><td>.border_l_0</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 0</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 1px</td></tr>
+    <tr><td>.border_r</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 1px</td></tr>
+    <tr><td>.border_b</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 1px</td></tr>
+    <tr><td>.border_l</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 1px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_2</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 2px</td></tr>
+    <tr><td>.border_r_2</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 2px</td></tr>
+    <tr><td>.border_b_2</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 2px</td></tr>
+    <tr><td>.border_l_2</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 2px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_3</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 3px</td></tr>
+    <tr><td>.border_r_3</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 3px</td></tr>
+    <tr><td>.border_b_3</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 3px</td></tr>
+    <tr><td>.border_l_3</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 3px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_4</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 4px</td></tr>
+    <tr><td>.border_r_4</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 4px</td></tr>
+    <tr><td>.border_b_4</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 4px</td></tr>
+    <tr><td>.border_l_4</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 4px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_5</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 5px</td></tr>
+    <tr><td>.border_r_5</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 5px</td></tr>
+    <tr><td>.border_b_5</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 5px</td></tr>
+    <tr><td>.border_l_5</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 5px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_6</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 6px</td></tr>
+    <tr><td>.border_r_6</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 6px</td></tr>
+    <tr><td>.border_b_6</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 6px</td></tr>
+    <tr><td>.border_l_6</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 6px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_7</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 7px</td></tr>
+    <tr><td>.border_r_7</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 7px</td></tr>
+    <tr><td>.border_b_7</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 7px</td></tr>
+    <tr><td>.border_l_7</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 7px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_8</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 8px</td></tr>
+    <tr><td>.border_r_8</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 8px</td></tr>
+    <tr><td>.border_b_8</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 8px</td></tr>
+    <tr><td>.border_l_8</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 8px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_9</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 9px</td></tr>
+    <tr><td>.border_r_9</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 9px</td></tr>
+    <tr><td>.border_b_9</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 9px</td></tr>
+    <tr><td>.border_l_9</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 9px</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_t_10</td><td>border-top-style: var(--d-border-style)<br>border-top-width: 10px</td></tr>
+    <tr><td>.border_r_10</td><td>border-right-style: var(--d-border-style)<br>border-right-width: 10px</td></tr>
+    <tr><td>.border_b_10</td><td>border-bottom-style: var(--d-border-style)<br>border-bottom-width: 10px</td></tr>
+    <tr><td>.border_l_10</td><td>border-left-style: var(--d-border-style)<br>border-left-width: 10px</td></tr>
+
+    <tr><td></td><td></td></tr>
+    <tr><td colspan="2"><strong>/* border-style */</strong></td></tr>
+    <tr><td>.border_solid</td><td>border-style: solid</td></tr>
+    <tr><td>.border_dashed</td><td>border-style: dashed</td></tr>
+    <tr><td>.border_dotted</td><td>border-style: dotted</td></tr>
+    <tr><td>.border_double</td><td>border-style: double</td></tr>
+    <tr><td>.border_hidden</td><td>border-style: hidden</td></tr>
+
+    <tr><td></td><td></td></tr>
+    <tr><td colspan="2"><strong>/* border init */</strong></td></tr>
+    <tr><td>.border_none</td><td>border-style: none</td></tr>
+    <tr><td>.border_t_none</td><td>border-top-style: none</td></tr>
+    <tr><td>.border_r_none</td><td>border-right-style: none</td></tr>
+    <tr><td>.border_b_none</td><td>border-bottom-style: none</td></tr>
+    <tr><td>.border_l_none</td><td>border-left-style: none</td></tr>
+
+    <tr><td></td><td></td></tr>
+    <tr><td colspan="2"><strong>/* border-color */</strong></td></tr>
+    <tr><td class="d_color_black">.border_black</td><td>border-color: var(--d-color-border , --d-color-black)</td></tr>
+    <tr><td class="d_color_black">.border_t_black</td><td>border-top-color: var(--d-color-border , --d-color-black)</td></tr>
+    <tr><td class="d_color_black">.border_r_black</td><td>border-right-color: var(--d-color-border , --d-color-black)</td></tr>
+    <tr><td class="d_color_black">.border_b_black</td><td>border-bottom-color: var(--d-color-border , --d-color-black)</td></tr>
+    <tr><td class="d_color_black">.border_l_black</td><td>border-left-color: var(--d-color-border , --d-color-black)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_white" style="text-shadow: 0 0 2px #000">.border_white</td><td>border-color: var(--d-color-border , --d-color-white)</td></tr>
+    <tr><td class="d_color_white" style="text-shadow: 0 0 2px #000">.border_t_white</td><td>border-top-color: var(--d-color-border , --d-color-white)</td></tr>
+    <tr><td class="d_color_white" style="text-shadow: 0 0 2px #000">.border_r_white</td><td>border-right-color: var(--d-color-border , --d-color-white)</td></tr>
+    <tr><td class="d_color_white" style="text-shadow: 0 0 2px #000">.border_b_white</td><td>border-bottom-color: var(--d-color-border , --d-color-white)</td></tr>
+    <tr><td class="d_color_white" style="text-shadow: 0 0 2px #000">.border_l_white</td><td>border-left-color: var(--d-color-border , --d-color-white)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_navy">.border_navy</td><td>border-color: var(--d-color-border , --d-color-navy)</td></tr>
+    <tr><td class="d_color_navy">.border_t_navy</td><td>border-top-color: var(--d-color-border , --d-color-navy)</td></tr>
+    <tr><td class="d_color_navy">.border_r_navy</td><td>border-right-color: var(--d-color-border , --d-color-navy)</td></tr>
+    <tr><td class="d_color_navy">.border_b_navy</td><td>border-bottom-color: var(--d-color-border , --d-color-navy)</td></tr>
+    <tr><td class="d_color_navy">.border_l_navy</td><td>border-left-color: var(--d-color-border , --d-color-navy)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_teal">.border_teal</td><td>border-color: var(--d-color-border , --d-color-teal)</td></tr>
+    <tr><td class="d_color_teal">.border_t_teal</td><td>border-top-color: var(--d-color-border , --d-color-teal)</td></tr>
+    <tr><td class="d_color_teal">.border_r_teal</td><td>border-right-color: var(--d-color-border , --d-color-teal)</td></tr>
+    <tr><td class="d_color_teal">.border_b_teal</td><td>border-bottom-color: var(--d-color-border , --d-color-teal)</td></tr>
+    <tr><td class="d_color_teal">.border_l_teal</td><td>border-left-color: var(--d-color-border , --d-color-teal)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_orange">.border_orange</td><td>border-color: var(--d-color-border , --d-color-orange)</td></tr>
+    <tr><td class="d_color_orange">.border_t_orange</td><td>border-top-color: var(--d-color-border , --d-color-orange)</td></tr>
+    <tr><td class="d_color_orange">.border_r_orange</td><td>border-right-color: var(--d-color-border , --d-color-orange)</td></tr>
+    <tr><td class="d_color_orange">.border_b_orange</td><td>border-bottom-color: var(--d-color-border , --d-color-orange)</td></tr>
+    <tr><td class="d_color_orange">.border_l_orange</td><td>border-left-color: var(--d-color-border , --d-color-orange)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_violet">.border_violet</td><td>border-color: var(--d-color-border , --d-color-violet)</td></tr>
+    <tr><td class="d_color_violet">.border_t_violet</td><td>border-top-color: var(--d-color-border , --d-color-violet)</td></tr>
+    <tr><td class="d_color_violet">.border_r_violet</td><td>border-right-color: var(--d-color-border , --d-color-violet)</td></tr>
+    <tr><td class="d_color_violet">.border_b_violet</td><td>border-bottom-color: var(--d-color-border , --d-color-violet)</td></tr>
+    <tr><td class="d_color_violet">.border_l_violet</td><td>border-left-color: var(--d-color-border , --d-color-violet)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_gray">.border_gray</td><td>border-color: var(--d-color-border , --d-color-gray)</td></tr>
+    <tr><td class="d_color_gray">.border_t_gray</td><td>border-top-color: var(--d-color-border , --d-color-gray)</td></tr>
+    <tr><td class="d_color_gray">.border_r_gray</td><td>border-right-color: var(--d-color-border , --d-color-gray)</td></tr>
+    <tr><td class="d_color_gray">.border_b_gray</td><td>border-bottom-color: var(--d-color-border , --d-color-gray)</td></tr>
+    <tr><td class="d_color_gray">.border_l_gray</td><td>border-left-color: var(--d-color-border , --d-color-gray)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_red">.border_red</td><td>border-color: var(--d-color-border , --d-color-red)</td></tr>
+    <tr><td class="d_color_red">.border_t_red</td><td>border-top-color: var(--d-color-border , --d-color-red)</td></tr>
+    <tr><td class="d_color_red">.border_r_red</td><td>border-right-color: var(--d-color-border , --d-color-red)</td></tr>
+    <tr><td class="d_color_red">.border_b_red</td><td>border-bottom-color: var(--d-color-border , --d-color-red)</td></tr>
+    <tr><td class="d_color_red">.border_l_red</td><td>border-left-color: var(--d-color-border , --d-color-red)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_yellow">.border_yellow</td><td>border-color: var(--d-color-border , --d-color-yellow)</td></tr>
+    <tr><td class="d_color_yellow">.border_t_yellow</td><td>border-top-color: var(--d-color-border , --d-color-yellow)</td></tr>
+    <tr><td class="d_color_yellow">.border_r_yellow</td><td>border-right-color: var(--d-color-border , --d-color-yellow)</td></tr>
+    <tr><td class="d_color_yellow">.border_b_yellow</td><td>border-bottom-color: var(--d-color-border , --d-color-yellow)</td></tr>
+    <tr><td class="d_color_yellow">.border_l_yellow</td><td>border-left-color: var(--d-color-border , --d-color-yellow)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_green">.border_green</td><td>border-color: var(--d-color-border , --d-color-green)</td></tr>
+    <tr><td class="d_color_green">.border_t_green</td><td>border-top-color: var(--d-color-border , --d-color-green)</td></tr>
+    <tr><td class="d_color_green">.border_r_green</td><td>border-right-color: var(--d-color-border , --d-color-green)</td></tr>
+    <tr><td class="d_color_green">.border_b_green</td><td>border-bottom-color: var(--d-color-border , --d-color-green)</td></tr>
+    <tr><td class="d_color_green">.border_l_green</td><td>border-left-color: var(--d-color-border , --d-color-green)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td class="d_color_blue">.border_blue</td><td>border-color: var(--d-color-border , --d-color-blue)</td></tr>
+    <tr><td class="d_color_blue">.border_t_blue</td><td>border-top-color: var(--d-color-border , --d-color-blue)</td></tr>
+    <tr><td class="d_color_blue">.border_r_blue</td><td>border-right-color: var(--d-color-border , --d-color-blue)</td></tr>
+    <tr><td class="d_color_blue">.border_b_blue</td><td>border-bottom-color: var(--d-color-border , --d-color-blue)</td></tr>
+    <tr><td class="d_color_blue">.border_l_blue</td><td>border-left-color: var(--d-color-border , --d-color-blue)</td></tr>
+
+    <tr><td></td><td></td></tr>
+    <tr><td colspan="2"><strong>/* border color init */</strong></td></tr>
+    <tr><td>.border_inherit</td><td>border-color: inherit</td></tr>
+    <tr><td>.border_t_inherit</td><td>border-top-color: inherit</td></tr>
+    <tr><td>.border_r_inherit</td><td>border-right-color: inherit</td></tr>
+    <tr><td>.border_b_inherit</td><td>border-bottom-color: inherit</td></tr>
+    <tr><td>.border_l_inherit</td><td>border-left-color: inherit</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_current</td><td>border-color: currentColor</td></tr>
+    <tr><td>.border_t_current</td><td>border-top-color: currentColor</td></tr>
+    <tr><td>.border_r_current</td><td>border-right-color: currentColor</td></tr>
+    <tr><td>.border_b_current</td><td>border-bottom-color: currentColor</td></tr>
+    <tr><td>.border_l_current</td><td>border-left-color: currentColor</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.border_transparent</td><td>border-color: transparent</td></tr>
+    <tr><td>.border_t_transparent</td><td>border-top-color: transparent</td></tr>
+    <tr><td>.border_r_transparent</td><td>border-right-color: transparent</td></tr>
+    <tr><td>.border_b_transparent</td><td>border-bottom-color: transparent</td></tr>
+    <tr><td>.border_l_transparent</td><td>border-left-color: transparent</td></tr>
+
+
+    <tr><td></td><td></td></tr>
+    <tr><td colspan="2"><strong>/* border-radius */</strong></td></tr>
+
+    <tr><td>.rounded_full</td><td>border-radius: calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_t_full</td><td>border-top-left-radius:calc(infinity * 1px)<br>border-top-right-radius:calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_r_full</td><td>border-top-right-radius:calc(infinity * 1px)<br>border-bottom-right-radius:calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_b_full</td><td>border-bottom-left-radius:calc(infinity * 1px)<br>border-bottom-right-radius:calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_l_full</td><td>border-top-left-radius:calc(infinity * 1px)<br>border-bottom-left-radius:calc(infinity * 1px)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.rounded_tl_full</td><td>border-top-left-radius: calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_tr_full</td><td>border-top-right-radius: calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_bl_full</td><td>border-bottom-left-radius: calc(infinity * 1px)</td></tr>
+    <tr><td>.rounded_br_full</td><td>border-bottom-right-radius: calc(infinity * 1px)</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.rounded_none</td><td>border-radius: 0</td></tr>
+    <tr><td>.rounded_t_none</td><td>border-top-left-radius:0<br>border-top-right-radius:0</td></tr>
+    <tr><td>.rounded_r_none</td><td>border-top-right-radius:0<br>border-bottom-right-radius:0</td></tr>
+    <tr><td>.rounded_b_none</td><td>border-bottom-left-radius:0<br>border-bottom-right-radius:0</td></tr>
+    <tr><td>.rounded_l_none</td><td>border-top-left-radius:0<br>border-bottom-left-radius:0</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.rounded_tl_none</td><td>border-top-left-radius: 0</td></tr>
+    <tr><td>.rounded_tr_none</td><td>border-top-right-radius: 0</td></tr>
+    <tr><td>.rounded_bl_none</td><td>border-bottom-left-radius: 0</td></tr>
+    <tr><td>.rounded_br_none</td><td>border-bottom-right-radius: 0</td></tr>
+    <tr><td></td><td></td></tr>
+    <% for(let rounded = 0; rounded <= 100; rounded++) { %>
+      <tr><td>.rounded_<%= rounded %></td><td>border-radius: <%= rounded %>px</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

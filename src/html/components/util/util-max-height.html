@@ -1,0 +1,51 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-max-height';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.max_h_none</td><td>max-height: none</td></tr>
+    <tr><td>.max_h_full</td><td>max-height: 100%</td></tr>
+    <tr><td>.max_h_screen</td><td>max-height: 100vh</td></tr>
+    <tr><td></td><td></td></tr>
+    <% for(let maxHeight = 0; maxHeight <= 2000; maxHeight += 25) { %>
+    <tr>
+      <td>.max_h_<%= maxHeight %></td>
+      <td>max-height: <%= maxHeight %>px</td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

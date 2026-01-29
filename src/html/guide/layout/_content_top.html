@@ -1,0 +1,61 @@
+<%_
+  const menuName = locals.menuName || '';
+  const folderName = locals.folderName || '';
+  const _src = locals._src || '../';
+  const userType = locals.userType || false
+_%>
+<body class="line-numbers<% if (userType === 'admin') { %> type-admin<% } %>"><!-- admin 타입일 경우 : body 태그 - (type-admin 클래스 추가), 좌측 사이드바 - (로고 영역 수정, .g-link-depth1 i 아이콘 수정), 헤더 - (검색 영역 삭제, .g-page-nav 구조 추가, .g-link-user 버튼 추가) -->
+  <div class="g-wrapper">
+    <%- include('/html/guide/layout/_nav.html', {
+      menuName,
+      folderName,
+      _src,
+      userType,
+    }) %>
+    <main class="g-main">
+      <header class="g-header hide">
+        <%_ if (userType === 'admin') { _%>
+          <!-- 2025-06-16 시작 추가 (admin 타입) -->
+          <div class="g-page-nav">
+            <strong>표준코드</strong>
+            <a href="#none">데이터베이스</a>
+            <a href="#none">공통코드 관리</a>
+          </div>
+          <!-- // 2025-06-16 끝 추가 (admin 타입) -->
+        <%_ } else { _%>
+          <div class="g-info-search">
+            <input type="text" class="g-inp-search" placeholder="검색어를 입력하세요" title="검색어를 입력하세요">
+            <a href="#none" class="g-link-search">
+              <i class="fa-solid fa-search"></i>
+            </a>
+          </div>
+        <%_ } _%>
+        <div class="g-info-profile"><!-- open 클래스 추가로 툴팁 활성화 -->
+          <div class="g-wrap-thumb">
+            <img src="https://picsum.photos/80/80" alt=""><!-- 이미지 없을 경우 img 태그 제거 -->
+          </div>
+          <div class="g-cont-thumb">
+            <div class="g-tit-profile">
+              <a href="#none" class="g-link-profile">
+                <strong>문크리스탈</strong>
+                <div class="g-deco-angle"><i class="fa-solid fa-angle-down"></i></div>
+              </a>
+              <div class="g-tooltip-box">
+                <ul class="g-list-tooltip">
+                  <li><a href="#none">개인정보 수정</a></li>
+                  <li><a href="#none">로그아웃</a></li>
+                </ul>
+              </div>
+            </div>
+            <ul class="g-list-profile">
+              <li>moonoki1979</li>
+              <li>최고관리자</li>
+              <li>가민정보시스템</li>
+            </ul>
+          </div>
+          <%_ if (userType === 'admin') { _%>
+          <button type="button" class="d_btn d_btn_navy xsm g-link-user">사용자<i class="fa-solid fa-arrow-up-right-from-square"></i></button><!-- 2025-06-16 추가 (admin 타입) -->
+          <%_ } _%>
+        </div>
+      </header>
+      <article class="g-article">

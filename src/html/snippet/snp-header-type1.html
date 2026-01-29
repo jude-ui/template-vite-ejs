@@ -1,0 +1,342 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '# 스니펫',
+    'depth': '1. 헤더 타입__1. 타입1'
+  }
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 1;
+  const _src = '../'.repeat(depth + 1);
+  const title = '타이틀';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/snippet/include/_snp-head.html', {lang, title}) %>
+<%- include('/html/snippet/include/_snp-header-type1-css.html') %><%# 스니펫 CSS %>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="head_m">
+        <!-- <div class="group_sns">
+          <strong class="blind">SNS 모음</strong>
+          <ul class="list_sns">
+            <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="19" height="14" alt="윤상원기념관 유튜브 바로가기"></a></li>
+            <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="14" height="14" alt="윤상원기념관 인스타그램 바로가기"></a></li>
+          </ul>
+        </div> -->
+        <h1 class="group_service">
+          <a href="#none" class="link_logo">
+            <img src="<%- thumbImg(300, 50) %>" width="240" class="logo_service" alt="천동마을 민주커뮤니티센터">
+          </a>
+        </h1>
+        <button type="button" class="btn_menu" aria-expanded="false" title="모바일 메뉴 열기"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        
+        <div class="menu_area">
+          <div class="menu_cont">
+            <h2 class="blind">모바일 메뉴</h2>
+            <div class="head_menu">
+              <!-- <div class="group_sns">
+                <strong class="blind">SNS 모음</strong>
+                <ul class="list_sns">
+                  <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="19" height="14" alt="윤상원기념관 유튜브 바로가기"></a></li>
+                  <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="14" height="14" alt="윤상원기념관 인스타그램 바로가기"></a></li>
+                </ul>
+              </div> -->
+              <strong class="group_service">
+                <a href="#none" class="link_logo">
+                  <img src="<%- thumbImg(300, 50) %>" width="240" class="logo_service" alt="천동마을 민주커뮤니티 센터">
+                </a>
+              </strong>
+            </div>
+            <!-- // head_menu -->
+            <nav class="nav_m">
+              <ul class="gnb_m">
+                <li class="has_sub">
+                  <a href="#none" class="link_depth1" role="button" aria-expanded="false">천동마을</a>
+                  <div class="cont_submenu">
+                    <ul class="gnb_m_depth2">
+                      <li><a href="#none" class="link_depth2" target="_blank">천동마을 소개</a></li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="has_sub">
+                  <a href="#none" class="link_depth1" role="button" aria-expanded="false">기념관</a>
+                  <div class="cont_submenu">
+                    <ul class="gnb_m_depth2">
+                      <li><a href="#none" class="link_depth2">인사말</a></li>
+                      <li><a href="#none" class="link_depth2">소개</a></li>
+                      <li><a href="#none" class="link_depth2">연혁</a></li>
+                      <li><a href="#none" class="link_depth2">조직 및 업무</a></li>
+                      <li><a href="#none" class="link_depth2">관람안내</a></li>
+                      <li><a href="#none" class="link_depth2">오시는 길</a></li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="has_sub">
+                  <a href="#none" class="link_depth1" role="button" aria-expanded="false">윤상원</a>
+                  <div class="cont_submenu">
+                    <ul class="gnb_m_depth2">
+                      <li><a href="#none" class="link_depth2">해파 윤상원</a></li>
+                      <li><a href="#none" class="link_depth2">그의 일대기</a></li>
+                      <li><a href="#none" class="link_depth2">5·18민주화운동</a></li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="has_sub">
+                  <a href="#none" class="link_depth1" role="button" aria-expanded="false">전시</a>
+                  <div class="cont_submenu">
+                    <ul class="gnb_m_depth2">
+                      <li><a href="#none" class="link_depth2">기획전시</a></li>
+                      <li><a href="#none" class="link_depth2">상설전시</a></li>
+                      <li><a href="#none" class="link_depth2">전시해설</a></li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <a href="#none" class="link_depth1" target="_blank">교육·행사</a>
+                </li>
+                <li class="has_sub">
+                  <a href="#none" class="link_depth1" role="button" aria-expanded="false">소식</a>
+                  <div class="cont_submenu">
+                    <ul class="gnb_m_depth2">
+                      <li><a href="#none" class="link_depth2">공지사항</a></li>
+                      <li><a href="#none" class="link_depth2">언론보도</a></li>
+                      <li><a href="#none" class="link_depth2">사진/영상</a></li>
+                      <li><a href="#none" class="link_depth2">관람객의 소리</a></li>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+            </nav>
+            <div class="group_sns">
+              <strong class="">SNS 모음</strong>
+              <ul class="list_sns">
+                <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="52" height="36" alt="윤상원기념관 유튜브 바로가기"></a></li>
+                <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="36" height="36" alt="윤상원기념관 인스타그램 바로가기"></a></li>
+              </ul>
+            </div>
+            <button type="button" class="btn_close" title="모바일 메뉴 닫기"><i class="fa-solid fa-xmark-large" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+      <!-- // head_m -->
+      
+      <div class="head_pc sticky scroll_apply">
+        <h1 class="group_service">
+          <a href="#none" class="link_logo">
+            <img src="<%- thumbImg(200, 50) %>" class="logo_service" alt="PC로고">
+            <!-- <img src="<%- thumbImg() %>" class="logo_service" alt="윤상원기념관">  -->
+          </a>
+        </h1>
+
+        <nav id="gnbMenu" class="nav_pc">
+          <h2 class="blind">PC 메뉴</h2>
+          <ul class="gnb_pc">
+            <li>
+              <a href="#none" class="link_depth1">이용안내</a>
+              <div class="cont_submenu">
+                <ul class="gnb_pc_depth2">
+                  <li class="active"><!-- 현재 위치한 메뉴일 경우 active 클래스 추가 -->
+                    <a href="#none" class="link_depth2">관람안내</a>
+                  </li>
+                  <li><a href="#none" class="link_depth2" target="_blank">관람예약</a></li>
+                  <li><a href="#none" class="link_depth2">찾아오시는 길</a></li>
+                  <li><a href="#none" class="link_depth2" target="_blank">시설안내</a></li>
+                  <li><a href="#none" class="link_depth2">시설대관</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#none" class="link_depth1">전시</a>
+              <div class="cont_submenu">
+                <ul class="gnb_pc_depth2">
+                  <li><a href="#none" class="link_depth2">주제관</a></li>
+                  <li><a href="#none" class="link_depth2">역사관</a></li>
+                  <li><a href="#none" class="link_depth2">기획전시</a></li>
+                  <li><a href="#none" class="link_depth2">어린이체험실</a></li>
+                  <li><a href="#none" class="link_depth2">야외전시</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#none" class="link_depth1">교육</a>
+              <div class="cont_submenu">
+                <ul class="gnb_pc_depth2">
+                  <li><a href="#none" class="link_depth2">교육안내</a></li>
+                  <li><a href="#none" class="link_depth2">교육신청</a></li>
+                  <li><a href="#none" class="link_depth2">교육자료실</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#none" class="link_depth1">소식 &amp; 참여</a>
+              <div class="cont_submenu">
+                <ul class="gnb_pc_depth2">
+                  <li><a href="#none" class="link_depth2">박물관 소식</a></li>
+                  <li><a href="#none" class="link_depth2">사진자료</a></li>
+                  <li><a href="#none" class="link_depth2">영상자료</a></li>
+                  <li><a href="#none" class="link_depth2">유물구입 및 기증</a></li>
+                  <li><a href="#none" class="link_depth2">자주하는 질문</a></li>
+                  <li><a href="#none" class="link_depth2">Q&amp;A</a></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <a href="#none" class="link_depth1">박물관 소개</a>
+              <div class="cont_submenu">
+                <ul class="gnb_pc_depth2">
+                  <li><a href="#none" class="link_depth2">인사말</a></li>
+                  <li><a href="#none" class="link_depth2">연혁</a></li>
+                  <li><a href="#none" class="link_depth2">조직 및 업무</a></li>
+                  <li><a href="#none" class="link_depth2">건축개념</a></li>
+                  <li><a href="#none" class="link_depth2">기관상징</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        
+        <div class="area_etc">
+          <div class="group_sns">
+            <strong class="tit_sns">SNS 모음</strong>
+            <ul class="list_sns">
+              <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="23" height="16" alt="윤상원기념관 유튜브 바로가기"></a></li>
+              <li><a href="#none" target="_blank" title="새창"><img src="<%- thumbImg() %>" width="16" height="16" alt="윤상원기념관 인스타그램 바로가기"></a></li>
+            </ul>
+          </div>
+
+          <a href="#none" class="link_sitemap" title="사이트 맵"><i class="fa-solid fa-bars" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <!-- // head_pc -->
+    </header>
+    <!-- // header -->
+
+    <main id="mainContent" style="display: flex;flex-direction: column;align-items: center;justify-content: flex-start;height: 4000px;padding: 300px 20px;font-size: 30px;line-height: 1.4;background-color: powderblue">
+      <h2>메인 콘텐츠 영역</h2>
+
+      <p style="max-width: 1000px;margin:30px auto 0;font-size: 0.6em;line-height: 1.3">
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Corporis magnam reiciendis itaque quasi facere alias, iusto nisi saepe eius nemo velit modi. At vitae error perspiciatis, ipsa ratione consectetur iste.
+      </p>
+    </main>
+
+  </div>
+  <!-- // wrap -->
+  <%- include('/html/snippet/include/_snp-foot.html', {_src}) %>
+  <script>
+    /**
+     * 스크롤 위치와 요소 가시성에 따라 body에 클래스를 추가하거나 제거하는 함수
+     * @param {string} [targetEl='.head_pc'] - 스크롤 이벤트를 적용할 대상 요소의 CSS 선택자
+     * @param {number} [scrollPosition=0] - 스크롤 클래스가 추가되는 스크롤 위치 임계값 (px)
+     * @param {string} [scrollApplyClass='scroll_apply'] - 대상 요소가 이 클래스를 가질 때만 스크롤 이벤트 적용
+     */
+    const scrollTargets = [];
+    function scrollClassHandler(targetEl = '.head_pc', scrollPosition = 0, scrollApplyClass = 'scroll_apply') {
+      const $target = $(targetEl);
+      
+      if ($target.length && $target.hasClass(scrollApplyClass)) {
+          scrollTargets.push({ $target, scrollPosition });
+      }
+
+      if (!scrollTargets.registered) {
+          const $window = $(window);
+          const $body = $('body');
+          const scrollClass = 'scroll_on';
+
+          const updateScroll = () => {
+              const scrollTop = $window.scrollTop();
+              const shouldAddClass = scrollTargets.some(({ $target, scrollPosition }) => 
+                  $target.is(':visible') && scrollTop > scrollPosition
+              );
+              
+              $body.toggleClass(scrollClass, shouldAddClass);
+          };
+
+          $window.on('scroll.scrollHandler resize.scrollHandler', updateScroll);
+          updateScroll(); // 초기 상태 설정
+          scrollTargets.registered = true;
+      }
+    }
+    scrollClassHandler('.head_pc');
+    scrollClassHandler('.head_m');
+
+    // 모바일 메뉴 오픈
+    const $btnMenu = $('.head_m .btn_menu')
+    if ($btnMenu.length) {
+      const $window = $(window);
+      const breakPoint = 1400;
+      const $mMenu = $('.menu_area') // 딤드를 가지고 있는 메뉴 요소 자체
+      const $btnClose = $mMenu.find('.btn_close') // 닫기 버튼
+      const $linkDepth1 = $mMenu.find('.link_depth1') // 1뎁스 메뉴
+
+      let timeoutInfo = null;
+      
+      function closeMenuM() {
+        $btnMenu.attr('aria-expanded', 'false')
+        uiCompo.fixBody.unfix()
+      }
+      function openMenuM() {
+        $btnMenu.attr('aria-expanded', 'true')
+        uiCompo.fixBody.fix()
+      }
+      $window.on('resize', function () {
+        clearTimeout(timeoutInfo);
+        timeoutInfo = setTimeout(styleRemoveHandler, 100);
+      });
+      function styleRemoveHandler() {
+        if ($window.outerWidth() >= breakPoint) {
+          closeMenuM();
+        }
+      }
+      
+      // 모바일 메뉴 열기
+      $btnMenu.on('click', function (e) {
+        e.preventDefault();
+        openMenuM();
+      })
+    
+      // 모바일 메뉴 닫기
+      $btnClose.on('click', function () {
+        closeMenuM();
+      })
+      
+      // 모바일 메뉴 딤드 클릭하여 닫기
+      $mMenu.on('click', function (e) {
+        if (e.target === e.currentTarget) {
+          closeMenuM();
+        }
+      })
+    
+      // 모바일 1뎁스 토글
+      $linkDepth1.on('click', function (e) {
+        if ($(e.target).is('[role="button"]')) {
+          e.preventDefault();
+          const $self = $(this);
+          const isExpanded = $self.attr('aria-expanded') === 'true';
+          const $nextDepth2 = $self.next('.gnb_m_sub'); // 2뎁스 ul
+          const $allDepth1Links = $('.head_m .link_depth1'); // 1뎁스 메뉴
+          const $allDepth2 = $('.gnb_m_sub'); // 2뎁스 ul
+      
+          if (e.target.tagName === 'BUTTON' || $self.attr('role') === 'button' || $self.attr('target') !== '_blank') {
+            if (isExpanded) {
+              $self.attr('aria-expanded', 'false');
+              $nextDepth2.stop().slideUp(200);
+            } else {
+              $allDepth1Links.attr('aria-expanded', 'false');
+              $self.attr('aria-expanded', 'true');
+              $allDepth2.stop().slideUp(200);
+              $nextDepth2.stop().slideDown(200);
+            }
+          }
+        }
+      })
+    }
+  </script>
+</body>
+</html>

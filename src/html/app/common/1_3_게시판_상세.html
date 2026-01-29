@@ -1,0 +1,198 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '0. 공통',
+    'depth': '1. 게시판 공통__3. 게시판 상세',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const title = '게시판 상세';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title}) %>
+<body>
+<main id="mainContent">
+  <div class="b_description_head">
+    <div class="tit_box">
+      <strong>제목입니다. 일이삼사 오육칠팔구 십 일이삼사오육 칠팔 구십 일이삼 사오육칠 팔구십 일이삼사 오육칠팔구 십 일이삼사오육 칠팔 </strong>
+    </div>
+    <div class="etc_info_box">
+      <dl>
+        <div class="item_info">
+          <dt>작성자</dt>
+          <dd>홍보실</dd>
+        </div>
+        <div class="item_info">
+          <dt>작성일</dt>
+          <dd>2024-01-29 18:01</dd>
+        </div>
+        <div class="item_info">
+          <dt>조회수</dt>
+          <dd>10</dd>
+        </div>
+        <div class="item_info">
+          <dt>담당부서</dt>
+          <dd>기획전략팀</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <!-- // b_description_head -->
+
+  <div class="b_cont_description">
+    <div class="b_frame_view">
+      <!-- 현재창에서 바로 영상 재생 -->
+      <iframe class="vod_iframe" width="650" src="https://www.youtube-nocookie.com/embed/wJnBTPUQS5A?si=EvDVYz1zOdNKR3MK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <!-- // 현재창에서 바로 영상 재생 -->
+      <!-- 새창에서 바로 영상 재생 -->
+      <a href="https://www.youtube.com/watch?v=wJnBTPUQS5A" target="_blank" class="link_frame">
+        <iframe class="vod_iframe" width="650" src="https://www.youtube-nocookie.com/embed/wJnBTPUQS5A?si=EvDVYz1zOdNKR3MK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </a>
+      <!-- // 새창에서 바로 영상 재생 -->
+    </div>
+    
+    <div class="b_img_view">
+      <figure>
+        <div class="b_cont_img">
+          <img src="https://placehold.co/1920x1080" alt="test">
+        </div>
+        <figcaption>test</figcaption>
+      </figure>
+      <figure>
+        <div class="b_cont_img">
+          <img src="https://placehold.co/900x500" alt="test">
+        </div>
+        <figcaption>test</figcaption>
+      </figure>
+      <figure>
+        <div class="b_cont_img">
+          <img src="https://placehold.co/600x300" alt="test">
+        </div>
+        <figcaption>test</figcaption>
+      </figure>
+    </div>
+
+    <div class="pb20">
+      글 내용 입니다.<br>
+      기본 P 스타일 #121212 Regular 16Px / 24px 이 스타일이 p태그 기본입니다.<br>
+      홈페이지내에 특별한 경우를 제외하고 모든 텍스트는 이 스타일로 작성합니다.<br>
+      추후 퍼블리싱 후 브라우저에서 확인후 수정이 있을 수 있습니다.
+    </div>
+
+    <div class="b_use_source"><!-- koglSeView -->
+      <img src="https://gwangsan.comin.com/home/siiru/images/img_opentype1.png" alt="1유형 : 출처표시 (상업적 이용 및 변경 가능)">
+      <small>
+        본 공공저작물은 공공누리 <a href="http://www.kogl.or.kr/info/licenseType1.do" class="blue" target="_blank">출처표시 (상업적 이용 및 변경 가능)</a> 조건에 따라 이용할 수 있습니다.
+      </small>
+    </div>
+
+    <div class="b_created_time"><!-- manageInfo -->
+      <small>Write : 가민(Publisher) (cominweb) 2024-05-14 11:45 [192.168.1.254]</small>
+      <small>Update : 가민(Publisher) (cominweb) 2024-05-14 13:02 [192.168.1.254]</small>
+    </div>
+  </div>
+  <!-- // b_cont_description -->
+
+  <div class="b_cmt">
+    <div class="b_cmt_desc_box">
+      <strong class="blind">댓글 목록</strong>
+      <ul>
+        <li class="b_cmt_item">
+          <form id="comtFormM" name="comtFormM" method="post" enctype="multipart/form-data">
+            <fieldset>
+              <legend>댓글 입력 양식</legend>
+              <input type="hidden" id="userNm_m" name="userNm" value="가민(Publisher)">
+              <input type="hidden" id="comtMAction" name="comtMAction" value="MI">
+              <input type="hidden" id="comtSn_m" name="comtSn" value="">
+              <input type="hidden" id="passwdView" name="passwdView" value="N">
+
+              <strong class="b_cmt_tit">댓글<span>가민(Publisher)</span></strong>
+              <div class="b_box_write">
+                <textarea class="b_ta_comm" title="댓글 작성" rows="7"></textarea>
+              </div>
+              <div class="b_btn_wrap">
+                <button class="b_btn b_btn8">등록</button>
+                <!-- 등록 또는 저장 -->
+                <button class="b_btn b_btn5">저장</button>
+              </div>
+            </fieldset>
+          </form>
+        </li>
+        <li class="b_cmt_item">
+          <div class="b_txt_desc py70 tc">댓글이 없습니다.</div>
+        </li>
+        <li class="b_cmt_item">
+          <strong class="b_cmt_tit">가민(Developer)<span>2024-02-05 12:34</span></strong>
+          <div class="b_txt_desc">
+            일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 
+          </div>
+          <div class="b_created_time">
+            <small>Update : 2024-05-16 16:38 192.168.1.254</small>
+          </div>
+          <div class="b_btn_wrap">
+            <button class="b_btn b_btn4">수정</button>
+            <button class="b_btn b_btn7">삭제</button>
+          </div>
+        </li>
+        <li class="b_cmt_item">
+          <strong class="b_cmt_tit">가민(Developer)<span>2024-02-05 12:34</span></strong>
+          <div class="b_txt_desc">
+            일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="b_add_file">
+    <div class="b_group_tit">
+      <strong class="b_tit_file">첨부파일 <em class="b_txt_emph">1</em></strong>
+    </div>
+    <ul class="list_file_group">
+      <li>
+        <a href="#none" class="link_file">일이삼사 오육칠팔 파일명 일이삼사 오육칠팔 파일명 구십이 이삼 사오육.jpg</a>
+        <a href="#none" class="b_btn xsm b_btn1" target="_blank">미리보기<i class="fa-light fa-arrow-up-right-from-square"></i></a> 
+      </li>
+    </ul>
+  </div>
+
+  <dl class="b_list_descdoc">
+    <dt>이전글</dt>
+    <dd>
+      <a href="#none">
+        2024년 1월 주민무료정보화교육생 모집안내 2024년 1월 주민무료정보화교육생 모집안내 2024년 1월 주민무료정보화교육생 모집안내
+      </a>
+    </dd>
+    <dt>다음글</dt>
+    <dd>
+      <a href="#none">다음글이 존재하지 않습니다.</a>
+    </dd>
+  </dl>
+  <!-- // b_list_descdoc -->
+
+  <div class="b_group_btn_bottom">
+    <div class="b_inner_group"><!-- 센터 정렬시 mx_auto 클래스 추가 -->
+      <button type="button" class="b_btn b_btn2">이동</button>
+      <button type="button" class="b_btn b_btn2">작성일</button>
+    </div>
+    <div class="b_inner_group"><!-- 센터 정렬시 mx_auto 클래스 추가 -->
+      <button type="button" class="b_btn b_btn4">수정</button>
+      <button type="button" class="b_btn b_btn7">삭제</button>
+      <button type="button" class="b_btn b_btn8">목록</button>
+    </div>
+  </div>
+  <!-- // b_group_btn_bottom -->
+</main>
+<%- include('/html/app/include/_foot.html') %>
+</body>
+</html>

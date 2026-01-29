@@ -1,0 +1,416 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'checkbox', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/checkbox.html">체크박스</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">체크 박스</h3>
+
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>체크박스는 아이콘은 상하 센터 정렬입니다.</li>
+  <li>체크, 라디오 공통 클래스는 <strong class="d_color_red">.d_item_choice</strong> 이고 체크박스는 <strong class="d_color_red">.check</strong> 클래스 추가하여 사용</li>
+  <li>에러 처리는 <strong class="d_color_red">error</strong> 클래스 추가하고 <strong class="d_color_blue">data-err-msg</strong> 속성에 숨김 텍스트로 메세지를 추가 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 140px">
+      <col style="width: 120px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 모바일 -->
+      <tr>
+        <th scope="row" rowspan="10">공통</th>
+        <td class="tl"><span class="d_color_black">--opposite-padding</span></td>
+        <td>0</td>
+        <td class="tl">아이콘 반대쪽 패딩</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-space</span></td>
+        <td>34px</td>
+        <td class="tl">아이콘과 텍스트 간의 왼쪽 패딩 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-margin</span></td>
+        <td>10px</td>
+        <td class="tl">아이콘 중앙 정렬(.only) 시 좌우에 추가되는 여백</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--font-size</span></td>
+        <td>16px</td>
+        <td class="tl">라벨의 폰트 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--line-height</span></td>
+        <td>19px</td>
+        <td class="tl">라벨의 행간</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--font-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">선택된 라벨의 폰트 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--min-height</span></td>
+        <td>45px</td>
+        <td class="tl">라벨의 최소 높이</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-size</span></td>
+        <td>24px</td>
+        <td class="tl">아이콘의 크기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-top</span></td>
+        <td>14px</td>
+        <td class="tl">상단 정렬 시 아이콘의 상단 위치</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-color</span></td>
+        <td>inherit</td>
+        <td class="tl">선택된 아이콘의 색상</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse gap_10">
+  <strong class="g-tit3 mb0 d_color_blue">이미지 아이콘 체크 박스</strong>
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-1" name="checkTest">
+      <label for="checkTest1-1">
+        <span class="d_ico_choice"></span>미선택
+      </label>
+    </div>
+    
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-2" name="checkTest" checked>
+      <label for="checkTest1-2">
+        <span class="d_ico_choice"></span>선택
+      </label>
+    </div>
+
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-3" name="checkTest" disabled>
+      <label for="checkTest1-3">
+        <span class="d_ico_choice"></span>disabled
+      </label>
+    </div>
+
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-4" name="checkTest" checked disabled>
+      <label for="checkTest1-4">
+        <span class="d_ico_choice"></span>checked + disabled
+      </label>
+    </div>
+  </div>
+  
+  <strong class="g-tit3 mb0 d_color_blue">색상 조정 가능한 폰트어썸 아이콘 체크박스</strong>
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-5" name="checkTest">
+      <label for="checkTest1-5">
+        <i class="fa-regular fa-square"></i>미선택 (폰트어썸)
+      </label>
+    </div>
+    
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-6" name="checkTest" checked>
+      <label for="checkTest1-6">
+        <i class="fa-regular fa-square"></i>선택 (폰트어썸)
+      </label>
+    </div>
+
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-7" name="checkTest" disabled>
+      <label for="checkTest1-7">
+        <i class="fa-regular fa-square"></i>disabled (폰트어썸)
+      </label>
+    </div>
+
+    <div class="d_item_choice check">
+      <input type="checkbox" id="checkTest1-8" name="checkTest" checked disabled>
+      <label for="checkTest1-8">
+        <i class="fa-regular fa-square"></i>checked + disabled (폰트어썸)
+      </label>
+    </div>
+  </div>
+
+  <strong class="g-tit3 mb0 d_color_blue">에러 처리</strong>
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="error1" name="errorTest">
+      <label for="error1">
+        <span class="d_ico_choice"></span>미선택
+      </label>
+    </div>
+    
+    <div class="d_item_choice check error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="error2" name="errorTest" checked>
+      <label for="error2">
+        <span class="d_ico_choice"></span>선택
+      </label>
+    </div>
+  </div>
+
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 이미지 아이콘 체크 박스 -->
+    <div class="d_item_choice check"><!-- check 클래스 추가 -->
+      <input type="checkbox" id="" name="">
+      <label for="">
+        <span class="d_ico_choice"></span>미선택
+      </label>
+    </div>
+
+    <!-- 색상 조정 가능한 폰트어썸 아이콘 체크박스 -->
+    <div class="d_item_choice check" style="--font-color: #0054A6"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="" name="">
+      <label for="">
+        <i class="fa-regular fa-square"></i>미선택 (폰트어썸)
+      </label>
+    </div>
+
+    <!-- 에러 처리 -->
+    <div class="d_item_choice check error" data-err-msg="선택은 필수입니다."><!-- 이 곳에서 error 클래스 추가 및 data-err-msg 메세지 추가 가능 -->
+      <input type="checkbox" id="" name="checkTest">
+      <label for="">
+        <span class="d_ico_choice"></span>미선택
+      </label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="d_align_wrap reverse gap_10">
+  
+</div>
+
+
+<strong class="g-tit3 d_color_blue">체크박스(아이콘 .top)</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>아이콘 Top 정렬 필요시 <strong class="d_color_red">.top</strong> 클래스 추가</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse r_gap_20">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check top">
+      <input type="checkbox" id="checkTest2-1" name="checkTest">
+      <label for="checkTest2-1">
+        <span class="d_ico_choice"></span>아이콘<br>top
+      </label>
+    </div>
+    
+    <div class="d_item_choice check top">
+      <input type="checkbox" id="checkTest2-2" name="checkTest" checked>
+      <label for="checkTest2-2">
+        <span class="d_ico_choice"></span>아이콘<br>top<br>top
+      </label>
+    </div>
+  </div>
+
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check top">
+      <input type="checkbox" id="checkTest2-3" name="checkTest">
+      <label for="checkTest2-3">
+        <i class="fa-regular fa-square"></i>폰트어썸 top<br>폰트어썸 top
+      </label>
+    </div>
+
+    <div class="d_item_choice check top">
+      <input type="checkbox" id="checkTest2-4" name="checkTest" checked>
+      <label for="checkTest2-4">
+        <i class="fa-regular fa-square"></i>폰트어썸 top<br>폰트어썸 top
+      </label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_choice check top"><!-- top 클래스 추가 -->
+      <input type="checkbox" id="" name="">
+      <label for="">
+        <span class="d_ico_choice"></span>아이콘<br>top
+      </label>
+    </div>
+    
+    <div class="d_item_choice check top">
+      <input type="checkbox" id="" name="">
+      <label for="">
+        <i class="fa-regular fa-square"></i>폰트어썸 top<br>폰트어썸 top
+      </label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<strong class="g-tit3 d_color_blue">체크박스(아이콘 .right)</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>아이콘 오른쪽 정렬 필요시 <strong class="d_color_red">.right</strong> 클래스 추가</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse r_gap_20">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check right">
+      <input type="checkbox" id="checkTest3-1" name="checkTest">
+      <label for="checkTest3-1">
+        아이콘 right<span class="d_ico_choice"></span>
+      </label>
+    </div>
+    
+    <div class="d_item_choice check right">
+      <input type="checkbox" id="checkTest3-2" name="checkTest" checked>
+      <label for="checkTest3-2">
+        아이콘<br>right<br>right<span class="d_ico_choice"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_choice check right">
+      <input type="checkbox" id="checkTest3-3" name="checkTest">
+      <label for="checkTest3-3">
+        폰트어썸 right<br>폰트어썸 right<i class="fa-regular fa-square"></i>
+      </label>
+    </div>
+
+    <div class="d_item_choice check right">
+      <input type="checkbox" id="checkTest3-4" name="checkTest" checked>
+      <label for="checkTest3-4">
+        폰트어썸 right<br>폰트어썸 right<i class="fa-regular fa-square"></i>
+      </label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_choice check right"><!-- right 클래스 추가 -->
+      <input type="checkbox" id="" name="">
+      <label for="">
+        아이콘 right<span class="d_ico_choice"></span>
+      </label>
+    </div>
+    
+    <div class="d_item_choice check right">
+      <input type="checkbox" id="" name="">
+      <label for="">
+        폰트어썸 right<br>폰트어썸 right<i class="fa-regular fa-square"></i>
+      </label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<strong class="g-tit3 d_color_blue">체크박스 (아이콘만 .only)</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>문구가 없는 단독 체크박스는 <strong class="d_color_red">.only</strong> 클래스 추가</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap c_gap_30">
+  <div class="d_item_choice check only">
+    <input type="checkbox" id="checkTest4-1" name="checkTest5">
+    <label for="checkTest4-1">
+      <span class="d_ico_choice"></span>
+    </label>
+  </div>
+  
+  <div class="d_item_choice check only">
+    <input type="checkbox" id="checkTest4-2" name="checkTest5" checked>
+    <label for="checkTest4-2">
+      <span class="d_ico_choice"></span>
+    </label>
+  </div>
+
+  <div class="d_item_choice check only">
+    <input type="checkbox" id="checkTest4-3" name="checkTest5">
+    <label for="checkTest4-3">
+      <i class="fa-regular fa-square"></i>
+    </label>
+  </div>
+
+  <div class="d_item_choice check only">
+    <input type="checkbox" id="checkTest4-4" name="checkTest5" checked>
+    <label for="checkTest4-4">
+      <i class="fa-regular fa-square"></i>
+    </label>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_choice check only"><!-- only 클래스 추가 -->
+      <input type="checkbox" id="" name="">
+      <label for="">
+        <span class="d_ico_choice"></span>
+      </label>
+    </div>
+
+    <div class="d_item_choice check only">
+      <input type="checkbox" id="" name="">
+      <label for="">
+        <i class="fa-regular fa-square"></i>
+      </label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/select.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>셀렉트 박스</a>
+  <a href="<%= _src %>html/components/compo/radio.html" class="g-bottom-link">라디오 버튼<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

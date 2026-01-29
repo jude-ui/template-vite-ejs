@@ -1,0 +1,46 @@
+@use 'sass:math';
+@use 'sass:map';
+@use '../colorData' as *;
+
+:root {
+  @each $name, $rgb in $colors {
+    --d-color-#{$name}: #{$rgb};
+
+    @each $opacity in $opacities {
+      $alpha: 1;
+      @if $opacity != 100 {
+        $alpha: math.div($opacity, 100);
+      }
+
+      --d-color-#{$name}-#{$opacity}: rgba(var(--d-color-#{$name}), #{$alpha});
+    }
+  }
+}
+
+// 색상 클래스 (.d_color_*)
+@each $name in map.keys($colors) {
+  @each $opacity in $opacities {
+    $suffix: '';
+    @if $opacity != 100 {
+      $suffix: '_#{$opacity}';
+    }
+
+    .d_color_#{$name}#{$suffix} {
+      color: var(--d-color-#{$name}-#{$opacity}) !important;
+    }
+  }
+}
+
+// 배경색 클래스 (.d_bg_*)
+@each $name in map.keys($colors) {
+  @each $opacity in $opacities {
+    $suffix: '';
+    @if $opacity != 100 {
+      $suffix: '_#{$opacity}';
+    }
+
+    .d_bg_#{$name}#{$suffix} {
+      background-color: var(--d-color-#{$name}-#{$opacity}) !important;
+    }
+  }
+}

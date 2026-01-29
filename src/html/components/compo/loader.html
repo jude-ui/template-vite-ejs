@@ -1,0 +1,357 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'loader', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/loader.html">로더</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">로더</h3>
+
+
+<strong class="g-tit3 d_color_blue">기본 로더</strong>
+<!-- 실제 코드 -->
+<!-- 단독으로 페이지 위에 사용하여 활용할 때 -->
+<div class="d_loader"></div>
+
+<!-- 화면 전체 덮는 레이어로 띄울 때 -->
+<!-- <div class="d_page_loader">
+  <div class="d_loader"></div>
+</div> -->
+<!-- // 실제 코드 -->
+
+<!-- 설명 -->
+<ul class="d_list type2 pt20">
+  <li><strong class="d_color_red">.d_loader</strong> 요소 하나만으로 사용 가능</li>
+  <li><strong class="d_color_red">화면 전체</strong> 덮는 레이어로 사용할 땐 <strong class="d_color_red">.d_page_loader 요소로 감싸서</strong> 사용</li>
+</ul>
+<!-- // 설명 -->
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">로더의 기본 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-size</span></td>
+        <td>60px</td>
+        <td class="tl">로더의 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-duration</span></td>
+        <td>1s</td>
+        <td class="tl">로더 애니메이션 지속 시간</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-border-size</span></td>
+        <td>10px</td>
+        <td class="tl">로더의 테두리 두께</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    
+    <!-- 기본 로더 1 -->
+    <div class="d_loader"></div>
+
+    <div class="d_loader" style="--loader-size: 100px"></div><!-- 필요시 변수값 설정 -->
+    
+    <!-- 화면 전체 덮는 레이어로 띄울 때 d_page_loader 구조로 감싸기 -->
+    <div class="d_page_loader">
+      <div class="d_loader"></div>
+    </div>
+
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<!-- // d_laoder -->
+
+<!-- d_loader2 -->
+<strong class="g-tit3 d_color_blue">로더 타입 2</strong>
+<div class="d_loader2"></div>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-size</span></td>
+        <td>60px</td>
+        <td class="tl">로더의 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-track-color</span></td>
+        <td>.d_color_gray_50</td>
+        <td class="tl">로더의 트랙 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-border-size</span></td>
+        <td>8px</td>
+        <td class="tl">로더의 테두리 두께</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">로더의 포인트 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-duration</span></td>
+        <td>1s</td>
+        <td class="tl">로더 애니메이션 지속 시간</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_loader2"></div>
+  </code></pre>
+</div>
+<!-- // d_loader2 -->
+
+<!-- d_loader3 -->
+<strong class="g-tit3 d_color_blue">로더 타입 3</strong>
+<div class="d_loader3"></div>
+
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-size</span></td>
+        <td>50px</td>
+        <td class="tl">로더의 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">로더의 포인트 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-duration</span></td>
+        <td>1s</td>
+        <td class="tl">로더 애니메이션 지속 시간</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_loader3"></div>
+  </code></pre>
+</div>
+<!-- // d_loader3 -->
+
+
+<!-- d_loader4 -->
+<strong class="g-tit3 d_color_blue">로더 타입 4</strong>
+<div class="d_loader4"></div>
+
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-size</span></td>
+        <td>50px</td>
+        <td class="tl">로더의 너비</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">로더의 포인트 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-duration</span></td>
+        <td>1s</td>
+        <td class="tl">로더 애니메이션 지속 시간</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_loader4"></div>
+  </code></pre>
+</div>
+<!-- // d_loader4 -->
+
+
+<!-- d_loader5 -->
+<strong class="g-tit3 d_color_blue">로더 타입 5</strong>
+<div class="d_loader5"></div>
+
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-gap</span></td>
+        <td>20px</td>
+        <td class="tl">가장자리 원 끝에서부터 중간 원까지의 거리</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-size</span></td>
+        <td>12px</td>
+        <td class="tl">로더 원 하나의 크기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">로더의 기본 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--loader-duration</span></td>
+        <td>1s</td>
+        <td class="tl">로더 애니메이션 지속 시간</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_loader5"></div>
+  </code></pre>
+</div>
+<!-- // d_loader5 -->
+
+
+
+
+<!-- ============================================================================== -->
+<strong class="g-tit3 d_color_blue">로더 활용 - 로더 가운데 정렬</strong>
+<!-- 실제 코드 -->
+<div class="g-code-box">
+  <!-- 로더 가운데 정렬 -->
+  <div class="d_loader_box">
+    <div class="d_loader"></div>
+  </div>
+  <div class="d_loader_box">
+    <div class="d_loader4"></div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+
+<!-- 설명 -->
+<ul class="d_list type2 pt20">
+  <li>로더를 <strong class="d_color_red">.d_loader_box로 감싸서</strong> 사용</li>
+</ul>
+<!-- // 설명 -->
+
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    
+    <!-- 기본 로더 1 - 스태틱하게 페이지 위에 사용할 때 -->
+    <div class="d_loader_box">
+      <div class="d_loader"></div>
+    </div>
+
+    <!-- 기본 로더 2 - 스태틱하게 페이지 위에 사용할 때 -->
+    <div class="d_loader_box">
+      <div class="d_loader4"></div>
+    </div>
+    
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/accordion.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>아코디언</a>
+  <a href="<%= _src %>html/components/compo/layer.html" class="g-bottom-link">레이어<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

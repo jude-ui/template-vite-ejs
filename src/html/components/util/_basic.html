@@ -1,0 +1,40 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'button', // 파일명 입력
+  folderName: 'compo', // 폴더명 입력
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">텍스트</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+
+<h2 class="g-tit"></h2>
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/util/list.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>목록</a>
+  <a href="<%= _src %>html/components/util/input.html" class="g-bottom-link">인풋<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

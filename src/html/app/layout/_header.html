@@ -1,0 +1,16 @@
+<%_
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const isMain = locals.isMain || false;
+  const lang = locals.lang || 'ko';
+  const title = locals.title || '타이틀';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title, isMain}) %>
+<body>
+  <div class="direct-link">
+    <a href="#gnbMenu">메뉴 바로가기</a>
+    <a href="#mainContent">본문 바로가기</a>
+  </div>
+  <div class="wrap<% if (isMain) { %> wrap_main<% } %>">
+    <header>
+      <h1>Header</h1>
+    </header>

@@ -1,0 +1,90 @@
+// https://css-loaders.com/
+/* 기본 loader */
+.d_loader{
+  --loader-color: var(--d-color-blue-100);
+  --loader-size: 60px;
+  --loader-duration: 1s;
+  --loader-border-size: 10px;
+  width: var(--loader-size);aspect-ratio: 1;border-radius: 50%;animation: spinner-1 var(--loader-duration) infinite linear;
+  background:
+    radial-gradient(farthest-side,var(--loader-color) 94%,#0000) top/var(--loader-border-size) var(--loader-border-size) no-repeat,
+    conic-gradient(#0000 30%,var(--loader-color));
+  -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - var(--loader-border-size)),#000 0);
+}
+@keyframes spinner-1{ 
+  100%{transform: rotate(1turn)}
+}
+
+.d_loader2 {
+  --loader-size: 60px;
+  --loader-track-color: var(--d-color-gray-50);
+  --loader-border-size: 8px;
+  --loader-color: var(--d-color-blue-100);
+  --loader-duration: 1s;
+  width: var(--loader-size);
+  aspect-ratio: 1;border-radius: 50%;border: var(--loader-border-size) solid var(--loader-track-color);border-right-color: var(--loader-color);animation: spinner-2 var(--loader-duration) infinite linear
+}
+@keyframes spinner-2 {to{transform: rotate(1turn)}}
+
+
+.d_loader3 {
+  --loader-size: 50px;
+  --loader-color: var(--d-color-blue-100);
+  --loader-duration: 1s;
+  width: var(--loader-size);aspect-ratio: 1;display:grid;-webkit-mask: conic-gradient(from 15deg,#0000,#000);animation: spinner-3 var(--loader-duration) infinite steps(12);
+}
+.d_loader3, .d_loader3:before, .d_loader3:after{
+  background:
+    radial-gradient(closest-side at 50% 12.5%,
+    var(--loader-color) 96%,#0000) 50% 0/20% 80% repeat-y,
+    radial-gradient(closest-side at 12.5% 50%,
+    var(--loader-color) 96%,#0000) 0 50%/80% 20% repeat-x;
+}
+.d_loader3:before, .d_loader3:after {grid-area: 1/1;transform: rotate(30deg);content: ''}
+.d_loader3:after {transform: rotate(60deg)}
+@keyframes spinner-3 {100% {transform:rotate(1turn)}}
+
+
+.d_loader4 {
+  --loader-size: 50px;
+  --loader-color: var(--d-color-blue-100);
+  --loader-duration: 1s;
+  width: var(--loader-size);
+  aspect-ratio: 4;
+  background: 
+      no-repeat radial-gradient(circle closest-side,var(--loader-color) 90%,#fff) 0%   50%,
+      no-repeat radial-gradient(circle closest-side,var(--loader-color) 90%,#fff) 50%  50%,
+      no-repeat radial-gradient(circle closest-side,var(--loader-color) 90%,#fff) 100% 50%;
+  background-size: calc(100%/3) 100%;
+  animation: spinner-4 var(--loader-duration) infinite linear;
+}
+@keyframes spinner-4 {
+  33%{background-size:calc(100%/3) 0%  ,calc(100%/3) 100%,calc(100%/3) 100%}
+  50%{background-size:calc(100%/3) 100%,calc(100%/3) 0%  ,calc(100%/3) 100%}
+  66%{background-size:calc(100%/3) 100%,calc(100%/3) 100%,calc(100%/3) 0%  }
+}
+
+
+.d_loader5 {
+  --loader-gap: 20px;
+  --loader-size: 12px;
+  --loader-color: var(--d-color-blue-100);
+  --loader-duration: 1s;
+  width: var(--loader-size);
+  margin: 0 var(--loader-gap);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: spinner-5 var(--loader-duration) infinite linear alternate;
+}
+@keyframes spinner-5 {
+  0%  {box-shadow: var(--loader-gap) 0 var(--loader-color), calc(var(--loader-gap) * -1) 0 rgba(0,0,0, 0.13333333333333);background: var(--loader-color)}
+  33% {box-shadow: var(--loader-gap) 0 var(--loader-color), calc(var(--loader-gap) * -1) 0 rgba(0,0,0, 0.13333333333333);background: rgba(0,0,0, 0.13333333333333)}
+  66% {box-shadow: var(--loader-gap) 0 rgba(0,0,0, 0.13333333333333),calc(var(--loader-gap) * -1) 0 var(--loader-color); background: rgba(0,0,0, 0.13333333333333)}
+  100%{box-shadow: var(--loader-gap) 0 rgba(0,0,0, 0.13333333333333),calc(var(--loader-gap) * -1) 0 var(--loader-color); background: var(--loader-color)}
+}
+
+/* 로더 wrapper */
+.d_page_loader{display: flex;flex-direction: column;justify-content: center;align-items: center;position: fixed;top:0;left:0;right:0;bottom:0;z-index: 999999;background: rgba(255,255,255,.8)}
+
+/* 로더 box */
+.d_loader_box{display: flex;justify-content: center;align-items: center;padding:30px 0}

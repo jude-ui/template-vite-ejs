@@ -1,0 +1,21 @@
+<%_
+  const title = locals.title || '타이틀';
+  const _src = '/src/';
+_%>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name='viewport' content='width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no'><!-- 모바일 환경에서만 사용 -->
+  <meta name="format-detection" content="telephone=no"><!-- 모바일 환경에서 아이폰에서 일반숫자나, Datetime 등의 타입 전화번호 인식 방지 -->
+  <title><%= title %></title>
+  <link rel="shortcut icon" href="<%= _src %>images/guide/favicon.ico">
+  <!-- css -->
+  <link href="<%= _src %>css/guide/prism-1.29.0.min.css" rel="stylesheet">
+  <link href="<%= _src %>css/guide/guide.css" rel="stylesheet">
+  <link href="<%= _src %>css/lib/webfonts-6.7.2/all-6.7.2.min.css" rel="stylesheet">
+  <link href="<%= _src %>css/lib/swiper-11.1.3.min.css" rel="stylesheet">
+  <link href="<%= _src %>css/utility_<%= g.COMPONENTS_UTILITY_VERSION %>.scss" rel="stylesheet">
+  <link href="<%= _src %>css/components_<%= g.COMPONENTS_CSS_VERSION %>.scss" rel="stylesheet">
+</head>

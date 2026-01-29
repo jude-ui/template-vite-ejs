@@ -1,0 +1,346 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'timeline', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/compo/timeline.html">타임라인</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">타임라인</h3>
+
+
+<strong class="g-tit3 d_color_blue">타입라인 기본</strong>
+<!-- 설명 -->
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 (.d_list_timeline) -->
+      <tr>
+        <th scope="row" rowspan="2">공통</th>
+        <td class="tl"><span class="d_color_black">--point-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">포인트 컬러 (타임라인 선 및 active 색상)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--border-color</span></td>
+        <td>#707070</td>
+        <td class="tl">이미지 테두리 색상</td>
+      </tr>
+      <!-- ~767px (.d_list_timeline) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="2">모바일</th>
+        <td class="tl"><span class="d_color_black">--img-size</span></td>
+        <td>100px</td>
+        <td class="tl">이미지 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--img-gap</span></td>
+        <td>20px</td>
+        <td class="tl">이미지와 콘텐츠 간의 간격</td>
+      </tr>
+      <!-- 768px~1023px (.d_list_timeline) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="3">768px 이상</th>
+        <td class="tl"><span class="d_color_black">--768-img-size</span></td>
+        <td>110px</td>
+        <td class="tl">이미지 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--768-img-gap</span></td>
+        <td>30px</td>
+        <td class="tl">이미지와 콘텐츠 간의 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--768-dot-size</span></td>
+        <td>16px</td>
+        <td class="tl">도트 사이즈</td>
+      </tr>
+      
+      <!-- 1024px 이상 (.d_list_timeline) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="3">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-img-size</span></td>
+        <td>120px</td>
+        <td class="tl">이미지 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-img-gap</span></td>
+        <td>40px</td>
+        <td class="tl">이미지와 콘텐츠 간의 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-dot-size</span></td>
+        <td>20px</td>
+        <td class="tl">도트 사이즈</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_timeline">
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/120x120" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong>천동마을 민주커뮤니티센터</strong>
+      <p>전시해설</p>
+    </div>
+  </li>
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/120x120" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong>더하기센터</strong>
+      <p>우리밀피자, 농가레스토랑</p>
+    </div>
+  </li>
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/120x120" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong>월봉서원</strong>
+      <p>월봉로맨스, 관람, 선비체험</p>
+    </div>
+  </li>
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/120x120" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong>1913송정역시장</strong>
+      <p>다양한 볼거리, 먹을거리</p>
+    </div>
+  </li>
+  <li>
+    <div class="d_wrap_thumb">
+      <img src="https://placehold.co/120x120" alt="">
+    </div>
+    <div class="d_cont_thumb">
+      <strong>광주송정역</strong>
+      <p>광주 교통의 중심</p>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_timeline">
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/120x120" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>천동마을 민주커뮤니티센터</strong>
+          <p>전시해설</p>
+        </div>
+      </li>
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/120x120" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>더하기센터</strong>
+          <p>우리밀피자, 농가레스토랑</p>
+        </div>
+      </li>
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/120x120" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>월봉서원</strong>
+          <p>월봉로맨스, 관람, 선비체험</p>
+        </div>
+      </li>
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/120x120" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>1913송정역시장</strong>
+          <p>다양한 볼거리, 먹을거리</p>
+        </div>
+      </li>
+      <li>
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/120x120" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>광주송정역</strong>
+          <p>광주 교통의 중심</p>
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue mt100">타임라인 베이직(썸네일 없는 형태)</strong>
+<!-- 설명 -->
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 150px">
+      <col style="width: 130px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 (.d_timeline) -->
+      <tr>
+        <th scope="row" rowspan="2">공통</th>
+        <td class="tl"><span class="d_color_black">--inactive-color</span></td>
+        <td>#646464</td>
+        <td class="tl">비활성 포인트 컬러</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--active-color</span></td>
+        <td>.d_color_blue</td>
+        <td class="tl">활성 포인트 컬러</td>
+      </tr>
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="4">모바일 및 태블릿</th>
+        <td class="tl"><span class="d_color_black">--dots-size</span></td>
+        <td>16px</td>
+        <td class="tl">도트 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--padding-gap</span></td>
+        <td>10px</td>
+        <td class="tl">글자와 도트 사이의 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--item-gap</span></td>
+        <td>10px</td>
+        <td class="tl">각 항목 간 여백</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--max-width</span></td>
+        <td>650px</td>
+        <td class="tl">타임라인 UI 전체의 최대 너비</td>
+      </tr>
+      <!-- 1024px 이상 (.d_timeline) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="4">1024px 이상</th>
+        <td class="tl"><span class="d_color_black">--1024-dot-size</span></td>
+        <td>23px</td>
+        <td class="tl">도트 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-padding-gap</span></td>
+        <td>20px</td>
+        <td class="tl">글자와 도트 사이의 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-item-gap</span></td>
+        <td>10px</td>
+        <td class="tl">각 항목 간 여백</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-max-width</span></td>
+        <td>650px</td>
+        <td class="tl">타임라인 UI 전체의 최대 너비</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+
+<!-- 실제 코드 -->
+<ol class="d_timeline">
+  <li class="active">
+    <strong>접수</strong>
+  </li>
+  <li class="active">
+    <strong>부서지정</strong>
+  </li>
+  <li>
+    <strong>진행중</strong>
+  </li>
+  <li>
+    <strong>답변완료</strong>
+  </li>
+  <li>
+    <strong>타기관</strong>
+  </li>
+</ol>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ol class="d_timeline">
+      <li class="active">
+        <strong>접수</strong>
+      </li>
+      <li class="active">
+        <strong>부서지정</strong>
+      </li>
+      <li>
+        <strong>진행중</strong>
+      </li>
+      <li>
+        <strong>답변완료</strong>
+      </li>
+      <li>
+        <strong>타기관</strong>
+      </li>
+    </ol>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/gallery-list.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>갤러리 리스트</a>
+  <a href="<%= _src %>html/components/templates/login.html" class="g-bottom-link">로그인<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

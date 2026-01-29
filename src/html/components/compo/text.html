@@ -1,0 +1,155 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'text', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">텍스트</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">타이틀 텍스트</h3>
+
+<ul class="d_list type2">
+  <li>타이틀은 <span class="fw700">.d_tit1, .d_tit2, .d_tit3, .d_tit4</span> 와 같이 클래스로 4단계로 구분합니다.</li>
+  <li>텍스트 색상은 <strong class="d_color_blue">.d_color_blue</strong> 와 같은 공통 컬러 클래스를 사용하세요.</li>
+  <li><span class="fw700">strong</span> 태그 또는 <span class="fw700">헤딩(h1 ~ h6)</span> 태그를 사용하여 자유롭게 적용 가능합니다.</li>
+  <li>
+    타이틀 앞에 아이콘은 <span class="fw700 d_color_red">.d_img_bullet 클래스가 적용된 이미지 태그</span> 또는 <span class="fw700 d_color_red">폰트어썸 i 태그</span>를 이용하여 넣어주세요.
+    <ul class="d_list type8">
+      <li>아이콘들은 폰트 크기 기준으로 자동 조절됩니다.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="g-box-guide mt20">
+  <div class="d_align_wrap reverse gap_15">
+    <strong class="g-tit3 my0 d_color_blue">타이틀만 사용</strong>
+    <strong class="d_tit1">Pretendard BOLD 30px / 36px #000 페이지 타이틀 - .d_tit1</strong>
+    <strong class="d_tit2">Pretendard BOLD 26px / 32px #000 페이지 타이틀 - .d_tit2</strong>
+    <strong class="d_tit3">Pretendard BOLD 18px / 24px #000 페이지 타이틀 - .d_tit3</strong>
+    <strong class="d_tit4">Pretendard BOLD 16px / 22px #000 페이지 타이틀 - .d_tit4</strong>
+    <strong class="d_tit5">Pretendard BOLD 14px / 20px #000 페이지 타이틀 - .d_tit5</strong>
+  </div>
+</div>
+
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 타이틀만 사용 -->
+    <strong class="d_tit1">타이틀 텍스트 1</strong>
+    <strong class="d_tit2">타이틀 텍스트 2</strong>
+    <strong class="d_tit3">타이틀 텍스트 3</strong>
+    <strong class="d_tit4">타이틀 텍스트 4</strong>
+    <strong class="d_tit5">타이틀 텍스트 5</strong>
+  </code></pre>
+</div>
+
+<!-- <div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-css">
+    .test{display:flex;overflow:hidden;align-items: center !important}
+    #test2{
+      overflow:hidden;width:300px;object-fit:cover;
+      .test3{
+        font-size:200px;
+      }
+    }
+  </code></pre>
+</div> -->
+
+<div class="g-box-guide mt20">
+  <div class="d_align_wrap reverse gap_15">
+    <strong class="g-tit3 my0 d_color_blue">폰트어썸 아이콘과 사용</strong>
+    <strong class="d_tit1"><i class="fa-solid fa-lock"></i>Pretendard BOLD 30px / 36px #000 페이지 타이틀 - .d_tit1</strong>
+    <strong class="d_tit2"><i class="fa-solid fa-lock"></i>Pretendard BOLD 26px / 32px #000 페이지 타이틀 - .d_tit2</strong>
+    <strong class="d_tit3"><i class="fa-solid fa-lock"></i>Pretendard BOLD 18px / 24px #000 페이지 타이틀 - .d_tit3</strong>
+    <strong class="d_tit4"><i class="fa-solid fa-lock"></i>Pretendard BOLD 16px / 22px #000 페이지 타이틀 - .d_tit4</strong>
+    <strong class="d_tit5"><i class="fa-solid fa-lock"></i>Pretendard BOLD 14px / 20px #000 페이지 타이틀 - .d_tit5</strong>
+  </div>
+</div>
+
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+
+  <pre><code class="lang-html">
+    <!-- 폰트어썸 아이콘과 사용 -->
+    <strong class="d_tit1">
+      <i class="fa-solid fa-lock"></i>타이틀 텍스트 1
+    </strong>
+    <strong class="d_tit2">
+      <i class="fa-solid fa-lock"></i>타이틀 텍스트 2
+    </strong>
+    <strong class="d_tit3">
+      <i class="fa-solid fa-lock"></i>타이틀 텍스트 3
+    </strong>
+    <strong class="d_tit4">
+      <i class="fa-solid fa-lock"></i>타이틀 텍스트 4
+    </strong>
+    <strong class="d_tit5">
+      <i class="fa-solid fa-lock"></i>타이틀 텍스트 5
+    </strong>
+  </code></pre>
+</div>
+
+<div class="g-box-guide mt20">
+  <div class="d_align_wrap reverse gap_15">
+    <strong class="g-tit3 my0 d_color_blue">이미지 아이콘과 사용</strong>
+    <strong class="d_tit1"><img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">Pretendard BOLD 30px / 36px #000 페이지 타이틀 - .d_tit1</strong>
+    <strong class="d_tit2"><img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">Pretendard BOLD 26px / 32px #000 페이지 타이틀 - .d_tit2</strong>
+    <strong class="d_tit3"><img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">Pretendard BOLD 18px / 24px #000 페이지 타이틀 - .d_tit3</strong>
+    <strong class="d_tit4"><img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">Pretendard BOLD 16px / 22px #000 페이지 타이틀 - .d_tit4</strong>
+    <strong class="d_tit5"><img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">Pretendard BOLD 14px / 20px #000 페이지 타이틀 - .d_tit5</strong>
+  </div>
+</div>
+
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+
+  <pre><code class="lang-html">
+    <!-- 이미지 아이콘과 사용 (.d_img_bullet 클래스 필수) -->
+    <strong class="d_tit1">
+      <img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">타이틀 텍스트 1
+    </strong>
+    <strong class="d_tit2">
+      <img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">타이틀 텍스트 2
+    </strong>
+    <strong class="d_tit3">
+      <img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">타이틀 텍스트 3
+    </strong>
+    <strong class="d_tit4">
+      <img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">타이틀 텍스트 4
+    </strong>
+    <strong class="d_tit4">
+      <img src="../../../images/guide/text/img01.svg" class="d_img_bullet" alt="">타이틀 텍스트 5
+    </strong>
+  </code></pre>
+</div>
+
+
+
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/guide/color.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>색상</a>
+  <a href="<%= _src %>html/components/compo/button.html" class="g-bottom-link">버튼<i class="fa-solid fa-angle-right"></i></a>
+</div>
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

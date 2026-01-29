@@ -1,0 +1,75 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-margin';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.m_auto</td><td>margin: auto</td></tr>
+    <tr><td>.mt_auto</td><td>margin-top: auto</td></tr>
+    <tr><td>.mr_auto</td><td>margin-right: auto</td></tr>
+    <tr><td>.mb_auto</td><td>margin-bottom: auto</td></tr>
+    <tr><td>.ml_auto</td><td>margin-left: auto</td></tr>
+    <tr><td>.mx_auto</td><td>margin-left: auto;margin-right: auto</td></tr>
+    <tr><td>.my_auto</td><td>margin-top: auto;margin-bottom: auto</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.m0</td><td>margin: 0</td></tr>
+    <tr><td>.mt0</td><td>margin-top: 0</td></tr>
+    <tr><td>.mr0</td><td>margin-right: 0</td></tr>
+    <tr><td>.mb0</td><td>margin-bottom: 0</td></tr>
+    <tr><td>.ml0</td><td>margin-left: 0</td></tr>
+    <tr><td>.mx0</td><td>margin-left: 0;margin-right: 0</td></tr>
+    <tr><td>.my0</td><td>margin-top: 0;margin-bottom: 0</td></tr>
+    <tr><td></td><td></td></tr>
+    <tr><td>.mpx</td><td>margin: 1px</td></tr>
+    <tr><td>.mtpx</td><td>margin-top: 1px</td></tr>
+    <tr><td>.mrpx</td><td>margin-right: 1px</td></tr>
+    <tr><td>.mbpx</td><td>margin-bottom: 1px</td></tr>
+    <tr><td>.mlpx</td><td>margin-left: 1px</td></tr>
+    <tr><td>.mxpx</td><td>margin-left: 1px;margin-right: 1px</td></tr>
+    <tr><td>.mypx</td><td>margin-top: 1px;margin-bottom: 1px</td></tr>
+    <% for(let size = 5; size <= 100; size += 5) { %>
+      <tr><td></td><td></td></tr>
+      <tr><td>.m<%= size %></td><td>margin: <%= size %>px</td></tr>
+      <tr><td>.mt<%= size %></td><td>margin-top: <%= size %>px</td></tr>
+      <tr><td>.mr<%= size %></td><td>margin-right: <%= size %>px</td></tr>
+      <tr><td>.mb<%= size %></td><td>margin-bottom: <%= size %>px</td></tr>
+      <tr><td>.ml<%= size %></td><td>margin-left: <%= size %>px</td></tr>
+      <tr><td>.mx<%= size %></td><td>margin-left: <%= size %>px;margin-right: <%= size %>px</td></tr>
+      <tr><td>.my<%= size %></td><td>margin-top: <%= size %>px;margin-bottom: <%= size %>px</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

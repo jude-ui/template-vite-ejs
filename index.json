@@ -1,0 +1,117 @@
+{
+  "# 스니펫": [
+    {
+      "group": "# 스니펫",
+      "depth": "1. 헤더 타입__1. 타입1",
+      "path": "snippet/snp-header-type1.html"
+    },
+    {
+      "group": "# 스니펫",
+      "depth": "1. 헤더 타입__2. 타입2",
+      "path": "snippet/snp-header-type2.html"
+    },
+    {
+      "group": "# 스니펫",
+      "depth": "1. 헤더 타입__3. 타입3",
+      "path": "snippet/snp-header-type3.html"
+    },
+    {
+      "group": "# 스니펫",
+      "depth": "1. 헤더 타입__4. 타입4",
+      "path": "snippet/snp-header-type4.html"
+    },
+    {
+      "group": "# 스니펫",
+      "depth": "2. 푸터 타입__1. 타입 1",
+      "path": "snippet/snp-footer-type1.html"
+    },
+    {
+      "group": "# 스니펫",
+      "depth": "2. 푸터 타입__2. 타입 2",
+      "path": "snippet/snp-footer-type2.html"
+    }
+  ],
+  "# 컴포넌트 가이드": [
+    {
+      "group": "# 컴포넌트 가이드",
+      "depth": "1. 가이드",
+      "path": "guide/intro.html"
+    }
+  ],
+  "0. 공통": [
+    {
+      "group": "0. 공통",
+      "depth": "1. 게시판 공통__1. 일반 게시판",
+      "class": "",
+      "comments": "",
+      "path": "app/common/1_1_일반게시판.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "1. 게시판 공통__2. 포토 게시판",
+      "class": "",
+      "comments": "",
+      "path": "app/common/1_2_포토게시판.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "1. 게시판 공통__3. 게시판 상세",
+      "class": "",
+      "comments": "",
+      "path": "app/common/1_3_게시판_상세.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "1. 게시판 공통__4. 게시판 등록",
+      "class": "",
+      "comments": "",
+      "path": "app/common/1_4_게시판_등록.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "2. 로그인 관련__1. 로그인",
+      "class": "",
+      "comments": "",
+      "path": "app/common/2_1_로그인.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "2. 로그인 관련__2. ID/PW 찾기",
+      "class": "",
+      "comments": "",
+      "path": "app/common/2_2_ID_PW_찾기.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "2. 로그인 관련__3. 인증하기",
+      "class": "",
+      "comments": "",
+      "path": "app/common/2_3_인증하기.html"
+    },
+    {
+      "group": "0. 공통",
+      "depth": "2. 로그인 관련__4. 회원가입",
+      "class": "",
+      "comments": "",
+      "path": "app/common/2_4_회원가입.html"
+    }
+  ],
+  "1. 메인": [
+    {
+      "group": "1. 메인",
+      "depth": "1. 메인",
+      "class": "",
+      "comments": "",
+      "path": "app/main/main.html"
+    }
+  ],
+  "2. 서브": [
+    {
+      "group": "2. 서브",
+      "depth": "2. 서브",
+      "class": "",
+      "comments": "",
+      "path": "app/sub/sub.html"
+    }
+  ]
+}

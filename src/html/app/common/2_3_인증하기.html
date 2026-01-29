@@ -1,0 +1,90 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '0. 공통',
+    'depth': '2. 로그인 관련__3. 인증하기',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const title = '인증하기';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title}) %>
+<body>
+<main id="mainContent">
+  <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+  <div class="d_wrap_certify">
+    <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+      <form action="#" class="d_form_etc">
+        <fieldset>
+          <legend>휴대폰 인증 입력 양식</legend>
+
+          <div class="d_container_tab">
+            <ul role="tablist" class="d_tab_login">
+              <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">휴대폰인증</a></li>
+              <li role="presentation"><a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">공동인증서</a></li>
+            </ul>
+            <div class="d_tab_panel active" data-tab-panel="tab1">
+              <strong class="blind">휴대폰인증 탭</strong>
+
+              <div class="d_group_form">
+                <div class="d_wrap_img">
+                  <img src="../../../images/components/ico_phone.png" width="90" alt="">
+                </div>
+                <strong class="d_tit_txt">휴대폰인증</strong>
+                <p class="d_desc_txt">
+                  휴대폰 인증 서비스는 본인의 휴대전화번호를 이용하여<br>
+                  가상 식별번호를 부여받아 활용하는 본인확인 서비스입니다.
+                </p>
+
+                <div class="d_group_btns">
+                  <a href="#none" class="d_btn d_btn_black d_btn_etc">인증하기</a>
+                </div>
+
+
+              </div>
+              <!-- // d_group_form -->
+            </div>
+            <div class="d_tab_panel" data-tab-panel="tab2">
+              <strong class="blind">공동인증서 탭</strong>
+
+              <div class="d_group_form">
+                <div class="d_wrap_img">
+                  <img src="../../../images/components/ico_certify.png" width="90" alt="">
+                </div>
+                <strong class="d_tit_txt">공동인증서</strong>
+                <p class="d_desc_txt">
+                  공동인증서는 사용자의 신원 확인과 전자 서명 기능을<br>
+                  제공하는 디지털 인증서입니다.
+                </p>
+
+                <div class="d_group_btns">
+                  <a href="#none" class="d_btn d_btn_black d_btn_etc">인증하기</a>
+                </div>
+              </div>
+              <!-- // d_group_form -->
+            </div>
+          </div>
+        </fieldset>
+      </form>
+      <div class="info_foot">
+        <a href="#none" class="link_logo"><img src="https://placehold.co/300x60" class="max_w_full" alt=""></a>
+        <small class="txt_copy">Copyright © 가민정보시스템. all rights reserved.</small>
+      </div>
+    </div>
+  </div>
+  <!-- // d_wrap_certify -->
+</main>
+<%- include('/html/app/include/_foot.html') %>
+</body>
+</html>

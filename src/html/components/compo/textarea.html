@@ -1,0 +1,94 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'textarea', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/textarea.html">텍스트에어리어</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">텍스트에어리어</h3>
+<!-- 설명 -->
+<ul class="d_list type2 pt20">
+  <li>기본 너비 100%</li>
+  <li>높이 260px</li>
+  <li>resize: none</li>
+  <li><strong class="d_color_red">.error</strong> 클래스를 추가하여 border 색상 변경 가능</li>
+</ul>
+<!-- // 설명 -->
+<strong class="block d_color_teal pt20 pb5">변경 가능한 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 110px">
+      <col style="width: 100px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- PC -->
+      <tr>
+        <th scope="row" rowspan="2">공통</th>
+        <td class="tl"><span class="d_color_black">--min-height</span></td>
+        <td>260px</td>
+        <td class="tl">최소 높이값</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--resize</span></td>
+        <td>none</td>
+        <td class="tl">리사이즈 방향 : (<strong>none</strong> : 조절 X, <strong>horizontal</strong> : 가로만 조절, <strong>vertical</strong> : 세로만 조절, <strong>both</strong> : 가로 세로 둘다 조절)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- 실제 코드 -->
+<textarea class="d_tf_comm" placeholder="내용을 입력하세요"></textarea>
+
+<hr class="d_line_bar">
+
+<textarea class="d_tf_comm error" placeholder="내용을 입력하세요" style="--min-height: 200px"></textarea>
+<div class="d_txt_error">에러 메세지 일이삼사오</div>
+<!-- // 실제 코드 -->
+
+
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <textarea class="d_tf_comm" placeholder="내용을 입력하세요"></textarea><!-- 이곳에서 변수값 수정하여 최소 높이값 변경 -->
+    
+    <textarea class="d_tf_comm error" placeholder="내용을 입력하세요" style="--min-height: 200px"></textarea>
+    <div class="d_txt_error">에러 메세지 일이삼사오</div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/radio.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>라디오 버튼</a>
+  <a href="<%= _src %>html/components/compo/accordion.html" class="g-bottom-link">아코디언<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

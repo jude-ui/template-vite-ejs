@@ -1,0 +1,30 @@
+@use '../common/variable' as *;
+.d_align_wrap{display: flex;flex-wrap: wrap;align-items: center}
+.d_align_wrap.reverse{flex-wrap: nowrap;flex-direction: column;align-items: normal}
+
+.d_form_wrap{overflow: hidden;border-top: 1px solid #858585;border-bottom: 1px solid #858585;background: #fff}
+.d_form_wrap dl + dl{border-top: 1px solid #858585}
+.d_form_wrap dl dt, .d_form_wrap dl dd{font-size: 14px;line-height: 19px}
+.d_form_wrap dl dt{padding: 12px 5px;font-weight: 700;color: #232323;background: var(--m-dt-bg-color, var(--dt-bg-color, #f9f9f9))}
+.d_form_wrap dl dd{padding: 9px 5px 25px;border-top: 1px solid #ddd;line-height: 24px;color:#575757}
+.d_form_wrap dl:last-child dd{padding-bottom: 9px}
+.d_form_wrap dl dt ~ dt{margin-top: 14px;border-top: 1px solid #ddd}
+@media
+only screen and (min-width: $breakpoint-pc){
+  .d_form_wrap dl{display: grid;grid-template-columns: var(--form-dt-width, 230px) 1fr}
+  .d_form_wrap dl + dl{border-color:#ddd}
+  .d_form_wrap dl dt, .d_form_wrap dl dd{font-size: 16px}
+  .d_form_wrap dl dt{display: flex;padding: 27px 14px;background:var(--pc-dt-bg-color, var(--dt-bg-color, #f9f9f9));box-sizing: content-box}
+  .d_form_wrap dl dd{display: flex;align-items: center;flex-wrap: wrap;min-width: 0;padding:14px;border:0}
+  .d_form_wrap dl dt ~ dt{margin-top: 0}
+  .d_form_wrap dl dd ~ dd{border-top: 1px solid #ddd}
+}
+
+/* 1024 이상일 때도 모바일 형태 유지 타입 */
+.d_form_wrap.type_col dl{display: block}
+.d_form_wrap.type_col dl dt{padding:15px 5px;box-sizing: border-box}
+.d_form_wrap.type_col dl dt ~ dt{margin-top: 30px;border-top: 1px solid #ddd}
+.d_form_wrap.type_col dl dd{display: block;padding:9px 5px;}
+.d_form_wrap.type_col dl dd ~ dd{border-top: 1px dashed #ddd}
+.d_form_wrap.type_col dl dt .num {padding: 0 10px; margin-right: 5px; border-radius: 2px; background-color: #232323; color: #fff}
+.d_form_wrap.type_col dl dd .text {background-color: #F9F9F9; border-radius: 5px; padding: 10px; line-height: 1.3;}

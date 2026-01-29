@@ -1,0 +1,114 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-inset';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName,
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+<!-- ////////////////////////////////////////////////// -->
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>.inset_px</td><td>inset:1px</td></tr>
+    <tr><td>.-inset_px</td><td>inset:-1px</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.inset_x_0</td><td>inset-inline: 0</td></tr>
+    <tr><td>.inset_y_0</td><td>inset-block: 0</td></tr>
+    <tr><td>.inset_0</td><td>inset:0</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.inset_x_auto</td><td>inset-inline: auto</td></tr>
+    <tr><td>.inset_y_auto</td><td>inset-block: auto</td></tr>
+    <tr><td>.inset_auto</td><td>inset:auto</td></tr>
+
+    <tr><td></td><td></td></tr>
+    
+    <tr><td>.top_half</td><td>top: 50%</td></tr>
+    <tr><td>.bottom_half</td><td>bottom: 50%</td></tr>
+    <tr><td>.left_half</td><td>left: 50%</td></tr>
+    <tr><td>.right_half</td><td>right: 50%</td></tr>
+
+    <tr><td></td><td></td></tr>
+    
+    <tr><td>.top_full</td><td>top: 100%</td></tr>
+    <tr><td>.bottom_full</td><td>bottom: 100%</td></tr>
+    <tr><td>.left_full</td><td>left: 100%</td></tr>
+    <tr><td>.right_full</td><td>right: 100%</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.top_auto</td><td>top: auto</td></tr>
+    <tr><td>.bottom_auto</td><td>bottom: auto</td></tr>
+    <tr><td>.left_auto</td><td>left: auto</td></tr>
+    <tr><td>.right_auto</td><td>right: auto</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.top_0</td><td>top: 0</td></tr>
+    <tr><td>.bottom_0</td><td>bottom: 0</td></tr>
+    <tr><td>.left_0</td><td>left: 0</td></tr>
+    <tr><td>.right_0</td><td>right: 0</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.top_5</td><td>top: 5px</td></tr>
+    <tr><td>.bottom_5</td><td>bottom: 5px</td></tr>
+    <tr><td>.left_5</td><td>left: 5px</td></tr>
+    <tr><td>.right_5</td><td>right: 5px</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.top_10</td><td>top: 10px</td></tr>
+    <tr><td>.bottom_10</td><td>bottom: 10px</td></tr>
+    <tr><td>.left_10</td><td>left: 10px</td></tr>
+    <tr><td>.right_10</td><td>right: 10px</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.top_15</td><td>top: 15px</td></tr>
+    <tr><td>.bottom_15</td><td>bottom: 15px</td></tr>
+    <tr><td>.left_15</td><td>left: 15px</td></tr>
+    <tr><td>.right_15</td><td>right: 15px</td></tr>
+    
+    <tr><td></td><td></td></tr>
+
+    <tr><td>.top_20</td><td>top: 20px</td></tr>
+    <tr><td>.bottom_20</td><td>bottom: 20px</td></tr>
+    <tr><td>.left_20</td><td>left: 20px</td></tr>
+    <tr><td>.right_20</td><td>right: 20px</td></tr>
+  </tbody>
+</table>
+
+<!-- ////////////////////////////////////////////////// -->
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

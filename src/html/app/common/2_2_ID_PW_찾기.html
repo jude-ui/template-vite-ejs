@@ -1,0 +1,133 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '0. 공통',
+    'depth': '2. 로그인 관련__2. ID/PW 찾기',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const title = 'ID / PW 찾기';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title}) %>
+<body>
+<main id="mainContent">
+  <!-- 독립적인 페이지로 아래 HTML 만 넣어서 사용하세요. -->
+  <div class="d_wrap_certify">
+    <div class="d_group_form_etc"><!-- 이 곳에서 변수 값 설정하여 커스텀 가능 -->
+      <form action="#" class="d_form_etc">
+        <fieldset>
+          <legend>아이디 / 비밀번호 찾기 입력 양식</legend>
+          <div class="d_wrap_img">
+            <img src="https://placehold.co/180x180" width="90" alt="">
+          </div>
+          <strong class="d_tit_txt">ID/PW 찾기</strong>
+          
+          <div class="d_container_tab">
+            <ul role="tablist" class="d_tab_login">
+              <li role="presentation">
+                <a href="#none" role="tab" class="d_link_tab" data-tab="tab1" aria-selected="true">아이디 찾기</a>
+              </li>
+              <li role="presentation">
+                <a href="#none" role="tab" class="d_link_tab" data-tab="tab2" aria-selected="false">비밀번호 찾기</a>
+              </li>
+            </ul>
+            <div class="d_tab_panel active" data-tab-panel="tab1">
+              <strong class="blind">아이디 찾기 탭</strong>
+              <div class="d_group_form">
+                <dl class="d_list_form_info">
+                  <dt class="blind">
+                    <label for="userName">이름</label>
+                  </dt>
+                  <dd>
+                    <input type="text" id="userName" class="d_inp_comm" title="이름 입력" placeholder="이름 입력">
+                  </dd>
+                  <dt class="blind">
+                    <label for="userPhone">휴대폰 번호</label>
+                  </dt>
+                  <dd>
+                    <input type="password" id="userPhone" class="d_inp_comm" title="휴대폰 번호 입력" placeholder="휴대폰 번호 입력">
+                  </dd>
+                </dl>
+                <div class="d_group_btns">
+                  <a href="#none" class="d_btn d_btn_black d_btn_etc">로그인</a>
+                  <a href="#none" class="d_btn d_btn_primary d_btn_etc">아이디 찾기</a>
+                </div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_blue">홍길동</em> 님의 아이디는 <em class="d_color_blue">abc1234</em> 입니다.
+                </div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_red">전송 시스템에 오류가 발생했습니다 <br>관리자에게 문의해 주세요 </em>
+                </div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_red">입력하신 정보와 일치하는 아이디가 없습니다. <br>정보를 확인하시고 다시 시도해 주십시오. </em>
+                </div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_red">시스템 오류가 발생했습니다.</em>
+                </div>
+              </div>
+              <!-- // d_group_form -->
+            </div>
+            <div class="d_tab_panel" data-tab-panel="tab2">
+              <strong class="blind">비밀번호 찾기 탭</strong>
+              <div class="d_group_form">
+                <dl class="d_list_form_info">
+                  <dt class="blind">
+                    <label for="userId">아이디</label>
+                  </dt>
+                  <dd>
+                    <input type="text" id="userId" class="d_inp_comm" title="아이디 입력" placeholder="아이디 입력">
+                  </dd>
+                  <dt class="blind">
+                    <label for="userName2">이름</label>
+                  </dt>
+                  <dd>
+                    <input type="password" id="userName2" class="d_inp_comm" title="이름 입력" placeholder="이름 입력">
+                  </dd>
+                  <dt class="blind">
+                    <label for="userPhone2">휴대폰번호</label>
+                  </dt>
+                  <dd>
+                    <input type="password" id="userPhone2" class="d_inp_comm" title="휴대폰번호 입력" placeholder="휴대폰번호 입력">
+                  </dd>
+                </dl>
+                <div class="d_group_btns">
+                  <a href="#none" class="d_btn d_btn_black d_btn_etc">로그인</a>
+                  <a href="#none" class="d_btn d_btn_primary d_btn_etc">비밀번호 찾기</a>
+                </div>
+                <div class="d_box_etc_txt">비밀번호가 변경되었습니다.</div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_red">전송 시스템에 오류가 발생했습니다 <br>관리자에게 문의해 주세요 </em>
+                </div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_red">입력하신 정보와 일치하는 아이디가 없습니다. <br>정보를 확인하시고 다시 시도해 주십시오. </em>
+                </div>
+                <div class="d_box_etc_txt">
+                  <em class="d_color_red">시스템 오류가 발생했습니다.</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+      <div class="info_foot">
+        <a href="#none" class="link_logo"><img src="https://placehold.co/300x60" class="max_w_full" alt=""></a>
+        <small class="txt_copy">Copyright © 가민정보시스템. all rights reserved.</small>
+      </div>
+    </div>
+  </div>
+  <!-- // d_wrap_certify -->
+</main>
+<%- include('/html/app/include/_foot.html') %>
+</body>
+</html>

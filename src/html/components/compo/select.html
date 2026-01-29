@@ -1,0 +1,229 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'select', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/select.html">셀렉트</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">셀렉트 박스</h3>
+<!-- 2025-06-16 추가 시작 -->
+<strong class="g-tit3 d_color_blue">크기</strong>
+<ul class="d_list type2">
+  <li>크기에 따라 xsm, sm, lg, xlg 등의 클래스를 추가하여 사용</li>
+  <li><span class="fw700">xsm</span> : 폰트 크기 12px / 높이값 28px</li>
+  <li><span class="fw700">sm</span> : 폰트 크기 14px / 높이값 35px</li>
+  <li class="d_color_red"><span class="fw700">기본값</span> : 폰트 크기 16px / 높이값 40px</li>
+  <li><span class="fw700">lg</span> : 폰트 크기 18px / 높이값 45px</li>
+  <li><span class="fw700">xlg</span> : 폰트 크기 20px / 높이값 50px</li>
+</ul>
+
+<div class="g-box-guide mt20">
+  <div class="d_align_wrap gap_10">
+    <div class="d_opt_comm max_w_150 xsm">
+      <select>
+        <option value="1" selected="selected">xsm</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    <div class="d_opt_comm max_w_150 sm">
+      <select>
+        <option value="1" selected="selected">sm</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    <div class="d_opt_comm max_w_150">
+      <select>
+        <option value="1" selected="selected">default</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    <div class="d_opt_comm max_w_150 lg">
+      <select>
+        <option value="1" selected="selected">lg</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    <div class="d_opt_comm max_w_150 xlg">
+      <select>
+        <option value="1" selected="selected">xlg</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_opt_comm max_w_150 xsm">
+      <select>
+        <option value="1" selected="selected">xsm</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+
+    <div class="d_opt_comm max_w_150 sm">
+      <select>
+        <option value="1" selected="selected">sm</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+
+    <div class="d_opt_comm max_w_150">
+      <select>
+        <option value="1" selected="selected">default</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+
+    <div class="d_opt_comm max_w_150 lg">
+      <select>
+        <option value="1" selected="selected">lg</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+
+    <div class="d_opt_comm max_w_150 xlg">
+      <select>
+        <option value="1" selected="selected">xlg</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<!-- // 2025-06-16 추가 끝 -->
+
+<strong class="g-tit3 d_color_blue">input error</strong>
+<ul class="d_list type2 pb20">
+  <li><strong class="d_color_danger">.error</strong> 클래스를 추가하여 border 색상 변경 가능</li>
+</ul>
+<div class="g-box-guide">
+  <div class="d_opt_comm error">
+    <select>
+      <option value="1" selected="selected">xlg</option>
+      <option value="2">내용 2</option>
+      <option value="3">내용 3</option>
+    </select>
+    <i class="fa-solid fa-angle-down"></i>
+  </div>
+  <div class="d_txt_error">에러 메세지 일이삼사오</div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_opt_comm error">
+      <select>
+        <option value="1" selected="selected">xlg</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    <div class="d_txt_error">에러 메세지 일이삼사오</div>
+  </code></pre>
+</div>
+
+
+
+
+
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>기본 너비 : 100%</li>
+  <li>너비는 유틸리티 클래스를 이용하여 조정 (Ex. max_w_200)</li>
+  <li>내용 길어질 시 말줄임 처리됨</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap gap_10">
+  <div class="d_opt_comm max_w_200">
+    <select>
+      <option value="1" selected="selected">선택하세요.</option>
+      <option value="2">내용 2</option>
+      <option value="3">내용 3</option>
+    </select>
+    <i class="fa-solid fa-angle-down"></i>
+  </div>
+  
+  <div class="d_opt_comm max_w_200">
+    <select disabled>
+      <option value="1" selected="selected">선택하세요.</option>
+      <option value="2">내용 2</option>
+      <option value="3">내용 3</option>
+    </select>
+    <i class="fa-solid fa-angle-down"></i>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_opt_comm max_w_200">
+      <select>
+        <option value="1" selected="selected">선택하세요.</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+    
+    <div class="d_opt_comm max_w_200">
+      <select disabled>
+        <option value="1" selected="selected">선택하세요.</option>
+        <option value="2">내용 2</option>
+        <option value="3">내용 3</option>
+      </select>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/input.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>인풋</a>
+  <a href="<%= _src %>html/components/compo/checkbox.html" class="g-bottom-link">체크 박스<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

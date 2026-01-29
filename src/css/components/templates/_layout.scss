@@ -1,0 +1,183 @@
+.rows{display: flex;flex-wrap: wrap}
+.rows > *{flex-shrink: 0;width: 100%;max-width: 100%}
+.cols{flex:1 0 0%}
+.rows_cols_auto > *{flex:0 0 auto;width: auto}
+.rows_cols_1 > *{flex:0 0 auto;width:100%}
+.rows_cols_2 > *{flex:0 0 auto;width:50%}
+.rows_cols_3 > *{flex:0 0 auto;width:33.33333333%}
+.rows_cols_4 > *{flex:0 0 auto;width:25%}
+.rows_cols_5 > *{flex:0 0 auto;width:20%}
+.rows_cols_6 > *{flex:0 0 auto;width:16.66666667%}
+.rows_cols_7 > *{flex:0 0 auto;width:14.28571429%}
+.rows_cols_8 > *{flex:0 0 auto;width:12.5%}
+.rows_cols_9 > *{flex:0 0 auto;width:11.11111111%}
+.rows_cols_10 > *{flex:0 0 auto;width:10%}
+
+.cols_auto{flex:0 0 auto;width:auto}
+.cols_5{flex: 0 0 auto;width: 5%}
+.cols_10{flex: 0 0 auto;width: 10%}
+.cols_15{flex: 0 0 auto;width: 15%}
+.cols_20{flex: 0 0 auto;width: 20%}
+.cols_25{flex: 0 0 auto;width: 25%}
+.cols_30{flex: 0 0 auto;width: 30%}
+.cols_33{flex: 0 0 auto;width: 33.33333333%}
+.cols_35{flex: 0 0 auto;width: 35%}
+.cols_40{flex: 0 0 auto;width: 40%}
+.cols_45{flex: 0 0 auto;width: 45%}
+.cols_50{flex: 0 0 auto;width: 50%}
+.cols_55{flex: 0 0 auto;width: 55%}
+.cols_60{flex: 0 0 auto;width: 60%}
+.cols_65{flex: 0 0 auto;width: 65%}
+.cols_66{flex: 0 0 auto;width: 66.66666666%}
+.cols_70{flex: 0 0 auto;width: 70%}
+.cols_75{flex: 0 0 auto;width: 75%}
+.cols_80{flex: 0 0 auto;width: 80%}
+.cols_85{flex: 0 0 auto;width: 85%}
+.cols_90{flex: 0 0 auto;width: 90%}
+.cols_95{flex: 0 0 auto;width: 95%}
+
+@media (min-width: 576px) {
+  .cols_sm{flex:1 0 0%}
+  .rows_cols_sm_auto > *{flex:0 0 auto;width: auto}
+  .rows_cols_sm_1 > *{flex:0 0 auto;width:100%}
+  .rows_cols_sm_2 > *{flex:0 0 auto;width:50%}
+  .rows_cols_sm_3 > *{flex:0 0 auto;width:33.33333333%}
+  .rows_cols_sm_4 > *{flex:0 0 auto;width:25%}
+  .rows_cols_sm_5 > *{flex:0 0 auto;width:20%}
+  .rows_cols_sm_6 > *{flex:0 0 auto;width:16.66666667%}
+  .rows_cols_sm_7 > *{flex:0 0 auto;width:14.28571429%}
+  .rows_cols_sm_8 > *{flex:0 0 auto;width:12.5%}
+  .rows_cols_sm_9 > *{flex:0 0 auto;width:11.11111111%}
+  .rows_cols_sm_10 > *{flex:0 0 auto;width:10%}
+
+  .cols_sm_auto{flex:0 0 auto;width:auto}
+  .cols_sm_10{flex: 0 0 auto;width: 10%}
+  .cols_sm_20{flex: 0 0 auto;width: 20%}
+  .cols_sm_25{flex: 0 0 auto;width: 25%}
+  .cols_sm_30{flex: 0 0 auto;width: 30%}
+  .cols_sm_33{flex: 0 0 auto;width: 33.33333333%}
+  .cols_sm_40{flex: 0 0 auto;width: 40%}
+  .cols_sm_50{flex: 0 0 auto;width: 50%}
+  .cols_sm_60{flex: 0 0 auto;width: 60%}
+  .cols_sm_66{flex: 0 0 auto;width: 33.33333333%}
+  .cols_sm_70{flex: 0 0 auto;width: 70%}
+  .cols_sm_75{flex: 0 0 auto;width: 75%}
+  .cols_sm_80{flex: 0 0 auto;width: 80%}
+  .cols_sm_90{flex: 0 0 auto;width: 90%}
+}
+@media (min-width: 768px) {
+  .cols_md{flex:1 0 0%}
+  .rows_cols_md_auto > *{flex:0 0 auto;width:auto}
+  .rows_cols_md_1 > *{flex:0 0 auto;width:100%}
+  .rows_cols_md_2 > *{flex:0 0 auto;width:50%}
+  .rows_cols_md_3 > *{flex:0 0 auto;width:33.33333333%}
+  .rows_cols_md_4 > *{flex:0 0 auto;width:25%}
+  .rows_cols_md_5 > *{flex:0 0 auto;width:20%}
+  .rows_cols_md_6 > *{flex:0 0 auto;width:16.66666667%}
+  .rows_cols_md_7 > *{flex:0 0 auto;width:14.28571429%}
+  .rows_cols_md_8 > *{flex:0 0 auto;width:12.5%}
+  .rows_cols_md_9 > *{flex:0 0 auto;width:11.11111111%}
+  .rows_cols_md_10 > *{flex:0 0 auto;width:10%}
+
+  .cols_md_auto{flex:0 0 auto;width:auto}
+  .cols_md_10{flex: 0 0 auto;width: 10%}
+  .cols_md_20{flex: 0 0 auto;width: 20%}
+  .cols_md_25{flex: 0 0 auto;width: 25%}
+  .cols_md_30{flex: 0 0 auto;width: 30%}
+  .cols_md_33{flex: 0 0 auto;width: 33.33333333%}
+  .cols_md_40{flex: 0 0 auto;width: 40%}
+  .cols_md_50{flex: 0 0 auto;width: 50%}
+  .cols_md_60{flex: 0 0 auto;width: 60%}
+  .cols_md_66{flex: 0 0 auto;width: 66.66666666%}
+  .cols_md_70{flex: 0 0 auto;width: 70%}
+  .cols_md_75{flex: 0 0 auto;width: 75%}
+  .cols_md_80{flex: 0 0 auto;width: 80%}
+  .cols_md_90{flex: 0 0 auto;width: 90%}
+}
+@media (min-width: 1024px) {
+  .cols_lg{flex:1 0 0%}
+  .rows_cols_lg_auto > *{flex:0 0 auto;width:auto}
+  .rows_cols_lg_1 > *{flex:0 0 auto;width:100%}
+  .rows_cols_lg_2 > *{flex:0 0 auto;width:50%}
+  .rows_cols_lg_3 > *{flex:0 0 auto;width:33.33333333%}
+  .rows_cols_lg_4 > *{flex:0 0 auto;width:25%}
+  .rows_cols_lg_5 > *{flex:0 0 auto;width:20%}
+  .rows_cols_lg_6 > *{flex:0 0 auto;width:16.66666667%}
+  .rows_cols_lg_7 > *{flex:0 0 auto;width:14.28571429%}
+  .rows_cols_lg_8 > *{flex:0 0 auto;width:12.5%}
+  .rows_cols_lg_9 > *{flex:0 0 auto;width:11.11111111%}
+  .rows_cols_lg_10 > *{flex:0 0 auto;width:10%}
+
+  .cols_lg_auto{flex:0 0 auto;width:auto}
+  .cols_lg_10{flex: 0 0 auto;width: 10%}
+  .cols_lg_20{flex: 0 0 auto;width: 20%}
+  .cols_lg_25{flex: 0 0 auto;width: 25%}
+  .cols_lg_30{flex: 0 0 auto;width: 30%}
+  .cols_lg_33{flex: 0 0 auto;width: 33.33333333%}
+  .cols_lg_40{flex: 0 0 auto;width: 40%}
+  .cols_lg_50{flex: 0 0 auto;width: 50%}
+  .cols_lg_60{flex: 0 0 auto;width: 60%}
+  .cols_lg_66{flex: 0 0 auto;width: 66.66666666%}
+  .cols_lg_70{flex: 0 0 auto;width: 70%}
+  .cols_lg_75{flex: 0 0 auto;width: 75%}
+  .cols_lg_80{flex: 0 0 auto;width: 80%}
+  .cols_lg_90{flex: 0 0 auto;width: 90%}
+}
+@media (min-width: 1200px) {
+  .cols_xl{flex:1 0 0%}
+  .rows_cols_xl_auto > *{flex:0 0 auto;width:auto}
+  .rows_cols_xl_1 > *{flex:0 0 auto;width:100%}
+  .rows_cols_xl_2 > *{flex:0 0 auto;width:50%}
+  .rows_cols_xl_3 > *{flex:0 0 auto;width:33.33333333%}
+  .rows_cols_xl_4 > *{flex:0 0 auto;width:25%}
+  .rows_cols_xl_5 > *{flex:0 0 auto;width:20%}
+  .rows_cols_xl_6 > *{flex:0 0 auto;width:16.66666667%}
+  .rows_cols_xl_7 > *{flex:0 0 auto;width:14.28571429%}
+  .rows_cols_xl_8 > *{flex:0 0 auto;width:12.5%}
+  .rows_cols_xl_9 > *{flex:0 0 auto;width:11.11111111%}
+  .rows_cols_xl_10 > *{flex:0 0 auto;width:10%}
+
+  .cols_xl_auto{flex:0 0 auto;width:auto}
+  .cols_xl_10{flex: 0 0 auto;width: 10%}
+  .cols_xl_20{flex: 0 0 auto;width: 20%}
+  .cols_xl_25{flex: 0 0 auto;width: 25%}
+  .cols_xl_30{flex: 0 0 auto;width: 30%}
+  .cols_xl_33{flex: 0 0 auto;width: 33.33333333%}
+  .cols_xl_40{flex: 0 0 auto;width: 40%}
+  .cols_xl_50{flex: 0 0 auto;width: 50%}
+  .cols_xl_60{flex: 0 0 auto;width: 60%}
+  .cols_xl_66{flex: 0 0 auto;width: 66.66666666%}
+  .cols_xl_70{flex: 0 0 auto;width: 70%}
+  .cols_xl_75{flex: 0 0 auto;width: 75%}
+  .cols_xl_80{flex: 0 0 auto;width: 80%}
+  .cols_xl_90{flex: 0 0 auto;width: 90%}
+}
+@media (min-width: 1440px) {
+  .cols_xxl{flex:1 0 0%}
+  .rows_cols_xxl_auto > *{flex:0 0 auto;width:auto}
+  .rows_cols_xxl_1 > *{flex:0 0 auto;width:100%}
+  .rows_cols_xxl_2 > *{flex:0 0 auto;width:50%}
+  .rows_cols_xxl_3 > *{flex:0 0 auto;width:33.33333333%}
+  .rows_cols_xxl_4 > *{flex:0 0 auto;width:25%}
+  .rows_cols_xxl_5 > *{flex:0 0 auto;width:20%}
+  .rows_cols_xxl_6 > *{flex:0 0 auto;width:16.66666667%}
+  .rows_cols_xxl_7 > *{flex:0 0 auto;width:14.28571429%}
+  .rows_cols_xxl_8 > *{flex:0 0 auto;width:12.5%}
+  .rows_cols_xxl_9 > *{flex:0 0 auto;width:11.11111111%}
+  .rows_cols_xxl_10 > *{flex:0 0 auto;width:10%}
+
+  .cols_xxl_auto{flex:0 0 auto;width:auto}
+  .cols_xxl_10{flex: 0 0 auto;width: 10%}
+  .cols_xxl_20{flex: 0 0 auto;width: 20%}
+  .cols_xxl_25{flex: 0 0 auto;width: 25%}
+  .cols_xxl_30{flex: 0 0 auto;width: 30%}
+  .cols_xxl_33{flex: 0 0 auto;width: 33.33333333%}
+  .cols_xxl_40{flex: 0 0 auto;width: 40%}
+  .cols_xxl_50{flex: 0 0 auto;width: 50%}
+  .cols_xxl_60{flex: 0 0 auto;width: 60%}
+  .cols_xxl_66{flex: 0 0 auto;width: 66.66666666%}
+  .cols_xxl_70{flex: 0 0 auto;width: 70%}
+  .cols_xxl_75{flex: 0 0 auto;width: 75%}
+  .cols_xxl_80{flex: 0 0 auto;width: 80%}
+  .cols_xxl_90{flex: 0 0 auto;width: 90%}
+}

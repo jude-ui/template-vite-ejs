@@ -1,0 +1,250 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '0. 공통',
+    'depth': '1. 게시판 공통__4. 게시판 등록',
+    'class': '',
+    'comments': ''
+  }
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const title = '게시판 등록';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('/html/app/include/_head.html', {lang, title}) %>
+<body>
+<main id="mainContent">
+  <form action="#" class="form_add_group">
+    <fieldset>
+      <legend>게시글 등록</legend>
+      <div class="b_form_wrap">
+        <dl>
+          <dt>제목</dt>
+          <dd>
+            <div class="b_align_wrap gap_10 w_full">
+              <input class="b_inp_comm" title="제목" placeholder="제목을 입력하세요">
+            </div>
+          </dd>
+        </dl>
+        <dl>
+          <dt>작성자</dt>
+          <dd>
+            <div class="b_align_wrap gap_10">
+              <input class="b_inp_comm w_300" title="작성자" placeholder="홍길동">
+            </div>
+          </dd>
+        </dl>
+        <dl>
+          <dt>작성일</dt>
+          <dd>
+            <div class="b_align_wrap gap_10">
+              <input class="b_inp_comm w_300" title="작성일" placeholder="yyyy-mm-dd">
+            </div>
+          </dd>
+        </dl>
+        <dl>
+          <dt>공지사항 일시</dt>
+          <dd>
+            <div class="b_align_wrap c_gap_30">
+              <div class="b_item_choice check">
+                <input type="checkbox" id="notice" name="check">
+                <label for="notice">
+                  <i class="fa-light fa-square" aria-hidden="true"></i>공지사용
+                </label>
+              </div>
+              <div class="b_align_wrap gap_10">
+                <div class="b_align_wrap gap_10">
+                  <div class="b_date_comm">
+                    <input type="date" class="b_inp_comm" title="시작일자">
+                    <i class="fa-solid fa-calendar-lines" aria-hidden="true"></i>
+                  </div>
+                  <input type="text" class="b_inp_comm w_100" title="시작 시간" placeholder="HH(시간)">
+                  <input type="text" class="b_inp_comm w_100" title="시작 분" placeholder="MM(분)">
+                </div>
+                ~
+                <div class="b_align_wrap gap_10">
+                  <div class="b_date_comm">
+                    <input type="date" class="b_inp_comm" title="종료일자">
+                    <i class="fa-solid fa-calendar-lines" aria-hidden="true"></i>
+                  </div>
+                  <input type="text" class="b_inp_comm w_100" title="종료 시간" placeholder="HH(시간)">
+                  <input type="text" class="b_inp_comm w_100" title="종료 분" placeholder="MM(분)">
+                </div>
+              </div>
+            </div>
+          </dd>
+        </dl>
+        <dl>
+          <dt>내용</dt>
+          <dd>
+            <textarea class="b_tf_comm" title="내용" placeholder="내용을 입력하세요" style="--min-height:200px"></textarea>
+          </dd> 
+        </dl>
+        <dl>
+          <dt>
+            <div class="b_align_wrap reverse gap_10 a_start">
+              파일첨부
+              <button type="button" class="b_btn b_btn8 sm">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+          </dt>
+          <dd>
+            <div class="b_align_wrap reverse w_full pt10 pb15">
+              <p class="pb20">*첨부파일 하나의 최대 크기는 20MB 까지 등록할 수 있습니다.</p>
+    
+              <!-- 하단 script 태그 추가 필요 -->
+              <!-- 파일 그룹 1 (기존 파일이 등록되어 있는 케이스) -->
+              <div class="b_item_file_group">
+                <strong class="b_txt_file">파일 1</strong>
+                
+                <div class="b_head_fileinfo">
+                  <div class="b_file_name">
+                    <i class="fal fa-paperclip" aria-hidden="true"></i><a href="#none" download>파일명일이삼사오육칠팔구십</a>
+                  </div>
+                  <div class="b_item_choice check b_check_delete">
+                    <input type="checkbox" id="fileDelete1" name="check">
+                    <label for="fileDelete1">
+                      <i class="fa-light fa-square" aria-hidden="true"></i>첨부된 파일 삭제
+                    </label>
+                  </div>
+                  <div class="b_item_choice check">
+                    <input type="checkbox" id="inBody1" name="inBody">
+                    <label for="inBody1">
+                      <i class="fa-light fa-square" aria-hidden="true"></i>본문에 등록
+                    </label>
+                  </div>
+                </div>
+                
+                <div class="b_file_add">
+                  <div class="b_file_comm" inert>
+                    <input type="file" id="addFile1" class="b_inp_file">
+                    <label for="addFile1" class="b_btn b_btn8 sm">파일 선택</label>
+                    <div class="b_group_filename">
+                      <input type="text" class="b_inp_comm b_inp_name sm" readonly="readonly" placeholder="파일을 선택하세요." title="선택한 파일명">
+                      <button type="button" class="b_file_delete" title="선택된 파일 삭제"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <input type="text" class="b_inp_comm sm" placeholder="첨부파일 설명을 입력해주세요." title="이미지의 대체텍스트 또는 동영상의 자막" value="기존 파일의 대체 텍스트 또는 자막 일이삼사 오육칠팔 구십">
+                  <small class="b_txt_alt">파일이 이미지일경우 대체텍스트를 정의하고 동영상일경우 자막을 삽입합니다.</small>
+                </div>
+              </div>
+              <!-- // 파일 그룹 1 -->
+    
+    
+              <!-- 파일 그룹 2 (신규 파일 등록 케이스) -->
+              <div class="b_item_file_group">
+                <strong class="b_txt_file">파일 2</strong>
+    
+                <div class="b_head_fileinfo">
+                  <div class="b_item_choice check">
+                    <input type="checkbox" id="inBody2" name="inBody">
+                    <label for="inBody2">
+                      <i class="fa-light fa-square" aria-hidden="true"></i>본문에 등록
+                    </label>
+                  </div>
+                </div>
+    
+                <div class="b_file_add">
+                  <div class="b_file_comm">
+                    <input type="file" id="addFile2" class="b_inp_file">
+                    <label for="addFile2" class="b_btn b_btn8 sm">파일 선택</label>
+                    <div class="b_group_filename">
+                      <input type="text" class="b_inp_comm b_inp_name sm" readonly="readonly" placeholder="파일을 선택하세요." title="선택한 파일명">
+                      <button type="button" class="b_file_delete" title="선택된 파일 삭제"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <input type="text" class="b_inp_comm sm" placeholder="첨부파일 설명을 입력해주세요." title="이미지의 대체텍스트 또는 동영상의 자막">
+                  <small class="b_txt_alt">파일이 이미지일경우 대체텍스트를 정의하고 동영상일경우 자막을 삽입합니다.</small>
+                </div>
+              </div>
+              <!-- // 파일 그룹 2 -->
+            </div>
+          </dd> 
+        </dl>
+      </div>
+      <!-- // b_form_wrap -->
+    
+      <div class="b_group_btn_bottom">
+        <div class="b_inner_group mx_auto"><!-- 센터 정렬시 mx_auto 클래스 추가 -->
+          <button type="button" class="b_btn b_btn7">취소</button>
+          <button type="button" class="b_btn b_btn4">등록</button>
+          <button type="button" class="b_btn b_btn4">글쓰기</button>
+        </div>
+      </div>
+      <!-- // b_group_btn_bottom -->
+    </fieldset>
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 공통 파일 ui - value 및 title 추가 기능
+      // 파일 input 초기화
+      function boardResetFileInput($fileInput) {
+        if (!$fileInput.length) return; // $fileInput이 없으면 종료
+        const $form = $('<form></form>');
+        $fileInput.wrap($form).closest('form').get(0).reset();
+        $fileInput.unwrap();
+      }
+      // 파일 항목의 UI와 데이터 초기화
+      function boardResetFileItem($itemFile) {
+        const $fileInput = $itemFile.find('.b_inp_file');
+        const $fileNameInput = $itemFile.find('.b_inp_name');
+        const $fileDelete = $itemFile.find('.b_file_delete');
+
+        boardResetFileInput($fileInput);
+        if ($fileNameInput.length) $fileNameInput.val('');
+        if ($fileDelete.length) $fileDelete.hide();
+      }
+      // 파일 input의 change 이벤트
+      $(document).on('change', '.b_item_file_group .b_inp_file', function () {
+        const $self = $(this)
+        const fileName = $self[0].files.length > 0 ? $self[0].files[0].name : '';
+        const $itemFile = $self.closest('.b_item_file_group');
+        const $fileDelete = $itemFile.find('.b_file_delete'); // 추가한 파일 삭제 버튼
+        const $fileNameInput = $itemFile.find('.b_inp_name');
+
+        if ($fileNameInput.length) {
+          $fileNameInput.val(fileName) // 파일명 입력창에 파일명 설정
+        }
+        
+        if ($self[0].files.length > 0) { // 파일이 선택되었을 때
+          $fileDelete.show()
+        } else { // 파일이 선택되지 않았을 때
+          boardResetFileItem($itemFile); // 파일 항목 초기화
+        }
+      })
+      // 기존 첨부된 파일 삭제용 체크박스
+      $(document).on('change', '.b_item_file_group .b_check_delete input[type=checkbox]', function () {
+        const $self = $(this);
+        const $itemFile = $self.closest('.b_item_file_group');
+        const $fileComm = $itemFile.find('.b_file_comm');
+        
+        if ($self.is(':checked')) { // 체크되었을 때 (새로 파일 추가)
+          $fileComm.removeAttr('inert'); // 파일 선택 영역 활성화
+        } else { // 체크 해제되었을 때 (기존 파일 사용)
+          $fileComm.attr('inert', 'inert'); // 파일 선택 영역 비활성화
+          boardResetFileItem($itemFile); // 파일 항목 초기화
+        }
+      })
+      // 추가 선택한 파일 삭제 버튼
+      $(document).on('click', '.b_item_file_group .b_file_delete', function() {
+        const $self = $(this);
+        const $itemFile = $self.closest('.b_item_file_group');
+        boardResetFileItem($itemFile); // 파일 항목 초기화
+        $itemFile.find('.b_inp_file').focus();
+      })
+    })
+  </script>
+</main>
+<%- include('/html/app/include/_foot.html') %>
+</body>
+</html>

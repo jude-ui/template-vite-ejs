@@ -1,0 +1,157 @@
+<%#_
+  #indexJsonStringFlag
+  {
+    'group': '# 컴포넌트 가이드',
+    'depth': '1. 가이드'
+  }
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제))
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  comments : 비고
+%>
+<%_
+  const depth = 1;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = _src + 'layout';
+  const _images = _src + 'images';
+  const cssExt = process.env.NODE_ENV === 'development' ? 'scss' : 'css';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'intro', // 파일명 입력
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">소개</a></li>
+</ul>
+
+<h2 class="g-tit">소개</h2>
+
+<div class="g-box-intro">
+  본 표준 컴포넌트 디자인 가이드는 프로젝트 콘텐츠의 UI/UX 구현을 위해 만들어졌으며,<br>
+  일관성을 가진 시스템 및 플랫폼을 구축하는데 도움이 되는 가이드를 제시합니다.
+</div>
+
+<strong class="g-tit2">UI 컴포넌트 가이드</strong>
+
+<p class="g-desc">
+  컴포넌트는 작은 UI 단위의 집합 개념으로, 코드의 재사용성을 높여서 빠르고 편리하게 퍼블리싱 작업을 진행할 수 있게 합니다.
+</p>
+
+<strong class="g-tit3 d_color_blue">리소스</strong>
+
+<p class="g-desc">
+  <ul class="d_list type2">
+    <li>
+      <strong class="d_color_black">CSS</strong>
+      <ul class="d_list type5">
+        <li>
+          <strong class="d_color_black">최신 컴포넌트 CSS</strong> 버전 : <a href="../../css/components_<%= g.COMPONENTS_CSS_VERSION %>.<%= cssExt %>" class="g-link">components_<%= g.COMPONENTS_CSS_VERSION %>.<%= cssExt %></a>
+          <ul class="d_list type8">
+            <li>버전별(update 날짜)로 관리하며, 배포합니다. (관리자는 CSS와 JS 버전을 별도로 관리합니다.)</li>
+          </ul>
+        </li>
+        <li>
+          <strong class="d_color_black">폰트어썸 CSS</strong> : <a href="https://518sangwon.comin.com/home/www/down/webfonts-6.7.2.zip" class="g-link">webfonts-6.7.2.zip</a>
+          <ul class="d_list type8">
+            <li><strong>Duotone</strong>(lighta,regular,thin) 및 <strong>Sharp</strong> 스타일 필요 없다면 all-6.7.2.min.css 만 사용</li>
+          </ul>
+        </li>
+        <li>
+          <strong class="d_color_black">최신 유틸리티 클래스 CSS</strong> : <a href="../../css/utility_<%= g.COMPONENTS_UTILITY_VERSION %>.<%= cssExt %>" class="g-link">utility_<%= g.COMPONENTS_UTILITY_VERSION %>.<%= cssExt %></a>
+          <ul class="d_list type8">
+            <li>버전별(update 날짜)로 관리하며, 배포합니다.</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <strong class="d_color_black">JS</strong>
+      <ul class="d_list type5">
+        <li>
+          <strong class="d_color_black">Javascript</strong> 버전 : <a href="../../js/components/components_<%= g.COMPONENTS_JS_VERSION %>.js" class="g-link">components_<%= g.COMPONENTS_JS_VERSION %>.js</a>
+          <ul class="d_list type8">
+            <li>버전별(update 날짜)로 관리하며, 배포합니다. (관리자는 CSS와 JS 버전을 별도로 관리합니다.)</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    
+    <li>
+      <strong class="d_color_black">폰트</strong>
+      <ul class="d_list type5">
+        <li>
+          <strong class="d_color_black">웹폰트용</strong> 파일 : <a href="https://518sangwon.comin.com/home/www/down/fonts.zip" class="g-link">fonts.zip</a> (프리텐다드 + 폰트어썸 6.7.2 Pro 버전)
+          <ul class="d_list type8">
+            <li><strong>Duotone</strong>(lighta,regular,thin) 및 <strong>Sharp</strong> 스타일 필요 없다면, webfont-6.7.2 폴더 바로 하위에 있는 fa-... 폰트 12종만 사용</li>
+          </ul>
+        </li>
+        <li>
+          <strong class="d_color_black">폰트어썸 이미지(svg)</strong> 파일 : <a href="https://518sangwon.comin.com/home/www/down/fontawesome-pro-6.7.2-desktop.zip" class="g-link">fontawesome-pro-6.7.2-desktop.zip</a> (OS 설치용 OTF 파일도 포함됨)
+        </li>
+      </ul>
+    </li>
+  </ul>
+</p>
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">components css/js 히스토리</button>
+  <pre><code class="lang-html">
+    - 26.01.02
+      - components.css
+        - $breakpoint-pc : PC 분기점 변수 적용 및 모든 컴포넌트의 PC 분기점을 변수로 적용 (board-comm.scss, components.scss 에 같이 적용)
+        - table.scss : 불필요 속성 제거 및 수정
+    - 25.12.30
+      - components.css : color, button 컴포넌트 코드 개선
+      - color 데이터 별도 파일로 분리 (colorData.json : _colorData.scss, color.ejs, button.ejs 에 같이 적용)
+    - 25.12.05
+      - utility.css : background 관련 속성 추가
+    - 25.12.04
+      - componensts.css : 아코디언 css 불필요 border 제거
+        - utility 클래스 별도 파일로 분리
+        - utility 클래스 추가 및 기존 클래스 개선
+          - cursor, opacity, place ,grow, shrink, order, inset, isolate, pointer-events, resize, clear
+    - 25.11.10
+      - components.js : 레이어 팝업 접근성 보완(포커스 트랩 기능 추가), 팝업 닫기 버튼 아이콘 css에서 html 직접 작성으로 유연성 확장
+      - components.css : layer body 쪽만 스크롤 되도록 수정, switch 컴포넌트 추가, textarea 컴포넌트 resize 변수 옵션 추가
+    - 25.11.03
+      - components.css : _switch.scss 추가
+    - 25.10.31
+      - components.js : 공통 탭모듈 기능 중 중복 탭패널 구조 대응 되도록 수정
+    - 25.10.20
+      - components.js : 공통 탭 컨테이너 기능 BasicTabManager 객체(class) 추가
+    - 25.10.02
+      - components.js : 같은 팝업을 여는 버튼이 다수일 경우 팝업 닫을 때 초점 이동이 마지막 열었던 버튼으로만 이동되는 이슈 수정
+    - 25.09.22
+      - 회원가입 링크 추가
+    - 25.09.01
+      - SNS 로그인 추가
+    - 25.08.25
+      - 프로젝트 공통 페이지 준비중 UI 추가
+    - 25.08.21
+      - 로그인 템플릿을 통합 로그인으로 개선 작업
+      - js, css 250821 버전으로 업데이트
+    - 25.08.18
+      - 파일 그룹 : 아이콘 간격 수정
+    - 25.08.01
+      - table : new, lock 아이콘 square 형태 대응, 데이터 없음 타입 스타일 추가
+      - gallery-list : 데이터 없음 타입 스타일 추가
+    - 25.07.09
+      - list 컴포넌트 간격 조정
+    - 25.07.08
+      - checkbox, radio, select, textarea 에러 처리 추가
+      - 색상 5% 추가, 색상 클래스명 100단위에서 10단위로 변경, 색상표 재작성
+    - 25.07.01
+  </code></pre>
+</div>
+
+<div class="g-bottom-nav">
+  <!-- <a href="#none" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i></a> -->
+  <a href="<%= _src %>html/guide/font-and-icon.html" class="g-bottom-link">폰트와 아이콘<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

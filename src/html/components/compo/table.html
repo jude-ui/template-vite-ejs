@@ -1,0 +1,500 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'table', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/table.html">테이블</a></li>
+</ul>
+
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">테이블</h3>
+
+<!-- 2025-06-16 추가 시작 -->
+<strong class="g-tit3 d_color_blue pb15">크기</strong>
+<ul class="d_list type2 pb30">
+  <li>크기에 따라 xsm, sm, lg, xlg 등의 클래스를 추가하여 사용 <span class="d_color_red">예) .d_tbl_comm.xsm</span></li>
+  <li><span class="fw700">xsm</span> : 폰트 크기 12px / 최소 높이 35px</li>
+  <li><span class="fw700">sm</span> : 폰트 크기 12px / 최소 높이 40px</li>
+  <li class="d_color_red"><span class="fw700">기본값</span> : 폰트 크기 14px / 최소 높이 45px</li>
+  <li><span class="fw700">lg</span> : 폰트 크기 16px / 최소 높이 50px</li>
+  <li><span class="fw700">xlg</span> : 폰트 크기 18px / 최소 높이 55px</li>
+</ul>
+<!-- // 2025-06-16 추가 끝 -->
+
+  <strong class="g-tit3 d_color_blue pb15">테이블 기본형</strong>
+  <!-- 설명 -->
+  <ul class="d_list type2 pb20">
+    <li>테이블 기본 클래스는 <strong>.d_tbl_comm</strong></li>
+    <li>행 타입과 열 타입 및 혼합형 모두 적용 가능합니다.</li>
+  </ul>
+  <!-- // 설명 -->
+  <!-- 실제 코드 -->
+  <div class="d_align_wrap gap_30 reverse">
+    <!-- default -->
+    <table class="d_tbl_comm">
+      <caption>테이블 제목</caption>
+      <colgroup>
+        <col style="width: 33.33%">
+        <col style="width: 33.33%">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">th : mddium<em class="req">*</em><!-- 필수항목은 req 추가 --></th>
+          <th scope="col">#232323</th>
+          <th scope="col">텍스트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>td : regular</td>
+          <td>#616161</td>
+          <td>텍스트</td>
+        </tr>
+        <tr>
+          <td rowspan="2">td : regular</td>
+          <td>.d_tbl_comm 테이블은 row, col 타입 및 혼합형 모두 적용 됩니다.</td>
+          <td rowspan="2">일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십</td>
+        </tr>
+        <tr>
+          <td>#616161</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- // default -->
+
+    <!-- default -->
+    <table class="d_tbl_comm">
+      <caption>테이블 제목</caption>
+      <colgroup>
+        <col style="width: 25%">
+        <col style="width: 25%">
+        <col style="width: 25%">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="row">th : medium</th>
+          <th scope="col">th : medium</th>
+          <th scope="col">th : #232323</th>
+          <th scope="col">th : 텍스트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">#232323</th>
+          <td>.d_tbl_comm 테이블은 row, col 타입 및 혼합형 모두 적용 됩니다.</td>
+          <td>td : #616161</td>
+          <td>td : 텍스트</td>
+        </tr>
+        <tr>
+          <th scope="row" rowspan="2">텍스트</th>
+          <td>td : regular</td>
+          <td>td : #616161</td>
+          <td>td : 텍스트</td>
+        </tr>
+        <tr>
+          <td>td : regular</td>
+          <td>td : #616161</td>
+          <td>td : 텍스트</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- // default -->
+  </div>
+  <!-- // 실제 코드 -->
+
+  
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- default -->
+    <table class="d_tbl_comm"><!-- 2025-06-16 이곳에 xsm, sm, lg, xlg 등의 클래스 추가하여 셀 사이즈 조정 -->
+      <caption>테이블 제목</caption>
+      <colgroup>
+        <col style="width: 20%">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <em class="req">*</em><!-- 필수항목은 req 추가 -->
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- // default -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 d_color_blue pt30 pb15">테이블 기본형(type2)</strong>
+
+  <!-- 설명 -->
+  <ul class="d_list type2 pb20">
+    <li>테이블 2번째 색상 타입은 <strong>.d_tbl_comm.type2</strong></li>
+    <li>행 타입과 열 타입 및 혼합형 모두 적용 가능합니다.</li>
+  </ul>
+  <!-- // 설명 -->
+  
+  <!-- 실제 코드 -->
+  <div class="d_align_wrap gap_30 reverse">
+    <!-- table type2 -->
+    <table class="d_tbl_comm type2">
+      <caption>테이블 제목</caption>
+      <colgroup>
+        <col style="width: 33.33%">
+        <col style="width: 33.33%">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">th : mddium<em class="req">*</em><!-- 필수항목은 req 추가 --></th>
+          <th scope="col">#232323</th>
+          <th scope="col">텍스트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>td : regular</td>
+          <td>#616161</td>
+          <td>텍스트</td>
+        </tr>
+        <tr>
+          <td rowspan="2">td : regular</td>
+          <td>.d_tbl_comm.type2 테이블은 색상타입2 입니다.</td>
+          <td>텍스트</td>
+        </tr>
+        <tr>
+          <td>#616161</td>
+          <td>일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십일이삼사오육칠팔구십</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- // table type2 -->
+
+    <!-- table type2 -->
+    <table class="d_tbl_comm type2">
+      <caption>테이블 제목</caption>
+      <colgroup>
+        <col style="width: 25%">
+        <col style="width: 25%">
+        <col style="width: 25%">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="row">th : medium</th>
+          <th scope="col">th : medium</th>
+          <th scope="col">th : #232323</th>
+          <th scope="col">th : 텍스트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">#232323</th>
+          <td>.d_tbl_comm 테이블은 row, col 타입 및 혼합형 모두 적용 됩니다.</td>
+          <td>td : #616161</td>
+          <td>td : 텍스트</td>
+        </tr>
+        <tr>
+          <th scope="row" rowspan="2">텍스트</th>
+          <td>.d_tbl_comm.type2 테이블은 색상타입2 입니다.</td>
+          <td>td : #616161</td>
+          <td>td : 텍스트</td>
+        </tr>
+        <tr>
+          <td>td : regular</td>
+          <td>td : #616161</td>
+          <td>td : 텍스트</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- // table type2 -->
+  </div>
+  <!-- // 실제 코드 -->
+
+  
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- table type2 -->
+    <table class="d_tbl_comm type2">
+      <caption>테이블 제목</caption>
+      <colgroup>
+        <col style="width: 20%">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <em class="req">*</em><!-- 필수항목은 req 추가 -->
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- // table type2 -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+  <strong class="g-tit3 d_color_blue pt30 pb15">게시판 타입</strong>
+
+  <!-- 설명 -->
+  <ul class="d_list type2 pb20">
+    <li>
+      모바일 스타일로 변경되는 시점을 지정하려면 <span class="fw700 d_color_red">data-breakpoint</span> 속성에 작성
+      <ul class="d_list type5">
+        <li>Ex. [data-breakpoint="1024"] 요소는 브라우저 너비가 1024px 이상이면 min-breakpoint 클래스가, 미만이면 max-breakpoint 클래스가 적용되어 스타일이 조정됩니다.</li>
+      </ul>
+    </li>
+    <li><span class="d_color_red fw700">.type_board</span> 클래스를 추가하여 게시판 타입 적용</li>
+    <li><span class="d_color_red fw700">td에 data-title 속성을 추가</span>하여 각 <span class="d_color_red fw700">컬럼 명을 기입</span>(모바일 대응 위해)</li>
+    <li><span class="d_color_red fw700">빈 셀</span>일 경우 <span class="d_color_red fw700">data-title 속성 제거 필수!</span></li>
+    <li>제목 셀에는 <span class="d_color_red fw700">.subject</span> 클래스 추가 필요</li>
+  </ul>
+  <!-- // 설명 -->
+  
+  <!-- 실제 코드 -->
+  <table class="d_tbl_comm type_board" data-breakpoint="1024">
+    <caption>게시판 제목</caption>
+    <colgroup>
+      <col style="width: 8%">
+      <col>
+      <col style="width: 20%">
+      <col style="width: 50px">
+      <col style="width: 12%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">번호</th>
+        <th scope="col">제목</th>
+        <th scope="col">시작일/종료일</th>
+        <th scope="col">파일</th>
+        <th scope="col">상태</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-title="번호">
+          <span class="ico_status ico_status_noti">공지</span>
+        </td>
+        <td data-title="제목" class="subject">
+          <i class="fa-solid fa-lock" title="비밀글"></i>
+          제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+        </td>
+        <td data-title="시작일/종료일">
+          2025. 02. 05. ~ 2025. 02. 07.
+        </td>
+        <td></td><!-- 빈 셀일 경우 data-title 속성 제거 필수! -->
+        <td data-title="상태">
+          <span class="ico_status d_bg_blue">진행중</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td data-title="번호">
+          <span class="ico_status ico_status_noti">공지</span>
+        </td>
+        <td data-title="제목" class="subject">
+          <i class="fa-solid fa-lock" title="비밀글"></i>
+          제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+        </td>
+        <td data-title="시작일/종료일">
+          2025. 02. 05. ~ 2025. 02. 07.
+        </td>
+        <td data-title="파일">
+          <a href="#none">
+            <i class="far fa-file"></i>
+          </a>
+        </td>
+        <td data-title="상태">
+          <span class="ico_status d_bg_green">답변완료</span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td data-title="번호">2</td>
+        <td data-title="제목" class="subject">
+          제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+        </td>
+        <td data-title="시작일/종료일">
+          2025. 02. 05. ~ 2025. 02. 07.
+        </td>
+        <td data-title="파일">
+          <a href="#none">
+            <i class="far fa-file"></i>
+          </a>
+        </td>
+        <td data-title="상태">
+          <span class="ico_status d_bg_black">기간종료</span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td data-title="번호">1</td>
+        <td data-title="제목" class="subject">
+          <a href="#none">
+            <i class="fa-solid fa-lock-keyhole"></i>
+            제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+          </a>
+        </td>
+        <td data-title="시작일/종료일">
+          2025. 02. 05. ~ 2025. 02. 07.
+        </td>
+        <td data-title="파일">
+          <a href="#none">
+            <i class="far fa-file"></i>
+          </a>
+        </td>
+        <td data-title="상태">
+          <span class="ico_status d_bg_orange">대기</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <table class="d_tbl_comm type_board" data-breakpoint="1024" style="--noti-color: red"><!-- 이곳에 공지사항 컬러 변수 설정 -->
+      <caption>게시판 제목</caption>
+      <colgroup>
+        <col style="width: 8%">
+        <col>
+        <col style="width: 20%">
+        <col style="width: 50px">
+        <col style="width: 12%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">번호</th>
+          <th scope="col">제목</th>
+          <th scope="col">시작일/종료일</th>
+          <th scope="col">파일</th>
+          <th scope="col">상태</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-title="번호">
+            <span class="ico_status ico_status_noti">공지</span>
+          </td>
+          <td data-title="제목" class="subject">
+            <i class="fa-solid fa-lock" title="비밀글"></i>
+            제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+          </td>
+          <td data-title="시작일/종료일">
+            2025. 02. 05. ~ 2025. 02. 07.
+          </td>
+          <td></td><!-- 빈 셀일 경우 data-title 속성 제거 필수! -->
+          <td data-title="상태">
+            <span class="ico_status d_bg_blue">진행중</span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td data-title="번호">
+            <span class="ico_status ico_status_noti">공지</span>
+          </td>
+          <td data-title="제목" class="subject">
+            <i class="fa-solid fa-lock" title="비밀글"></i>
+            제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+          </td>
+          <td data-title="시작일/종료일">
+            2025. 02. 05. ~ 2025. 02. 07.
+          </td>
+          <td data-title="파일">
+            <a href="#none">
+              <i class="far fa-file"></i>
+            </a>
+          </td>
+          <td data-title="상태">
+            <span class="ico_status d_bg_green">답변완료</span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td data-title="번호">2</td>
+          <td data-title="제목" class="subject">
+            제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+          </td>
+          <td data-title="시작일/종료일">
+            2025. 02. 05. ~ 2025. 02. 07.
+          </td>
+          <td data-title="파일">
+            <a href="#none">
+              <i class="far fa-file"></i>
+            </a>
+          </td>
+          <td data-title="상태">
+            <span class="ico_status d_bg_black">기간종료</span>
+          </td>
+        </tr>
+        
+        <tr>
+          <td data-title="번호">1</td>
+          <td data-title="제목" class="subject">
+            <a href="#none">
+              <i class="fa-solid fa-lock-keyhole"></i>
+              제목입니다. 하나둘삼넷오여섯칠팔아홉공 공아홉팔칠여섯오넷삼둘하나
+            </a>
+          </td>
+          <td data-title="시작일/종료일">
+            2025. 02. 05. ~ 2025. 02. 07.
+          </td>
+          <td data-title="파일">
+            <a href="#none">
+              <i class="far fa-file"></i>
+            </a>
+          </td>
+          <td data-title="상태">
+            <span class="ico_status d_bg_orange">대기</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/list.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>목록</a>
+  <a href="<%= _src %>html/components/compo/input.html" class="g-bottom-link">인풋<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

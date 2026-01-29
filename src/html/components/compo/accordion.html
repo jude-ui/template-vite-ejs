@@ -1,0 +1,483 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'accordion', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/accordion.html">아코디언</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">아코디언</h3>
+
+<strong class="g-tit3 d_color_blue">아코디언 기본</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>기본 아코디언 클래스 <strong class="d_color_red">.d_list_accordion</strong></li>
+  <li>토글 오픈시 다른 아코디언이 닫히지 않도록 별도로 토글시키고 싶을 경우 ul 태그에 <strong class="d_color_teal">data-toggle-mode="each"</strong> 속성을 추가</li>
+  <li>순서가 있는 아코디언이면 <strong class="d_color_red">ol</strong> 태그를, 순서가 없는 아코디언이면 <strong class="d_color_red">ul</strong> 태그를 사용해 주세요.</li>
+  <li>.d_cont_desc 안에는 자유롭게 컨텐츠를 추가 가능</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_accordion list_acc"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+      <a href="#none" class="d_btn d_btn_blue sm mt5">작은 링크</a>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_accordion"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<strong class="g-tit3 d_color_blue">아코디언 type2</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>기본 아코디언 클래스 <strong class="d_color_red">.d_list_accordion.type2</strong></li>
+  <li>순서가 있는 아코디언이면 <strong class="d_color_red">ol</strong> 태그를, 순서가 없는 아코디언이면 <strong class="d_color_red">ul</strong> 태그를 사용해 주세요.</li>
+  <li>.d_cont_desc 안에는 자유롭게 컨텐츠를 추가 가능</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_accordion type2"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_accordion type2"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<strong class="g-tit3 d_color_blue">아코디언 type3</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>type2에서 Q, A가 추가된 타입</li>
+  <li>기본 아코디언 클래스 <strong class="d_color_red">.d_list_accordion.type3</strong></li>
+  <li>순서가 있는 아코디언이면 <strong class="d_color_red">ol</strong> 태그를, 순서가 없는 아코디언이면 <strong class="d_color_red">ul</strong> 태그를 사용해 주세요.</li>
+  <li>.d_cont_desc 안에는 자유롭게 컨텐츠를 추가 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 90px">
+      <col style="width: 90px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="2">공통</th>
+        <td class="tl"><span class="d_color_black">--txt-q</span></td>
+        <td>'Q'</td>
+        <td class="tl">타이틀 원 아이콘 텍스트</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--txt-a</span></td>
+        <td>'A'</td>
+        <td class="tl">내용 원 아이콘 텍스트</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_accordion type3"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_accordion type3" style="--txt-q: 'Q'"><!-- 전체 적용시 이곳에 --><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+      <li style="--txt-q: 'Q'"><!-- 각각 적용시 이곳에 -->
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">아코디언 type2 sm</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>type2의 폰트 작은 버전</li>
+  <li>기본 아코디언 클래스 <strong class="d_color_red">.d_list_accordion.type2.sm</strong></li>
+  <li>순서가 있는 아코디언이면 <strong class="d_color_red">ol</strong> 태그를, 순서가 없는 아코디언이면 <strong class="d_color_red">ul</strong> 태그를 사용해 주세요.</li>
+  <li>.d_cont_desc 안에는 자유롭게 컨텐츠를 추가 가능</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_accordion type2 sm"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_accordion type2 sm"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">아코디언 type3 sm</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>type3의 폰트 작은 버전</li>
+  <li>기본 아코디언 클래스 <strong class="d_color_red">.d_list_accordion.type3.sm</strong></li>
+  <li>순서가 있는 아코디언이면 <strong class="d_color_red">ol</strong> 태그를, 순서가 없는 아코디언이면 <strong class="d_color_red">ul</strong> 태그를 사용해 주세요.</li>
+  <li>.d_cont_desc 안에는 자유롭게 컨텐츠를 추가 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 90px">
+      <col style="width: 90px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="2">공통</th>
+        <td class="tl"><span class="d_color_black">--txt-q</span></td>
+        <td>'Q'</td>
+        <td class="tl">타이틀 원 아이콘 텍스트</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--txt-a</span></td>
+        <td>'A'</td>
+        <td class="tl">내용 원 아이콘 텍스트</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<ul class="d_list_accordion type3 sm"><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+  <li>
+    <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+      이것은 아코디언 UI 입니다. 순서가 있는 아코디언이면 ol, 순서가 없는 아코디언이면 ul로 작성해 주세요.
+    </a>
+    <div class="d_cont_desc">
+      <strong class="block">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</strong>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <p class="pt5">아코디언 콘텐츠 내용 부분입니다. 자유롭게 작성해 주세요.</p>
+      <button type="button" class="d_btn d_btn_teal sm mt5">작은 버튼</button>
+    </div>
+  </li>
+</ul>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_accordion type3 sm" style="--txt-q: 'Q'"><!-- 전체 적용시 이곳에 --><!-- data-toggle-mode="each" 속성을 추가하여 별도로 토글 가능 -->
+      <li style="--txt-q: 'Q'"><!-- 각각 적용시 이곳에 -->
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+
+      <li>
+        <a href="#none" role="button" class="d_link_acc" aria-expanded="false">
+          아코디언 타이틀
+        </a>
+        <div class="d_cont_desc">
+          아코디언 내용
+        </div>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/textarea.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>텍스트에어리어</a>
+  <a href="<%= _src %>html/components/compo/loader.html" class="g-bottom-link">로더<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

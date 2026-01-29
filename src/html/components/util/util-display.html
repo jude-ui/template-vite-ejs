@@ -1,0 +1,56 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+  const removeUtilPrefix = (str) => {
+    if (str.startsWith('util-')) return str.slice(5);
+    return str;
+  }
+  const menuName = 'util-display';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName, // 파일명 입력
+  folderName: 'util',
+}) %>
+<%- include('/html/guide/layout/_head_util.html', {
+  menuName: removeUtilPrefix(menuName),
+}) %>
+
+<h3 class="g-tit2"><%= removeUtilPrefix(menuName) %></h3>
+<table class="g-tbl">
+  <caption class="screen_out">속성 표</caption>
+  <colgroup>
+    <col style="width: 35%">
+    <col>
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">클래스</th>
+      <th scope="col">속성</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr><td>.block</td><td>display: block</td></tr>
+      <tr><td>.inline</td><td>display: inline</td></tr>
+      <tr><td>.inline-block</td><td>display: inline-block</td></tr>
+
+      <tr><td>.flex</td><td>display: flex</td></tr>
+      <tr><td>.inline_flex</td><td>display: inline-flex</td></tr>
+
+      <tr><td>.table</td><td>display: table</td></tr>
+      <tr><td>.inline_table</td><td>display: inline-table</td></tr>
+      <tr><td>.table_cell</td><td>display: table-cell</td></tr>
+
+      <tr><td>.grid</td><td>display: grid</td></tr>
+      <tr><td>.inline_grid</td><td>display: inline-grid</td></tr>
+      <!-- // 2025-05-27 수정 끝 -->
+  </tbody>
+</table>
+
+
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

@@ -1,0 +1,54 @@
+.d_info_box{
+  --box-radius: 10px;
+  --deco-color: var(--d-color-blue-100);
+  --deco-width: 50px;
+  --deco-height: 50px;
+  position: relative;min-height: 140px;padding: 30px 40px;border-radius: var(--box-radius);border: 1px solid #ddd;background: #fff 40px 50% no-repeat;background-size: 90px 90px;box-sizing: border-box;word-wrap: break-word;word-break: break-all
+}
+a > .d_info_box{height: 100%}
+.d_info_box[class*=ico_]{padding-left: 170px}
+.d_info_box.deco:before, .d_info_box.deco:after{position: absolute;top:-1px;left: -1px;width: var(--deco-size, var(--deco-width));height: var(--deco-size, var(--deco-height));border-radius:var(--box-radius) 0 0 0;border:1px solid var(--deco-color);border-bottom:0;border-right: 0;box-sizing: border-box;content:''}
+.d_info_box.deco:after{top:auto;left: auto;bottom:-1px;right: -1px;border-radius: 0 0 var(--box-radius) 0;border:1px solid var(--deco-color);border-top:0;border-left: 0}
+.d_info_box.bg{border-color: transparent;background-color: #F2F8F4}
+.d_info_box.dash{border-style: dashed;border-color: #C1D9B6}
+.d_info_box.dash:before, .d_info_box.dash:after{content:normal}
+.d_info_box.d_ico_info1{background-image: url(../../../images/components/ico_info1.png)}
+.d_info_box.d_ico_info2{background-image: url(../../../images/components/ico_info2.png)}
+.d_info_box.d_ico_info3{background-image: url(../../../images/components/ico_info3.png)}
+.d_info_box.d_ico_info4{background-image: url(../../../images/components/ico_info4.png)}
+.d_info_box.d_ico_info5{background-image: url(../../../images/components/ico_info5.png)}
+.d_info_box.d_ico_info6{background-image: url(../../../images/components/ico_info6.png)}
+.d_info_box.d_ico_info7{background-image: url(../../../images/components/ico_info7.png)}
+.d_info_box.d_ico_info8{background-image: url(../../../images/components/ico_info8.png)}
+.d_box_wrap{display:grid;gap: 25px;grid-template-columns: repeat(auto-fit, minmax(450px, 1fr))}
+
+// ---------------------- 세로 정렬이 되는 시점 ----------------------
+@media
+only screen and (max-width: 1800px) {
+  .d_box_wrap{gap: 20px}
+  .d_box_wrap.wrap4 .d_info_box{text-align: center;padding:30px;background-position: center 13px}
+  .d_box_wrap.wrap4 .d_info_box[class*=ico_]{padding-top: 114px}
+}
+@media
+only screen and (max-width: 1400px) {
+  .d_box_wrap {gap: 15px}
+  .d_box_wrap.wrap3 .d_info_box{text-align: center;padding:30px;background-position: center 13px}
+  .d_box_wrap.wrap3 .d_info_box[class*=ico_]{padding-top: 114px}
+}
+@media
+only screen and (max-width: 1000px) {
+  .d_box_wrap{gap: 10px}
+  .d_box_wrap .d_info_box{text-align: center;padding:30px;background-position: center 13px}
+  .d_box_wrap .d_info_box[class*=ico_]{padding-top: 114px}
+}
+@media
+only screen and (max-width: 768px) {
+  .d_box_wrap{gap: 8px}
+  .d_info_box{text-align: center;padding:30px;background-position: center 13px}
+  .d_info_box:before, .d_info_box:after{width: 55px;height: 55px}
+  .d_info_box[class*=ico]{padding: 114px 30px 30px}
+}
+@media
+only screen and (max-width: 490px) {
+  .d_box_wrap{grid-template-columns: 1fr}
+}

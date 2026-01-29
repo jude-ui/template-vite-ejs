@@ -1,0 +1,448 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'input', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/input.html">인풋</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">인풋</h3>
+<strong class="g-tit3 d_color_blue">상태</strong>
+<ul class="d_list type2">
+  <li><strong>disabled</strong> 또는 <strong>readonly</strong> 속성 추가하여 비활성화</li>
+</ul>
+
+<strong class="g-tit3 d_color_blue">크기</strong>
+<ul class="d_list type2">
+  <li>크기에 따라 xsm, sm, lg, xlg 등의 클래스를 추가하여 사용</li>
+  <li><span class="fw700">xsm</span> : 폰트 크기 12px / 최소 높이 28px</li>
+  <li><span class="fw700">sm</span> : 폰트 크기 14px / 최소 높이 35px</li>
+  <li class="d_color_red"><span class="fw700">기본값</span> : 폰트 크기 16px / 최소 높이 40px</li>
+  <li><span class="fw700">lg</span> : 폰트 크기 18px / 최소 높이 45px</li>
+  <li><span class="fw700">xlg</span> : 폰트 크기 20px / 최소 높이 50px</li>
+</ul>
+
+<div class="g-box-guide mt20">
+  <div class="d_align_wrap gap_10">
+    <input type="text" class="d_inp_comm xsm max_w_150" placeholder="xsm" title="">
+    <input type="text" class="d_inp_comm sm max_w_150" placeholder="sm" title="">
+    <input type="text" class="d_inp_comm max_w_150" placeholder="기본" title="">
+    <input type="text" class="d_inp_comm lg max_w_150" placeholder="lg" title="">
+    <input type="text" class="d_inp_comm xlg max_w_150" placeholder="xlg" title="">
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <input type="text" class="d_inp_comm xsm max_w_150" placeholder="" title="">
+    <input type="text" class="d_inp_comm sm max_w_150" placeholder="" title="">
+    <input type="text" class="d_inp_comm max_w_150" placeholder="" title="">
+    <input type="text" class="d_inp_comm lg max_w_150" placeholder="" title="">
+    <input type="text" class="d_inp_comm xlg max_w_150" placeholder="" title="">
+  </code></pre>
+</div>
+<!-- 2025-06-16 추가 끝 -->
+
+<strong class="g-tit3 d_color_blue">input error</strong>
+<ul class="d_list type2 pb20">
+  <li><strong class="d_color_danger">.error</strong> 클래스를 추가하여 border 색상 변경 가능</li>
+</ul>
+<div class="g-box-guide">
+  <input type="text" class="d_inp_comm error" placeholder="" title="">
+  <span class="d_txt_error">에러 메세지 일이삼사오</span>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <input type="text" class="d_inp_comm error" placeholder="" title="">
+    <span class="d_txt_error">에러 메세지 일이삼사오</span>
+  </code></pre>
+</div>
+
+<!-- input text / password -->
+<!-- 2025-06-16 수정 시작(text 타입과 password 타입 나눔) -->
+<!-- 설명 -->
+<strong class="g-tit3 d_color_blue">input text</strong>
+<ul class="d_list type2 pb20">
+  <li><strong>text</strong>, <strong>password</strong> 공통 스타일</li>
+  <li>기본 너비 100%</li>
+  <li>너비는 유틸리티 클래스를 이용하여 조정 (Ex. max_w_300)</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap gap_10 reverse">
+  <div class="d_align_wrap gap_10">
+    <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요">
+    <input type="text" class="d_inp_comm max_w_300" placeholder="내용을 입력하세요">
+    <input type="text" class="d_inp_comm max_w_300" placeholder="내용을 입력하세요" value="disabled" disabled>
+    <input type="text" class="d_inp_comm max_w_300" placeholder="내용을 입력하세요" value="readonly" readonly>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- input text -->
+    <input type="text" class="d_inp_comm" placeholder="내용을 입력하세요">
+    <input type="text" class="d_inp_comm max_w_300" placeholder="내용을 입력하세요">
+    <input type="text" class="d_inp_comm max_w_300" placeholder="내용을 입력하세요" disabled>
+    <input type="text" class="d_inp_comm max_w_300" placeholder="내용을 입력하세요" readonly>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue">input password</strong>
+<div class="d_align_wrap gap_10 reverse">
+  <div class="d_align_wrap gap_10">
+    <input type="password" class="d_inp_comm" placeholder="비밀번호를 입력하세요">
+    <input type="password" class="d_inp_comm max_w_300" placeholder="비밀번호를 입력하세요">
+    <input type="password" class="d_inp_comm max_w_300" placeholder="비밀번호를 입력하세요" value="123456" disabled>
+    <input type="password" class="d_inp_comm max_w_300" placeholder="비밀번호를 입력하세요" value="123456" readonly>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- input password -->
+    <input type="password" class="d_inp_comm" placeholder="비밀번호를 입력하세요">
+    <input type="password" class="d_inp_comm max_w_300" placeholder="비밀번호를 입력하세요">
+    <input type="password" class="d_inp_comm max_w_300" placeholder="비밀번호를 입력하세요" disabled>
+    <input type="password" class="d_inp_comm max_w_300" placeholder="비밀번호를 입력하세요" readonly>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<!-- // 2025-06-16 수정 끝(text 타입과 password 타입 나눔) -->
+
+
+
+
+
+
+
+<!-- input date -->
+<strong class="g-tit3 d_color_blue">input date</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>기본 너비 170px / max-wdith 변경하여 사용 / <strong>disabled</strong> 속성 추가하여 비활성화</li>
+  <li><strong class="d_color_red">xsm, sm, lg, xlg</strong> 클래스로 크기 조정 가능</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_align_wrap gap_10">
+  <div class="d_date_comm">
+    <input type="date" class="d_inp_comm"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+    <i class="fa-regular fa-calendar"></i>
+  </div>
+  <div class="d_date_comm">
+    <input type="date" class="d_inp_comm" value="2023-12-24" disabled><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+    <i class="fa-regular fa-calendar"></i>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_date_comm">
+      <input type="date" class="d_inp_comm"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+      <i class="fa-regular fa-calendar"></i>
+    </div>
+
+    <div class="d_date_comm">
+      <input type="date" class="d_inp_comm" value="2023-12-24" disabled><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+      <i class="fa-regular fa-calendar"></i>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<!-- input file -->
+<strong class="g-tit3 d_color_blue">input file</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>기본 너비 : 버튼 제외한 100% / disabled 속성 추가하여 비활성화</li>
+  <li>너비는 유틸리티 클래스를 이용하여 조정 (Ex. max_w_300)</li>
+  <li>버튼 및 input에 <strong class="d_color_red">xsm, sm, lg, xlg</strong> 클래스로 크기 조정 가능</li>
+</ul>
+<!-- // 설명 -->
+
+<!-- 실제 코드 -->
+<!-- 파일 그룹 1 -->
+<div class="d_item_file_group">
+  <strong class="d_txt_file">파일 1</strong>
+  
+  <div class="d_head_fileinfo">
+    <div class="d_file_name">
+      <i class="fal fa-paperclip"></i><a href="#none" download>파일명일이삼사오육칠팔구십</a>
+    </div>
+    <div class="d_item_choice check d_check_delete">
+      <input type="checkbox" id="fileDelete1" name="check">
+      <label for="fileDelete1">
+        <i class="fa-light fa-square"></i>첨부된 파일 삭제
+      </label>
+    </div>
+    <div class="d_item_choice check">
+      <input type="checkbox" id="inBody1" name="inBody">
+      <label for="inBody1">
+        <i class="fa-light fa-square"></i>본문에 등록
+      </label>
+    </div>
+  </div>
+  
+  <div class="d_file_add">
+    <div class="d_file_comm" inert>
+      <input type="file" id="addFile1" class="d_inp_file">
+      <label for="addFile1" class="d_btn d_btn_black sm">파일 선택</label>
+      <div class="d_group_filename">
+        <input type="text" class="d_inp_comm d_inp_name sm" readonly="readonly" placeholder="파일을 선택하세요." title="선택한 파일명">
+        <button type="button" class="d_file_delete" title="선택된 파일 삭제"><i class="fa-solid fa-circle-xmark"></i></button>
+      </div>
+    </div>
+    <input type="text" class="d_inp_comm sm" placeholder="첨부파일 설명을 입력해주세요." title="이미지의 대체텍스트 또는 동영상의 자막" value="기존 파일의 대체 텍스트 또는 자막 일이삼사 오육칠팔 구십">
+    <small class="d_txt_alt">파일이 이미지일경우 대체텍스트를 정의하고 동영상일경우 자막을 삽입합니다.</small>
+  </div>
+</div>
+<!-- // 파일 그룹 1 -->
+
+<!-- 파일 그룹 2 -->
+<div class="d_item_file_group">
+  <strong class="d_txt_file">파일 2</strong>
+  
+  <div class="d_head_fileinfo">
+    <div class="d_item_choice check">
+      <input type="checkbox" id="inBody2" name="inBody">
+      <label for="inBody2">
+        <i class="fa-light fa-square"></i>본문에 등록
+      </label>
+    </div>
+  </div>
+  
+  <div class="d_file_add">
+    <div class="d_file_comm"><!-- 신규 추가 ui는 inert 속성 제거 -->
+      <input type="file" id="addFile2" class="d_inp_file">
+      <label for="addFile2" class="d_btn d_btn_black sm">파일 선택</label>
+      <div class="d_group_filename">
+        <input type="text" class="d_inp_comm d_inp_name sm" readonly="readonly" placeholder="파일을 선택하세요." title="선택한 파일명">
+        <button type="button" class="d_file_delete" title="선택된 파일 삭제"><i class="fa-solid fa-circle-xmark"></i></button>
+      </div>
+    </div>
+    <input type="text" class="d_inp_comm sm" placeholder="첨부파일 설명을 입력해주세요." title="이미지의 대체텍스트 또는 동영상의 자막">
+    <small class="d_txt_alt">파일이 이미지일경우 대체텍스트를 정의하고 동영상일경우 자막을 삽입합니다.</small>
+  </div>
+</div>
+<!-- // 파일 그룹 2 -->
+<!-- // 실제 코드 -->
+
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 파일 그룹 1 -->
+    <div class="d_item_file_group">
+      <strong class="d_txt_file">파일 1</strong>
+      
+      <div class="d_head_fileinfo">
+        <div class="d_file_name">
+          <i class="fal fa-paperclip"></i><a href="#none" download>파일명일이삼사오육칠팔구십</a>
+        </div>
+        <div class="d_item_choice check d_check_delete">
+          <input type="checkbox" id="fileDelete" name="check">
+          <label for="fileDelete">
+            <i class="fa-light fa-square"></i>첨부된 파일 삭제
+          </label>
+        </div>
+        <div class="d_item_choice check">
+          <input type="checkbox" id="inBody" name="inBody">
+          <label for="inBody">
+            <i class="fa-light fa-square"></i>본문에 등록
+          </label>
+        </div>
+      </div>
+      
+      <div class="d_file_add">
+        <div class="d_file_comm" inert>
+          <input type="file" id="addFile" class="d_inp_file">
+          <label for="addFile" class="d_btn d_btn_black sm">파일 선택</label><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+          <div class="d_group_filename">
+            <input type="text" class="d_inp_comm d_inp_name sm" readonly="readonly" placeholder="파일을 선택하세요." title="선택한 파일명"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+            <button type="button" class="d_file_delete" title="선택된 파일 삭제"><i class="fa-solid fa-circle-xmark"></i></button>
+          </div>
+        </div>
+        <input type="text" class="d_inp_comm sm" placeholder="첨부파일 설명을 입력해주세요." title="이미지의 대체텍스트 또는 동영상의 자막" value="기존 파일의 대체 텍스트 또는 자막 일이삼사 오육칠팔 구십"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+        <small class="d_txt_alt">파일이 이미지일경우 대체텍스트를 정의하고 동영상일경우 자막을 삽입합니다.</small>
+      </div>
+    </div>
+    <!-- // 파일 그룹 1 -->
+
+    <!-- 파일 그룹 2 -->
+    <div class="d_item_file_group">
+      <strong class="d_txt_file">파일 2</strong>
+      
+      <div class="d_head_fileinfo">
+        <div class="d_item_choice check">
+          <input type="checkbox" id="inBody0" name="inBody">
+          <label for="inBody0">
+            <i class="fa-light fa-square"></i>본문에 등록
+          </label>
+        </div>
+      </div>
+      
+      <div class="d_file_add">
+        <div class="d_file_comm"><!-- 신규 추가 ui는 inert 속성 제거 -->
+          <input type="file" id="addFile0" class="d_inp_file">
+          <label for="addFile0" class="d_btn d_btn_black sm">파일 선택</label><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+          <div class="d_group_filename">
+            <input type="text" class="d_inp_comm d_inp_name sm" readonly="readonly" placeholder="파일을 선택하세요." title="선택한 파일명"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+            <button type="button" class="d_file_delete" title="선택된 파일 삭제"><i class="fa-solid fa-circle-xmark"></i></button>
+          </div>
+        </div>
+        <input type="text" class="d_inp_comm sm" placeholder="첨부파일 설명을 입력해주세요." title="이미지의 대체텍스트 또는 동영상의 자막"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+        <small class="d_txt_alt">파일이 이미지일경우 대체텍스트를 정의하고 동영상일경우 자막을 삽입합니다.</small>
+      </div>
+    </div>
+    <!-- // 파일 그룹 2 -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">input file - 간략 버전</strong>
+
+<div class="blind"><input type="file" id="fileSingle" class="d_inp_comm"></div>
+<label for="fileSingle" class="d_btn d_btn_black cursor_pointer">파일 등록</label>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="blind"><input type="file" id="" class="d_inp_comm"></div>
+    <label for="" class="d_btn d_btn_black cursor_pointer">파일 등록</label>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+
+<strong class="g-tit3 d_color_blue">Counter</strong>
+<ul class="d_list type2 pb20">
+  <li>-, + 버튼을 통해 숫자 입력</li>
+  <li>input에 <em class="g-emph">min</em> 또는 <em class="g-emph">max</em> 속성을 통해 최소, 최대 값을 지정 가능</li>
+  <li><strong class="d_color_red">xsm, sm, lg, xlg</strong> 클래스로 크기 조정 가능</li>
+</ul>
+
+<div class="d_align_wrap gap_10">
+  <div class="d_counter_check">
+    <button type="button" class="btn_minus" title="숫자 감소">-</button>
+    <input type="number" class="num_count" min="-10" max="20" value="-10" title="설정한 숫자">
+    <button type="button" class="btn_plus" title="숫자 증가">+</button>
+  </div>
+  <div class="d_counter_check">
+    <button type="button" class="btn_minus" title="숫자 감소">-</button>
+    <input type="number" class="num_count" min="-5" max="15" value="-5" title="설정한 숫자">
+    <button type="button" class="btn_plus" title="숫자 증가">+</button>
+  </div>
+  <div class="d_counter_check">
+    <button type="button" class="btn_minus" title="숫자 감소">-</button>
+    <input type="number" class="num_count" min="0" max="10" value="0" title="설정한 숫자">
+    <button type="button" class="btn_plus" title="숫자 증가">+</button>
+  </div>
+  <div class="d_counter_check">
+    <button type="button" class="btn_minus" title="숫자 감소">-</button>
+    <input type="number" class="num_count" min="5" max="15" value="5" title="설정한 숫자">
+    <button type="button" class="btn_plus" title="숫자 증가">+</button>
+  </div>
+  <div class="d_counter_check">
+    <button type="button" class="btn_minus" title="숫자 감소">-</button>
+    <input type="number" class="num_count" min="10" max="20" value="10" title="설정한 숫자">
+    <button type="button" class="btn_plus" title="숫자 증가">+</button>
+  </div>
+</div>
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_counter_check"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+      <button type="button" class="btn_minus" title="숫자 감소">-</button>
+      <input type="number" class="num_count" min="0" max="10" value="0" title="설정한 숫자">
+      <button type="button" class="btn_plus" title="숫자 증가">+</button>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue">Label Input</strong>
+<ul class="d_list type2 pb20">
+  <li><strong class="d_color_red">xsm, sm, lg, xlg</strong> 클래스로 크기 조정 가능</li>
+</ul>
+
+<strong class="block g-tit4 pb5">라벨 기본 타입</strong>
+<div class="d_group_inplab">
+  <label for="inpLab1" class="d_lab_tit">일이삼사오육칠팔구십</label>
+  <input type="text" id="inpLab1" class="d_inp_comm">
+</div>
+
+
+
+<strong class="block g-tit4 pt20 pb5">라벨 아웃라인 타입</strong>
+<div class="d_group_inplab type_outline">
+  <label for="inpLab2" class="d_lab_tit">일이삼사오육칠팔구십</label>
+  <input type="text" id="inpLab2" class="d_inp_comm">
+</div>
+
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_group_inplab">
+      <label for="" class="d_lab_tit">일이삼사오육칠팔구십</label>
+      <input type="text" id="" class="d_inp_comm"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+    </div>
+
+    <div class="d_group_inplab type_outline"><!-- 아웃라인 타입은 type_outline 클래스 추가 -->
+      <label for="" class="d_lab_tit">일이삼사오육칠팔구십</label>
+      <input type="text" id="" class="d_inp_comm"><!-- 크기 조정 클래스 추가 가능(xsm, sm, lg, xlg) -->
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/table.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>테이블</a>
+  <a href="<%= _src %>html/components/compo/select.html" class="g-bottom-link">셀렉트 박스<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

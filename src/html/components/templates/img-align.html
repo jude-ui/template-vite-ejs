@@ -1,0 +1,280 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'img-align', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/img-align.html">이미지 정렬</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">이미지 정렬</h3>
+
+<strong class="g-tit3 d_color_blue">1. 이미지 정렬</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li><strong class="d_color_red">.d_img_box</strong> 클래스를 사용한 요소로 이미지 태그를 감싸서 사용</li>
+  <li>이미지는 기본 수평 중앙 정렬</li>
+  <li>좌우 정렬은 <span class="d_color_teal">j_start, j_end</span> 등의 유틸리티 클래스로 정렬</li>
+  <li>이미지의 최대 너비는 100%</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_img_box">
+  <img src="https://placehold.co/200x123" alt="">
+</div>
+<hr class="d_line_bar">
+<div class="d_img_box j_start">
+  <img src="https://placehold.co/200x123" alt="">
+</div>
+<hr class="d_line_bar">
+<div class="d_img_box j_end">
+  <img src="https://placehold.co/200x123" alt="">
+</div>
+<hr class="d_line_bar">
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_img_box"><!-- default -->
+      <img src="https://placehold.co/200x123" alt="">
+    </div>
+    
+    <div class="d_img_box j_start"><!-- 좌측 정렬 -->
+      <img src="https://placehold.co/200x123" alt="">
+    </div>
+
+    <div class="d_img_box j_end"><!-- 우측 정렬 -->
+      <img src="https://placehold.co/200x123" alt="">
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue pt30">2. 여러개의 이미지 정렬</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>2개 이상의 이미지를 사용할 땐 기본 <span class="d_color_red">수평 중앙</span>, <span class="d_color_red">수직 상단</span>으로 정렬됨</li>
+  <li>이미지들의 정렬은 <span class="d_color_teal">.j_start, .a_center</span> 등의 유틸리티 클래스로 정렬</li>
+  <li>이미지들 간의 <span class="d_color_red">기본 gap은 20px</span></li>
+  <li>
+    모바일
+    <ul class="d_list type5">
+      <li>이미지 2개 이상일 때 너비 공간이 부족하면 다음 줄로 내려감</li>
+    </ul>
+  </li>
+  <li>
+    PC
+    <ul class="d_list type5">
+      <li>1024px 이상부터 이미지들은 모두 수평 정렬됨</li>
+      <li>공간이 부족할 경우 이미지들이 비율 유지한채 축소됨</li>
+    </ul>
+  </li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_img_box">
+  <img src="https://placehold.co/500x223" alt="">
+  <img src="https://placehold.co/600x123" alt="">
+</div>
+
+<hr class="d_line_bar">
+
+<div class="d_img_box a_center">
+  <img src="https://placehold.co/100x200" alt="">
+  <img src="https://placehold.co/200x123" alt="">
+</div>
+
+<hr class="d_line_bar">
+
+<div class="d_img_box a_end">
+  <img src="https://placehold.co/200x220" alt="">
+  <img src="https://placehold.co/200x100" alt="">
+</div>
+<hr class="d_line_bar">
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_img_box">
+      <img src="https://placehold.co/500x223" alt="">
+      <img src="https://placehold.co/600x123" alt="">
+    </div>
+    
+    <div class="d_img_box a_center">
+      <img src="https://placehold.co/100x200" alt="">
+      <img src="https://placehold.co/200x123" alt="">
+    </div>
+    
+    <div class="d_img_box a_end">
+      <img src="https://placehold.co/200x220" alt="">
+      <img src="https://placehold.co/200x100" alt="">
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue pt30">3. 이미지와 컨텐츠 정렬</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>컨텐츠를 이미지와 배치할 땐 컨텐츠들은 <span class="d_color_red">.d_cont_img</span> 구조로 감싸서 사용</li>
+  <li>이미지를 <span class="d_color_red">.d_img_box로 한번 더 감싸면</span> 1024px 이상일 때 기본적으로 <span class="d_color_red">이미지의 최대 너비가 40%</span>로 제한됨</li>
+  <li>최대 너비를 <span class="d_color_red">px 단위로 제한</span>하려면 <span class="d_color_red">.max_w_400</span>과 같은 클래스로 활용 가능(<span class="d_color_teal">.max_w_ 와 같은 클래스 사용시 모바일에서도 최대 너비값이 적용되는 것을 주의할 것</span>)</li>
+  <li><span class="d_color_red">.d_info_box</span> 로 감싸서 활용 가능</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="d_img_box">
+  <img src="https://placehold.co/150x200" alt="">
+  <div class="d_cont_img">
+    <strong>타이틀입니다.</strong>
+    <p>내용입니다.</p>
+    <p>콘텐츠들은 .d_cont_img 구조로 감싸 주세요.</p>
+  </div>
+</div>
+
+<hr class="d_line_bar">
+
+<div class="d_img_box">
+  <div class="d_cont_img">
+    <strong>타이틀입니다.</strong>
+    <p>내용입니다.</p>
+    <p>콘텐츠들은 .d_cont_img 구조로 감싸 주세요.</p>
+  </div>
+  <img src="https://placehold.co/150x200" alt="">
+</div>
+
+<hr class="d_line_bar">
+
+<div class="d_img_box">
+  <div class="d_img_box">
+    <img src="https://placehold.co/700x200" alt="">
+  </div>
+  <div class="d_cont_img">
+    <strong>타이틀입니다.</strong>
+    <p>내용입니다.</p>
+    <p>이미지를 <span class="d_color_red">.d_img_box로 한번 더 감싸면</span> 1024px 이상일 때 <span class="d_color_red">이미지의 최대 너비가 40%</span>로 제한됨</p>
+  </div>
+</div>
+
+<hr class="d_line_bar">
+
+<div class="d_img_box">
+  <div class="d_img_box max_w_400">
+    <img src="https://placehold.co/700x200" alt="">
+    <img src="https://placehold.co/100x150" alt="">
+  </div>
+  <div class="d_cont_img">
+    <strong>타이틀입니다.</strong>
+    <p>내용입니다.</p>
+    <p>최대 너비를 <span class="d_color_red">px 단위로 제한</span>하려면 <span class="d_color_red">.max_w_400</span>과 같은 클래스로 활용 가능</p>
+  </div>
+</div>
+
+<hr class="d_line_bar">
+
+<div class="d_info_box bg">
+  <div class="d_img_box">
+    <div class="d_img_box max_w_400">
+      <img src="https://placehold.co/700x200" alt="">
+      <img src="https://placehold.co/100x150" alt="">
+    </div>
+    <div class="d_cont_img">
+      <strong>타이틀입니다.</strong>
+      <p>내용입니다.</p>
+      <p>최대 너비를 <span class="d_color_red">px 단위로 제한</span>하려면 <span class="d_color_red">.max_w_400</span>과 같은 클래스로 활용 가능</p>
+    </div>
+  </div>
+</div>
+
+<hr class="d_line_bar">
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+
+    <div class="d_img_box">
+      <img src="https://placehold.co/150x200" alt="">
+      <div class="d_cont_img">
+        <strong>타이틀입니다.</strong>
+        <p>내용입니다.</p>
+        <p>콘텐츠들은 .d_cont_img 구조로 감싸 주세요.</p>
+      </div>
+    </div>
+
+    <div class="d_img_box">
+      <div class="d_cont_img">
+        <strong>타이틀입니다.</strong>
+        <p>내용입니다.</p>
+        <p>콘텐츠들은 .d_cont_img 구조로 감싸 주세요.</p>
+      </div>
+      <img src="https://placehold.co/150x200" alt="">
+    </div>
+    
+    <div class="d_img_box">
+      <div class="d_img_box">
+        <img src="https://placehold.co/700x200" alt="">
+      </div>
+      <div class="d_cont_img">
+        <strong>타이틀입니다.</strong>
+        <p>내용입니다.</p>
+        <p>이미지를 <span class="d_color_red">.d_img_box로 한번 더 감싸면</span> 1024px 이상일 때 <span class="d_color_red">이미지의 최대 너비가 40%</span>로 제한됨</p>
+      </div>
+    </div>
+    
+    <div class="d_img_box">
+      <div class="d_img_box max_w_400">
+        <img src="https://placehold.co/700x200" alt="">
+        <img src="https://placehold.co/100x150" alt="">
+      </div>
+      <div class="d_cont_img">
+        <strong>타이틀입니다.</strong>
+        <p>내용입니다.</p>
+        <p>최대 너비를 <span class="d_color_red">px 단위로 제한</span>하려면 <span class="d_color_red">.max_w_400</span>과 같은 클래스로 활용 가능</p>
+      </div>
+    </div>
+
+    <div class="d_info_box bg">
+      <div class="d_img_box">
+        <div class="d_img_box max_w_400">
+          <img src="https://placehold.co/700x200" alt="">
+          <img src="https://placehold.co/100x150" alt="">
+        </div>
+        <div class="d_cont_img">
+          <strong>타이틀입니다.</strong>
+          <p>내용입니다.</p>
+          <p>최대 너비를 <span class="d_color_red">px 단위로 제한</span>하려면 <span class="d_color_red">.max_w_400</span>과 같은 클래스로 활용 가능</p>
+        </div>
+      </div>
+    </div>
+
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/layout.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>레이아웃</a>
+  <a href="<%= _src %>html/components/templates/step-box.html" class="g-bottom-link">스텝 박스<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

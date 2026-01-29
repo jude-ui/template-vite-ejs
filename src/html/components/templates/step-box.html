@@ -1,0 +1,386 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'step-box', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/step-box.html">스텝 박스</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">스텝 박스</h3>
+
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li><strong class="d_color_red">순서가 있는</strong> 스텝박스는 <strong class="d_color_red">ol</strong> 태그로, <strong class="d_color_blue">순서가 없는</strong> 스텝박스는 <strong class="d_color_blue">ul</strong> 태그로 구현</li>
+  <li>.d_list_step_comm 스텝 박스는 기본 세로 수직 정렬됨</li>
+  <li>2열 이상 스텝 박스들은 모바일에선 세로 수직 정렬이고, 768px 이상 부터 가로 수평 정렬됨</li>
+  <li>
+    <span class="d_color_red">2열, 3열, 4열</span> 등 열을 늘리고 싶을 땐 <span class="d_color_red">.d_list_step_comm.col2</span>는 2열, <span class="d_color_red">.d_list_step_comm.col3</span>는 3열과 같이 클래스를 추가하여 구현(총 10열까지 가능)
+  </li>
+  <li>li 안에 자유롭게 컨텐츠를 추가하여 활용 가능</li>
+</ul>
+<!-- // 설명 -->
+
+<!-- 실제 코드 -->
+<ol class="d_list_step_comm col4">
+  <% for( let i = 0; i < 4; i++ ) { %>
+    <li>
+      <strong>STEP 0<%= i + 1 %></strong>
+      <p class="pt15">
+        모집공고<br>및 신청접수
+      </p>
+    </li>
+  <% } %>
+</ol>
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    
+    <ol class="d_list_step_comm col4">
+      <li>
+        <strong>STEP 01</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>STEP 02</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>STEP 03</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>STEP 04</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+    </ol>
+    
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<%_
+  const arr = [
+    {p: '조회하기', txtBox: '영업자 신고번호, 대표자명'},
+    {p: '번호신청', txtBox: '전화번호 자동부여'},
+    {p: '안심콜 사용', txtBox: '전화번호 부여 후 즉시 사용가능'},
+    {p: '조회하기', txtBox: '영업자 신고번호, 대표자명'},
+    {p: '번호신청', txtBox: '전화번호 자동부여'},
+    {p: '안심콜 사용', txtBox: '전화번호 부여 후 즉시 사용가능'},
+  ];
+_%>
+<ol class="d_list_step_comm col3 mt50">
+  <% for( let i = 0; i < arr.length; i++ ) { %>
+  <li>
+    <strong>STEP 0<%- i + 1 %>.</strong>
+    <p class="pt15">
+      <%- arr[i].p %>
+    </p>
+    <div class="d_txt_box mt20"><%- arr[i].txtBox %></div>
+  </li>
+  <% } %>
+</ol>
+<div class="g-code-wrap">    
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+
+    <ol class="d_list_step_comm col3">
+      <li>
+        <strong>STEP 01.</strong>
+        <p class="pt15">
+          조회하기
+        </p>
+        <div class="d_txt_box mt20">영업자 신고번호, 대표자명</div>
+      </li>
+      <li>
+        <strong>STEP 02.</strong>
+        <p class="pt15">
+          번호신청
+        </p>
+        <div class="d_txt_box mt20">전화번호 자동부여</div>
+      </li>
+      <li>
+        <strong>STEP 03.</strong>
+        <p class="pt15">
+          안심콜 사용
+        </p>
+        <div class="d_txt_box mt20">전화번호 부여 후 즉시 사용가능</div>
+      </li>
+      <li>
+        <strong>STEP 04.</strong>
+        <p class="pt15">
+          조회하기
+        </p>
+        <div class="d_txt_box mt20">영업자 신고번호, 대표자명</div>
+      </li>
+      <li>
+        <strong>STEP 05.</strong>
+        <p class="pt15">
+          번호신청
+        </p>
+        <div class="d_txt_box mt20">전화번호 자동부여</div>
+      </li>
+      <li>
+        <strong>STEP 06.</strong>
+        <p class="pt15">
+          안심콜 사용
+        </p>
+        <div class="d_txt_box mt20">전화번호 부여 후 즉시 사용가능</div>
+      </li>
+    </ol>
+    
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<ul class="d_list_step_comm col4 mt50">
+  <li>
+    <strong>구정참여</strong>
+    <div class="d_txt_box2 mt15">주민</div>
+    <p class="pt10">온/오프라인 구정 주민참여</p>
+  </li>
+  <li>
+    <strong>포인트 신청</strong>
+    <div class="d_txt_box2 mt15">사업부서</div>
+    <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+  </li>
+  <li>
+    <strong>포인트 승인 및 관리</strong>
+    <div class="d_txt_box2 mt15">주민</div>
+    <ol class="d_list_desc">
+      <li>개인별 포인트 승인 및 누적 포인트 01</li>
+      <li>개인별 포인트 승인 및 누적 포인트 02</li>
+      <li>개인별 포인트 승인 및 누적 포인트 03</li>
+    </ol>
+  </li>
+  <li>
+    <strong>인센티브 신청 및 지급</strong>
+    <div class="d_txt_box2 mt15">주민</div>
+    <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+    <div class="d_txt_box2 mt20">관리부서</div>
+    <p class="pt10">인센티브 지급</p>
+  </li>
+</ul>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list_step_comm col4">
+      <li>
+        <strong>구정참여</strong>
+        <div class="d_txt_box2 mt15">주민</div>
+        <p class="pt10">온/오프라인 구정 주민참여</p>
+      </li>
+      <li>
+        <strong>포인트 신청</strong>
+        <div class="d_txt_box2 mt15">사업부서</div>
+        <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+      </li>
+      <li>
+        <strong>포인트 승인 및 관리</strong>
+        <div class="d_txt_box2 mt15">주민</div>
+        <ol class="d_list_desc">
+          <li>개인별 포인트 승인 및 누적 포인트 01</li>
+          <li>개인별 포인트 승인 및 누적 포인트 02</li>
+          <li>개인별 포인트 승인 및 누적 포인트 03</li>
+        </ol>
+      </li>
+      <li>
+        <strong>인센티브 신청 및 지급</strong>
+        <div class="d_txt_box2 mt15">주민</div>
+        <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+        <div class="d_txt_box2 mt20">관리부서</div>
+        <p class="pt10">인센티브 지급</p>
+      </li>
+    </ul>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<ol class="d_list_step_comm col4 mt50">
+  <% for( let i = 0; i < 4; i++ ) { %>
+  <li>
+    <strong>0<%- i + 1 %></strong>
+    <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+    <p class="mt15">모집공고<br>및 신청접수</p>
+  </li>
+  <% } %>
+</ol>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+
+    <ol class="d_list_step_comm col4">
+      <li>
+        <strong>01</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <p class="mt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>02</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <p class="mt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>03</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <p class="mt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>04</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <p class="mt15">모집공고<br>및 신청접수</p>
+      </li>
+    </ol>
+    
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<ul class="d_list_step_comm col4 mt50">
+  <li>
+    <strong>구정참여</strong>
+    <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+    <div class="d_txt_box2 mt10">주민</div>
+    <p class="pt10">온/오프라인 구정 주민참여</p>
+  </li>
+  <li>
+    <strong>포인트 신청</strong>
+    <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+    <div class="d_txt_box2 mt10">사업부서</div>
+    <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+  </li>
+  <li>
+    <strong>포인트 승인 및 관리</strong>
+    <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+    <div class="d_txt_box2 mt10">주민</div>
+    <ol class="d_list_desc">
+      <li>개인별 포인트 승인 및 누적 포인트 01</li>
+      <li>개인별 포인트 승인 및 누적 포인트 02</li>
+      <li>개인별 포인트 승인 및 누적 포인트 03</li>
+    </ol>
+  </li>
+  <li>
+    <strong>인센티브 신청 및 지급</strong>
+    <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+    <div class="d_txt_box2 mt10">주민</div>
+    <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+    <div class="d_txt_box2 mt20">관리부서</div>
+    <p class="pt10">인센티브 지급</p>
+  </li>
+</ul>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+
+    <ul class="d_list_step_comm col4">
+      <li>
+        <strong>구정참여</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <div class="d_txt_box2 mt10">주민</div>
+        <p class="pt10">온/오프라인 구정 주민참여</p>
+      </li>
+      <li>
+        <strong>포인트 신청</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <div class="d_txt_box2 mt10">사업부서</div>
+        <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+      </li>
+      <li>
+        <strong>포인트 승인 및 관리</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <div class="d_txt_box2 mt10">주민</div>
+        <ol class="d_list_desc">
+          <li>개인별 포인트 승인 및 누적 포인트 01</li>
+          <li>개인별 포인트 승인 및 누적 포인트 02</li>
+          <li>개인별 포인트 승인 및 누적 포인트 03</li>
+        </ol>
+      </li>
+      <li>
+        <strong>인센티브 신청 및 지급</strong>
+        <img src="https://www.placehold.co/123x123" class="mt10" alt="">
+        <div class="d_txt_box2 mt10">주민</div>
+        <p class="pt10">포인트 부여 기준에 따라<br>포인트 신청</p>
+        <div class="d_txt_box2 mt20">관리부서</div>
+        <p class="pt10">인센티브 지급</p>
+      </li>
+    </ul>
+    
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+<strong class="g-tit3 d_color_blue mt50">화살표 없는 스텝박스<span class="fs16 color1">(모든 스텝박스 적용 가능)</span></strong>
+
+<!-- 설명 -->
+<ul class="d_list type2 pb20">
+  <li>모든 스텝박스는 <span class="d_color_red">arrow_none</span> 클래스를 추가하여 화살표가 없는 스텝박스로 변경 가능</li>
+</ul>
+<!-- // 설명 -->
+
+<ul class="d_list_step_comm col4 arrow_none">
+  <li>
+    <strong>STEP 01</strong>
+    <p class="pt15">모집공고<br>및 신청접수</p>
+  </li>
+  <li>
+    <strong>STEP 02</strong>
+    <p class="pt15">모집공고<br>및 신청접수</p>
+  </li>
+  <li>
+    <strong>STEP 03</strong>
+    <p class="pt15">모집공고<br>및 신청접수</p>
+  </li>
+  <li>
+    <strong>STEP 04</strong>
+    <p class="pt15">모집공고<br>및 신청접수</p>
+  </li>
+</ul>
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+
+    <ul class="d_list_step_comm col4 arrow_none">
+      <li>
+        <strong>STEP 01</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>STEP 02</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>STEP 03</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+      <li>
+        <strong>STEP 04</strong>
+        <p class="pt15">모집공고<br>및 신청접수</p>
+      </li>
+    </ul>
+    
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/img-align.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>이미지 정렬</a>
+  <a href="<%= _src %>html/components/templates/form.html" class="g-bottom-link">폼<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

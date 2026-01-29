@@ -1,0 +1,238 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'list', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/list.html">목록</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">목록</h3>
+
+
+  <!-- 실제 코드 -->
+  <strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+  <div class="overflow_auto mb30">
+    <table class="d_tbl_comm xsm min_w_550">
+      <colgroup>
+        <col style="width: 120px">
+        <col style="width: 140px">
+        <col style="width: 120px">
+        <col>
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">플랫폼</th>
+          <th scope="col">변수명</th>
+          <th scope="col">기본값</th>
+          <th scope="col">설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 모바일 -->
+        <tr>
+          <th scope="row" rowspan="5">모바일</th>
+          <td class="tl"><span class="d_color_black">--point-color</span></td>
+          <td>.d_color_blue</td>
+          <td class="tl">블릿 또는 테두리 색상</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--font-size</span></td>
+          <td>12px</td>
+          <td class="tl">리스트 항목 폰트 사이즈</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--line-height</span></td>
+          <td>18px</td>
+          <td class="tl">리스트 항목 행간</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--gap</span></td>
+          <td>2px</td>
+          <td class="tl">리스트 항목 간 간격</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--list-gap</span></td>
+          <td>2px</td>
+          <td class="tl">하위 리스트 상단 간격</td>
+        </tr>
+        <!-- 1024px 이상 -->
+        <tr class="border_t_3 border_t_gray">
+          <th scope="row" rowspan="4">화면 1024px 이상</th>
+          <td class="tl"><span class="d_color_black">--1024-font-size</span></td>
+          <td>14px</td>
+          <td class="tl">리스트 항목 폰트 사이즈</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--1024-line-height</span></td>
+          <td>24px</td>
+          <td class="tl">리스트 항목 행간</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--1024-gap</span></td>
+          <td>4px</td>
+          <td class="tl">리스트 항목 간 간격</td>
+        </tr>
+        <tr>
+          <td class="tl"><span class="d_color_black">--1024-list-gap</span></td>
+          <td>4px</td>
+          <td class="tl">하위 리스트 상단 간격</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g-code-box">
+    <div class="d_align_wrap gap_16 reverse">
+      <div class="d_align_wrap reverse gap_10">
+        <strong class="g-tit3 d_color_blue">순서가 없는 목록(ul)</strong>
+        <ul class="d_list type1">
+          <li>1뎁스 목록 1뎁스 목록</li>
+          <li>
+            1뎁스 목록 1뎁스 목록
+            <ul class="d_list type2">
+              <li>
+                2뎁스 목록 2뎁스 목록
+                <ul class="d_list type3">
+                  <li>
+                    3뎁스 목록 3뎁스 목록
+                    <ul class="d_list type4">
+                      <li>
+                        4뎁스 목록 4뎁스 목록
+                        <ul class="d_list type5">
+                          <li>5뎁스 목록 5뎁스 목록</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>1뎁스 목록 1뎁스 목록</li>
+        </ul>
+
+        <strong class="g-tit3 d_color_blue pt25">순서가 없는 목록(ul)의 블릿 아이콘 타입</strong>
+        <ul class="d_list type1">
+          <li>목록 type1</li>
+        </ul>
+        <ul class="d_list type2">
+          <li>목록 type2</li>
+        </ul>
+        <ul class="d_list type3">
+          <li>목록 type3</li>
+        </ul>
+        <ul class="d_list type4">
+          <li>목록 type4</li>
+        </ul>
+        <ul class="d_list type5">
+          <li>목록 type5</li>
+        </ul>
+        <ul class="d_list type6">
+          <li>목록 type6</li>
+        </ul>
+        <ul class="d_list type7">
+          <li>목록 type7</li>
+        </ul>
+        <ul class="d_list type8">
+          <li>목록 type8</li>
+        </ul>
+        <ul class="d_list type9">
+          <li>목록 type9</li>
+        </ul>
+        <ul class="d_list type10">
+          <li>목록 type10</li>
+        </ul>
+        <ul class="d_list type11">
+          <li>목록 type11</li>
+        </ul>
+        <ul class="d_list type12">
+          <li>목록 type12</li>
+        </ul>
+        <ul class="d_list type13">
+          <li>목록 type13</li>
+        </ul>
+        <ul class="d_list type14">
+          <li>목록 type14</li>
+        </ul>
+        <ul class="d_list type15">
+          <li>목록 type15</li>
+        </ul>
+        
+        <strong class="g-tit3 d_color_blue pt25">순서가 있는 목록(ol)</strong>
+        <ol class="d_list">
+          <li><span class="num">1.</span>1뎁스 목록 1뎁스 목록</li>
+          <li><span class="num">2.</span>1뎁스 목록 1뎁스 목록</li>
+          <li>
+            <span class="num">3.</span>1뎁스 목록 1뎁스 목록
+            <ol class="d_list">
+              <li><span class="num">a.</span>2뎁스 목록 2뎁스 목록</li>
+              <li><span class="num">b.</span>2뎁스 목록 2뎁스 목록</li>
+              <li>
+                <span class="num">c.</span>2뎁스 목록 2뎁스 목록
+                <ol class="d_list">
+                  <li><span class="num">①</span>3뎁스 목록 3뎁스 목록</li>
+                  <li><span class="num">②</span>3뎁스 목록 3뎁스 목록</li>
+                </ol>
+              </li>
+              <li><span class="num">d.</span>2뎁스 목록 2뎁스 목록</li>
+            </ol>
+          </li>
+          <li><span class="num">4.</span>1뎁스 목록 1뎁스 목록</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <!-- // 실제 코드 -->
+
+  <!-- 설명 -->
+  <ul class="d_list type2 pt40">
+    <li>순서가 없는 목록(ul)의 <span class="fw700 d_color_red">블릿은 15가지 타입</span> (.type1 ~ .type15)</li>
+    <li>.type1 ~ .type3은 꽉찬 둥근원 (포인트 컬러, 검은색, 회색)</li>
+    <li>.type4 ~ .type6은 대쉬 (포인트 컬러, 검은색, 회색)</li>
+    <li>.type7 ~ .type9은 빈 둥근원 (포인트 컬러, 검은색, 회색)</li>
+    <li>.type10 ~ .type12은 꽉찬 사각형 (포인트 컬러, 검은색, 회색)</li>
+    <li>.type13 ~ .type15은 빈 사각형 (포인트 컬러, 검은색, 회색)</li>
+    <li>순서가 있는 목록<span class="fw700 d_color_red">(ol)의 넘버링은 .num 요소를 추가</span>하여 원하는 문자를 사용</li>
+  </ul>
+  <!-- // 설명 -->
+
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <ul class="d_list type1"><!-- 이곳에 type 클래스 추가 -->
+      <li>목록 목록 목록 목록</li>
+      <li>목록 목록 목록 목록</li>
+    </ul>
+
+    <!-- 순서가 있는 목록의 넘버링은 .num 요소를 추가하여 원하는 문자 사용 -->
+    <ol class="d_list">
+      <li><span class="num">1.</span>목록 목록 목록 목록</li>
+      <li><span class="num">2.</span>목록 목록 목록 목록</li>
+    </ol>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/tab.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>탭 메뉴</a>
+  <a href="<%= _src %>html/components/compo/table.html" class="g-bottom-link">테이블<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>

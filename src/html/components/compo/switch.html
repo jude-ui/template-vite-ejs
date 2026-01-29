@@ -1,0 +1,488 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'switch', // 파일명 입력
+  folderName: 'compo',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/compo/text.html">컴포넌트</a></li>
+  <li><a href="<%= _src %>html/components/compo/switch.html">스위치</a></li>
+</ul>
+<h2 class="g-tit">컴포넌트</h2>
+<p class="g-desc">컴포넌트는 작은 UI 조각 입니다.</p>
+<p class="g-desc d_color_red">※ 컴포넌트는 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">스위치</h3>
+
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>스위치는 on/off 상태를 토글하는 UI 요소입니다.</li>
+  <li><strong class="d_color_red">checked</strong> 상태에서 배경색과 노브 위치가 변경됩니다.</li>
+  <li>레이블 텍스트가 없는 경우, 단순히 레이블 내 텍스트를 제거하여 사용합니다. 별도의 클래스는 필요 없습니다.</li>
+  <li>에러 처리는 <strong class="d_color_red">error</strong> 클래스 추가하고 <strong class="d_color_blue">data-err-msg</strong> 속성에 숨김 텍스트로 메세지를 추가 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 140px">
+      <col style="width: 120px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="13">공통</th>
+        <td class="tl"><span class="d_color_black">--switch-width</span></td>
+        <td>36px</td>
+        <td class="tl">스위치의 너비</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--knob-size</span></td>
+        <td>14px</td>
+        <td class="tl">노브(손잡이)의 크기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--x-padding</span></td>
+        <td>4px</td>
+        <td class="tl">노브의 좌우 패딩</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--y-padding</span></td>
+        <td>4px</td>
+        <td class="tl">노브의 상하 패딩</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ani-duration</span></td>
+        <td>.3s</td>
+        <td class="tl">애니메이션 지속 시간</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--outer-padding</span></td>
+        <td>5px</td>
+        <td class="tl">레이블의 패딩</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-default-color</span></td>
+        <td>#D5D6DF</td>
+        <td class="tl">기본 배경 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--ico-checked-color</span></td>
+        <td>#4abc17</td>
+        <td class="tl">선택된 배경 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--lab-gap</span></td>
+        <td>8px</td>
+        <td class="tl">레이블과 아이콘 사이의 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--lab-font-size</span></td>
+        <td>16px</td>
+        <td class="tl">레이블의 폰트 크기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--lab-line-height</span></td>
+        <td>19px</td>
+        <td class="tl">레이블의 행간</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--lab-color</span></td>
+        <td>#575757</td>
+        <td class="tl">레이블의 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--lab-font-weight</span></td>
+        <td>500</td>
+        <td class="tl">레이블의 폰트 굵기</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<strong class="g-tit3 d_color_blue">스위치 (레이블 있음)</strong>
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse gap_10">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch1-1" name="switch" class="d_inp_switch">
+      <label for="switch1-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+    
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch1-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch1-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch1-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch1-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch1-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch1-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <div class="d_item_switch error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch1-5" name="switch" class="d_inp_switch">
+      <label for="switch1-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+    
+    <div class="d_item_switch error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch1-6" name="switch" class="d_inp_switch" checked>
+      <label for="switch1-6" class="d_lab_switch"><span class="ico_switch"></span>선택 + error</label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch1-1" name="switch" class="d_inp_switch">
+      <label for="switch1-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+
+    <!-- 선택된 상태 -->
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch1-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch1-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <!-- disabled 상태 -->
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch1-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch1-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <!-- checked + disabled 상태 -->
+    <div class="d_item_switch" style="--switch-width: 36px"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch1-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch1-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <!-- 에러 처리 -->
+    <div class="d_item_switch error" data-err-msg="선택은 필수입니다."><!-- 이 곳에서 error 클래스 추가 및 data-err-msg 메세지 추가 가능 -->
+      <input type="checkbox" id="switch1-5" name="switch" class="d_inp_switch">
+      <label for="switch1-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue">스위치 (레이블 없음)</strong>
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse gap_10">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch2-1" name="switch" class="d_inp_switch">
+      <label for="switch2-1" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+    
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch2-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch2-2" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch2-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch2-3" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <div class="d_item_switch">
+      <input type="checkbox" id="switch2-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch2-4" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <div class="d_item_switch error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch2-5" name="switch" class="d_inp_switch">
+      <label for="switch2-5" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+    
+    <div class="d_item_switch error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch2-6" name="switch" class="d_inp_switch" checked>
+      <label for="switch2-6" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch2-1" name="switch" class="d_inp_switch">
+      <label for="switch2-1" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <!-- 선택된 상태 -->
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch2-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch2-2" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <!-- disabled 상태 -->
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch2-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch2-3" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <!-- checked + disabled 상태 -->
+    <div class="d_item_switch"><!-- 이 곳에서 변수 속성 값 설정하여 커스텀 가능 -->
+      <input type="checkbox" id="switch2-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch2-4" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+
+    <!-- 에러 처리 -->
+    <div class="d_item_switch error" data-err-msg="선택은 필수입니다."><!-- 이 곳에서 error 클래스 추가 및 data-err-msg 메세지 추가 가능 -->
+      <input type="checkbox" id="switch2-5" name="switch" class="d_inp_switch">
+      <label for="switch2-5" class="d_lab_switch"><span class="ico_switch"></span></label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue">스위치 (right 타입 - 텍스트 왼쪽, 아이콘 오른쪽)</strong>
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse gap_10">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_switch right">
+      <input type="checkbox" id="switch3-1" name="switch" class="d_inp_switch">
+      <label for="switch3-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+    
+    <div class="d_item_switch right">
+      <input type="checkbox" id="switch3-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch3-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <div class="d_item_switch right">
+      <input type="checkbox" id="switch3-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch3-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <div class="d_item_switch right">
+      <input type="checkbox" id="switch3-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch3-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <div class="d_item_switch right error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch3-5" name="switch" class="d_inp_switch">
+      <label for="switch3-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+    
+    <div class="d_item_switch right error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch3-6" name="switch" class="d_inp_switch" checked>
+      <label for="switch3-6" class="d_lab_switch"><span class="ico_switch"></span>선택 + error</label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_switch right"><!-- right 클래스 추가 -->
+      <input type="checkbox" id="switch3-1" name="switch" class="d_inp_switch">
+      <label for="switch3-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+
+    <!-- 선택된 상태 -->
+    <div class="d_item_switch right"><!-- right 클래스 추가 -->
+      <input type="checkbox" id="switch3-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch3-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <!-- disabled 상태 -->
+    <div class="d_item_switch right"><!-- right 클래스 추가 -->
+      <input type="checkbox" id="switch3-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch3-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <!-- checked + disabled 상태 -->
+    <div class="d_item_switch right"><!-- right 클래스 추가 -->
+      <input type="checkbox" id="switch3-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch3-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <!-- 에러 처리 -->
+    <div class="d_item_switch right error" data-err-msg="선택은 필수입니다."><!-- right 클래스 추가 및 error 클래스 추가 및 data-err-msg 메세지 추가 가능 -->
+      <input type="checkbox" id="switch3-5" name="switch" class="d_inp_switch">
+      <label for="switch3-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue">스위치 (type_vertical - 세로형, 텍스트 하단)</strong>
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse gap_10">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_switch type_vertical">
+      <input type="checkbox" id="switch4-1" name="switch" class="d_inp_switch">
+      <label for="switch4-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+    
+    <div class="d_item_switch type_vertical">
+      <input type="checkbox" id="switch4-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch4-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <div class="d_item_switch type_vertical">
+      <input type="checkbox" id="switch4-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch4-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <div class="d_item_switch type_vertical">
+      <input type="checkbox" id="switch4-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch4-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <div class="d_item_switch type_vertical error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch4-5" name="switch" class="d_inp_switch">
+      <label for="switch4-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+    
+    <div class="d_item_switch type_vertical error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch4-6" name="switch" class="d_inp_switch" checked>
+      <label for="switch4-6" class="d_lab_switch"><span class="ico_switch"></span>선택 + error</label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_switch type_vertical"><!-- type_vertical 클래스 추가 -->
+      <input type="checkbox" id="switch4-1" name="switch" class="d_inp_switch">
+      <label for="switch4-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+
+    <!-- 선택된 상태 -->
+    <div class="d_item_switch type_vertical"><!-- type_vertical 클래스 추가 -->
+      <input type="checkbox" id="switch4-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch4-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <!-- disabled 상태 -->
+    <div class="d_item_switch type_vertical"><!-- type_vertical 클래스 추가 -->
+      <input type="checkbox" id="switch4-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch4-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <!-- checked + disabled 상태 -->
+    <div class="d_item_switch type_vertical"><!-- type_vertical 클래스 추가 -->
+      <input type="checkbox" id="switch4-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch4-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <!-- 에러 처리 -->
+    <div class="d_item_switch type_vertical error" data-err-msg="선택은 필수입니다."><!-- type_vertical 클래스 추가 및 error 클래스 추가 및 data-err-msg 메세지 추가 가능 -->
+      <input type="checkbox" id="switch4-5" name="switch" class="d_inp_switch">
+      <label for="switch4-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<strong class="g-tit3 d_color_blue">스위치 (type_vertical.bottom - 세로형, 아이콘 하단, 텍스트 상단)</strong>
+<!-- 실제 코드 -->
+<div class="d_align_wrap reverse gap_10">
+  <div class="d_align_wrap c_gap_30">
+    <div class="d_item_switch type_vertical bottom">
+      <input type="checkbox" id="switch5-1" name="switch" class="d_inp_switch">
+      <label for="switch5-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+    
+    <div class="d_item_switch type_vertical bottom">
+      <input type="checkbox" id="switch5-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch5-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <div class="d_item_switch type_vertical bottom">
+      <input type="checkbox" id="switch5-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch5-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <div class="d_item_switch type_vertical bottom">
+      <input type="checkbox" id="switch5-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch5-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <div class="d_item_switch type_vertical bottom error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch5-5" name="switch" class="d_inp_switch">
+      <label for="switch5-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+    
+    <div class="d_item_switch type_vertical bottom error" data-err-msg="선택은 필수입니다.">
+      <input type="checkbox" id="switch5-6" name="switch" class="d_inp_switch" checked>
+      <label for="switch5-6" class="d_lab_switch"><span class="ico_switch"></span>선택 + error</label>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <div class="d_item_switch type_vertical bottom"><!-- type_vertical bottom 클래스 추가 -->
+      <input type="checkbox" id="switch5-1" name="switch" class="d_inp_switch">
+      <label for="switch5-1" class="d_lab_switch"><span class="ico_switch"></span>미선택</label>
+    </div>
+
+    <!-- 선택된 상태 -->
+    <div class="d_item_switch type_vertical bottom"><!-- type_vertical bottom 클래스 추가 -->
+      <input type="checkbox" id="switch5-2" name="switch" class="d_inp_switch" checked>
+      <label for="switch5-2" class="d_lab_switch"><span class="ico_switch"></span>선택</label>
+    </div>
+
+    <!-- disabled 상태 -->
+    <div class="d_item_switch type_vertical bottom"><!-- type_vertical bottom 클래스 추가 -->
+      <input type="checkbox" id="switch5-3" name="switch" class="d_inp_switch" disabled>
+      <label for="switch5-3" class="d_lab_switch"><span class="ico_switch"></span>disabled</label>
+    </div>
+
+    <!-- checked + disabled 상태 -->
+    <div class="d_item_switch type_vertical bottom"><!-- type_vertical bottom 클래스 추가 -->
+      <input type="checkbox" id="switch5-4" name="switch" class="d_inp_switch" checked disabled>
+      <label for="switch5-4" class="d_lab_switch"><span class="ico_switch"></span>checked + disabled</label>
+    </div>
+
+    <!-- 에러 처리 -->
+    <div class="d_item_switch type_vertical bottom error" data-err-msg="선택은 필수입니다."><!-- type_vertical bottom 클래스 추가 및 error 클래스 추가 및 data-err-msg 메세지 추가 가능 -->
+      <input type="checkbox" id="switch5-5" name="switch" class="d_inp_switch">
+      <label for="switch5-5" class="d_lab_switch"><span class="ico_switch"></span>미선택 + error</label>
+    </div>
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/compo/radio.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>라디오</a>
+  <a href="<%= _src %>html/components/compo/textarea.html" class="g-bottom-link">텍스트에어리어<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>
+```

@@ -1,0 +1,1328 @@
+<%_
+  const depth = 2;
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const _src = '../'.repeat(depth + 1);
+  const _components = _src + 'components';
+  const _layout = '../../guide/layout/';
+  const _images = _src + 'images';
+_%>
+<%- include('/html/guide/layout/_head.html', { title: '컴포넌트 가이드' }) %>
+<%- include('/html/guide/layout/_content_top.html', {
+  _src,
+  menuName: 'img-slide', // 파일명 입력
+  folderName: 'templates',
+}) %>
+<ul class="g-breadcrumb">
+  <li><a href="/" title="홈"><i class="fa-solid fa-home"></i></a></li>
+  <li><a href="<%= _src %>html/guide/intro.html">디자인</a></li>
+  <li><a href="<%= _src %>html/components/templates/layout.html">템플릿</a></li>
+  <li><a href="<%= _src %>html/components/templates/img-slide.html">이미지 슬라이드</a></li>
+</ul>
+<h2 class="g-tit">템플릿</h2>
+<p class="g-desc">템플릿은 자주 사용하는 UI의 집합 또는 그룹 입니다.</p>
+<p class="g-desc d_color_red">※ 템플릿은 더 나은 사용자 경험을 위해 디자인에 따라 변경될 수도 있습니다.</p>
+
+<h3 class="g-tit2">이미지 슬라이드</h3>
+
+
+<!-- 설명 -->
+<ul class="d_list type2 pt30">
+  <li>슬라이드는 <a href="https://swiperjs.com/" class="d_color_blue underline" target="_blank">swiper.js (v11.2.10)</a>를 사용합니다.</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 170px">
+      <col style="width: 120px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="11">공통</th>
+        <td class="tl"><span class="d_color_black">--slide-width</span></td>
+        <td>400px</td>
+        <td class="tl">이미지 슬라이드 기본 너비</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-height</span></td>
+        <td>auto</td>
+        <td class="tl">이미지 슬라이드 높이값 (비율 고정 슬라이드 제외)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-btn-size</span></td>
+        <td>56px</td>
+        <td class="tl">슬라이드 좌우 버튼 크기 (너비와 높이 동일 설정 시)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-btn-width</span></td>
+        <td>56px</td>
+        <td class="tl">슬라이드 좌우 버튼 너비값</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-btn-height</span></td>
+        <td>56px</td>
+        <td class="tl">슬라이드 좌우 버튼 높이값</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-btn-icon-size</span></td>
+        <td>26px</td>
+        <td class="tl">슬라이드 좌우 버튼 아이콘 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-dots-gap</span></td>
+        <td>10px</td>
+        <td class="tl">슬라이드 페이징 버튼 사이 간격</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-dots-size</span></td>
+        <td>없음</td>
+        <td class="tl">슬라이드 페이징 버튼 크기 (너비, 높이 동시 적용할 시)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-dots-width</span></td>
+        <td>13px</td>
+        <td class="tl">슬라이드 페이징 버튼 너비값</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-dots-height</span></td>
+        <td>13px</td>
+        <td class="tl">슬라이드 페이징 버튼 높이값</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-dots-padding-top</span></td>
+        <td>20px</td>
+        <td class="tl">슬라이드와 페이징 버튼 사이 간격</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+
+<strong class="g-tit3 d_color_blue pb15">1. 기본 이미지 슬라이드(기본 너비 400px)</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>변경 가능한 공통 css 변수 속성은 <span class="d_color_red">.swiper</span> 요소에 인라인 스타일로 적용하여 사용</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x250" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x200" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x250" alt="">
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+  </div>
+  <div class="d_paging_slide"></div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://placehold.co/400x200" alt="">
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+      </div>
+      <div class="d_paging_slide"></div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+<strong class="g-tit3 d_color_blue pb10 pt60">1-1. 이미지 슬라이드(높이값 고정)</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>
+    <span class="d_color_red">--slide-height</span> 값을 이용해 슬라이드의 높이를 고정 가능
+    <ul class="d_list type8">
+      <li><span class="d_color_teal">슬라이드의 높이가 고정되면, 이미지는 비율을 유지하며 슬라이드 안에 맞게 조정되어 표시됩니다.</span> (CSS의 background-size: contain과 유사한 방식)</li>
+    </ul>
+  </li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 120px">
+      <col style="width: 120px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="1">공통</th>
+        <td class="tl"><span class="d_color_black">--slide-bg-color</span></td>
+        <td>#efefef</td>
+        <td class="tl">슬라이드 여백의 배경 색상</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide" style="--slide-height: 400px"><!-- 여기에 css 변수 설정 -->
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x180" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/160x250" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x250" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x200" alt="">
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide" style="--slide-height: 400px"><!-- 여기에 css 변수 설정 -->
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://placehold.co/400x180" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://placehold.co/160x250" alt="">
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+<strong class="g-tit3 d_color_blue pb10 pt60">1-2. 이미지 슬라이드(하단 페이징 제거)</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>하단 페이징 제거시 <span class="d_color_red">.d_paging_slide 요소 삭제</span></li>
+</ul>
+<!-- // 설명 -->
+<!-- slide -->
+<div class="swiper d_content_slide" style="--slide-height: 400px;--slide-bg-color: #775252">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x180" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/160x250" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x250" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://placehold.co/400x250" alt="">
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <!-- <div class="d_paging_slide"></div> -->
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide" style="--slide-height: 400px;--slide-bg-color: #775252">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://placehold.co/400x180" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://placehold.co/160x250" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <!-- <div class="d_paging_slide"></div> -->
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+<strong class="g-tit3 d_color_blue pb10 pt60">1-3. 링크가 있는 이미지 슬라이드</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>이미지에 링크를 넣을 땐 a 태그로 감싸서 사용</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <a href="#none">
+        <img src="https://placehold.co/400x250" alt="">
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <img src="https://placehold.co/400x250" alt="">
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <img src="https://placehold.co/400x250" alt="">
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <img src="https://placehold.co/400x250" alt="">
+      </a>
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <a href="#none">
+            <img src="https://placehold.co/400x250" alt="">
+          </a>
+        </div>
+        <div class="swiper-slide">
+          <a href="#none">
+            <img src="https://placehold.co/400x250" alt="">
+          </a>
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+
+<strong class="g-tit3 d_color_blue pb15 pt60">2. 이미지 비율 고정 가능 슬라이드(background-size: cover와 같이 대응 가능)</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>.d_content_slide 요소에 <span class="d_color_red fw700">.type_ratio 클래스를 추가</span> <span class="d_color_red">(기본값 비율 16 / 9)</span> 비율은 --slide-ratio 변수 값으로 조정 가능</li>
+  <li class="d_color_red">비율을 적용하기 때문에 어떤 이미지를 넣든 좌우 또는 상하가 잘릴 수 있습니다.</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 100px">
+      <col style="width: 100px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="1">공통</th>
+        <td class="tl"><span class="d_color_black">--slide-ratio</span></td>
+        <td>없음</td>
+        <td class="tl">슬라이드 이미지의 비율</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide type_ratio" style="--slide-ratio: 4 / 3">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="https://www.placehold.co/400x225" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://www.placehold.co/532x326" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://www.placehold.co/1000x100" alt="">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://www.placehold.co/532x326" alt="">
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide type_ratio" style="--slide-ratio: 4 / 3">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://www.placehold.co/400x225" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://www.placehold.co/532x326" alt="">
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+
+<strong class="g-tit3 d_color_blue pb15 pt60">3. 설명이 있는 이미지 슬라이드</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>.d_content_slide 요소에 <span class="d_color_red">.type_desc 클래스를 추가</span></li>
+  <li class="d_color_red">주의 : 비율 고정(.type_ratio) 클래스와 같이 쓸 수 없음</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 80px">
+      <col style="width: 180px">
+      <col style="width: 120px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="6">공통</th>
+        <td class="tl"><span class="d_color_black">--slide-desc-padding-top</span></td>
+        <td>10px</td>
+        <td class="tl">설명 문구 상단 패딩</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-font-weight</span></td>
+        <td>700</td>
+        <td class="tl">설명 문구 굵기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-font-size</span></td>
+        <td>16px</td>
+        <td class="tl">설명 문구 폰트 사이즈</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-line-height</span></td>
+        <td>20px</td>
+        <td class="tl">설명 문구 행간</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-color</span></td>
+        <td>#575757</td>
+        <td class="tl">설명 문구 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-line-number</span></td>
+        <td>1</td>
+        <td class="tl">설명 문구 줄 수 (높이 지정 및 초과 시 말줄임 처리)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide type_desc" style="--slide-desc-line-number: 2">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x250" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+      </div>
+    </div>
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x250" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+      </div>
+    </div>
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x250" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+      </div>
+    </div>
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://placehold.co/400x250" alt="">
+      </div>
+      <div class="d_cont_thumb">
+        <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide type_desc" style="--slide-desc-line-number: 2">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x250" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="d_wrap_thumb">
+            <img src="https://placehold.co/400x250" alt="">
+          </div>
+          <div class="d_cont_thumb">
+            <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+<strong class="g-tit3 d_color_blue pb15 pt60">3-1. 설명이 있고 링크가 있는 이미지 슬라이드</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>.d_wrap_thumb 과 .d_cont_thumb 을 a 태그로 감싸서 사용</li>
+  <li class="d_color_red">주의 : 비율 고정(.type_ratio) 클래스와 같이 쓸 수 없음</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide type_desc">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://placehold.co/400x250" alt="">
+        </div>
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide type_desc">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <a href="#none">
+            <div class="d_wrap_thumb">
+              <img src="https://placehold.co/400x250" alt="">
+            </div>
+            <div class="d_cont_thumb">
+              <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+            </div>
+          </a>
+        </div>
+        <div class="swiper-slide">
+          <a href="#none">
+            <div class="d_wrap_thumb">
+              <img src="https://placehold.co/400x250" alt="">
+            </div>
+            <div class="d_cont_thumb">
+              <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+
+<strong class="g-tit3 d_color_blue pb15 pt60">4. 설명이 이미지 하단에 위치한 이미지 슬라이드</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li class="d_color_red">(주의) : .type_desc 클래스 없음</li>
+  <li>
+    스타일 커스텀용 변수들(기본 슬라이드 변수들도 사용 가능)
+    <ul class="d_list type8">
+      <li><span class="fw700">[3. 설명이 있는 이미지 슬라이드]</span>에서 사용할 수 있는 --slide-desc... 관련 변수들 사용 가능</li>
+    </ul>
+  </li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://picsum.photos/400/250" alt="">
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://picsum.photos/400/250" alt="">
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://picsum.photos/400/250" alt="">
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-slide">
+      <div class="d_wrap_thumb">
+        <img src="https://picsum.photos/400/250" alt="">
+        <div class="d_cont_thumb">
+          <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<div class="g-code-wrap">
+  <!-- 코드 하이라이트 -->
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="d_wrap_thumb">
+            <img src="https://picsum.photos/400/250" alt="">
+            <div class="d_cont_thumb">
+              <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="d_wrap_thumb">
+            <img src="https://picsum.photos/400/250" alt="">
+            <div class="d_cont_thumb">
+              <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+  <!-- // 코드 하이라이트 -->
+</div>
+
+
+
+<strong class="g-tit3 d_color_blue pb15 pt60">4-1. 설명이 이미지 하단에 위치하고 링크가 있는 이미지 슬라이드</strong>
+<!-- 설명 -->
+<ul class="d_list type2 pb30">
+  <li>.d_wrap_thumb 을 a 태그로 감싸서 사용</li>
+</ul>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="swiper d_content_slide" style="--slide-desc-line-number: 2">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://picsum.photos/400/250" alt="">
+          <div class="d_cont_thumb">
+            <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://picsum.photos/400/250" alt="">
+          <div class="d_cont_thumb">
+            <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://picsum.photos/400/250" alt="">
+          <div class="d_cont_thumb">
+            <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none">
+        <div class="d_wrap_thumb">
+          <img src="https://picsum.photos/400/250" alt="">
+          <div class="d_cont_thumb">
+            <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+    <div class="d_paging_slide"></div>
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="swiper d_content_slide" style="--slide-desc-line-number: 2">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <a href="#none">
+            <div class="d_wrap_thumb">
+              <img src="https://picsum.photos/400/250" alt="">
+              <div class="d_cont_thumb">
+                <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="swiper-slide">
+          <a href="#none">
+            <div class="d_wrap_thumb">
+              <img src="https://picsum.photos/400/250" alt="">
+              <div class="d_cont_thumb">
+                <strong>일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십 일이삼사오육칠팔구십</strong>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+        <div class="d_paging_slide"></div>
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+
+<strong class="g-tit3 d_color_blue pt60">5. 설명이 긴 슬라이드 1</strong>
+<!-- 설명 -->
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 190px">
+      <col style="width: 140px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 공통 -->
+      <tr>
+        <th scope="row" rowspan="7">공통</th>
+        <td class="tl"><span class="d_color_black">--radius</span></td>
+        <td>10px</td>
+        <td class="tl">슬라이드 및 박스의 모서리 둥글기 (공통)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-long-txt-color</span></td>
+        <td>#fff</td>
+        <td class="tl">이미지 옆 설명글 텍스트 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-long-bg-color</span></td>
+        <td>#2292ab</td>
+        <td class="tl">이미지 옆 설명글 배경 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-long-line-style</span></td>
+        <td>solid</td>
+        <td class="tl">이미지 옆 설명글 사이 구분선 스타일 (1420px 이상 노출)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-long-line-color</span></td>
+        <td>#fff</td>
+        <td class="tl">이미지 옆 설명글 사이 구분선 색상 (1420px 이상 노출)</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-long-txt-color2</span></td>
+        <td>#575757</td>
+        <td class="tl">슬라이드 하단 설명글 텍스트 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--slide-desc-long-bg-color2</span></td>
+        <td>#f2f2f2</td>
+        <td class="tl">슬라이드 하단 설명글 배경 색상</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<!-- slide -->
+<div class="d_wrap_slide_desc_long">
+  <div class="d_group_slide">
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://www.placehold.co/700x400" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://www.placehold.co/700x400" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://www.placehold.co/700x400" alt="">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://www.placehold.co/700x400" alt="">
+        </div>
+      </div>
+    </div>
+    
+    <div class="d_nav_slide">
+      <strong class="blind">슬라이드 제어 버튼 모음</strong>
+      <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+      <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+      <span class="blind">페이지 정보</span>
+      <div class="d_paging_slide_txt"></div>
+    </div>
+
+    <div class="d_txt_desc">
+      <div class="d_align_wrap r_gap_10">
+        <strong>정월대보름 민속축제</strong>
+        <div class="cate">
+          <strong class="blind">관련 태그</strong>
+          <span>지역맛집</span>
+          <span>일이삼사</span>
+        </div>
+      </div>
+      <p>
+        광산구의 정월대보름축제는 잊혀져가는 우리 민족고유의 큰 행사인 대보름을 맞이해 벌이는 축제로 정월대보름 민속놀이가 외래문화에 밀려 차츰 사라져 가는 현실에서 공동체 문화를 수호하고 계승, 발전시키면서 어른들에게는 동심의 세계를 아이들에겐 우리의 전통민속놀이를 알리는 계기를 만드는 공동체 놀이의 자리이다.
+      </p>
+      <div class="d_txt_etc">
+        <i class="fa-solid fa-location-dot"></i>광주 광산구 첨단중앙로 182번길 39
+      </div>
+      <div class="d_txt_etc">
+        <i class="fa-solid fa-phone"></i>062-1234-1234
+      </div>
+    </div>
+  </div>
+  <!-- // d_group_slide -->
+
+  <div class="d_desc_slide_more">
+    광산구의 정월대보름축제는 잊혀져가는 우리 민족고유의 큰 행사인 대보름을 맞이해 벌이는 축제로 정월대보름 민속놀이가 외래문화에 밀려 차츰 사라져 가는 현실에서 공동체 문화를 수호하고 계승, 발전시키면서 어른들에게는 동심의 세계를 아이들에겐 우리의 전통민속놀이를 알리는 계기를 만드는 공동체 놀이의 자리이다.<br><br>
+    해마다 수천 명의 주민들이 보름달을 바라보며 소원을 비는 이 축제는 잊혀져가고 있는 전통문화를 보존, 발전시키고 지역민의 화합과 이웃사랑을 실천하기 위해 시작되었다. 각종 민속놀이를 비롯해 대망의 달집태우기와 소원을 써서 하늘로 날려 보내는 풍등 날리기는 대표적인 행사의 모습이라고 할 수 있다.<br><br>
+    정월대보름축제의 하이라이트는 바로 달집태우기. 사람들은 타는 달집을 보며 액운을 떨치고 저마다 마음 속 소원을 빈다.
+  </div>
+</div>
+<!-- // slide -->
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- slide -->
+    <div class="d_wrap_slide_desc_long">
+      <div class="d_group_slide">
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="https://www.placehold.co/700x400" alt="">
+            </div>
+            <div class="swiper-slide">
+              <img src="https://www.placehold.co/700x400" alt="">
+            </div>
+          </div>
+        </div>
+        
+        <div class="d_nav_slide">
+          <strong class="blind">슬라이드 제어 버튼 모음 test</strong>
+          <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+          <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+          <span class="blind">페이지 정보</span>
+          <div class="d_paging_slide_txt"></div>
+        </div>
+  
+        <div class="d_txt_desc">
+          <div class="d_align_wrap r_gap_10">
+            <strong>정월대보름 민속축제</strong>
+            <div class="cate">
+              <strong class="blind">관련 태그</strong>
+              <span>지역맛집</span>
+              <span>일이삼사</span>
+            </div>
+          </div>
+          <p>
+            광산구의 정월대보름축제는 잊혀져가는 우리 민족고유의 큰 행사인 대보름을 맞이해 벌이는 축제로 정월대보름 민속놀이가 외래문화에 밀려 차츰 사라져 가는 현실에서 공동체 문화를 수호하고 계승, 발전시키면서 어른들에게는 동심의 세계를 아이들에겐 우리의 전통민속놀이를 알리는 계기를 만드는 공동체 놀이의 자리이다.
+          </p>
+          <div class="d_txt_etc">
+            <i class="fa-regular fa-location-dot"></i>광주 광산구 첨단중앙로 182번길 39
+          </div>
+          <div class="d_txt_etc">
+            <i class="fa-regular fa-phone"></i>062-1234-1234
+          </div>
+        </div>
+      </div>
+      <!-- // d_group_slide -->
+
+      <div class="d_desc_slide_more">
+        광산구의 정월대보름축제는 잊혀져가는 우리 민족고유의 큰 행사인 대보름을 맞이해 벌이는 축제로 정월대보름 민속놀이가 외래문화에 밀려 차츰 사라져 가는 현실에서 공동체 문화를 수호하고 계승, 발전시키면서 어른들에게는 동심의 세계를 아이들에겐 우리의 전통민속놀이를 알리는 계기를 만드는 공동체 놀이의 자리이다.<br><br>
+        해마다 수천 명의 주민들이 보름달을 바라보며 소원을 비는 이 축제는 잊혀져가고 있는 전통문화를 보존, 발전시키고 지역민의 화합과 이웃사랑을 실천하기 위해 시작되었다. 각종 민속놀이를 비롯해 대망의 달집태우기와 소원을 써서 하늘로 날려 보내는 풍등 날리기는 대표적인 행사의 모습이라고 할 수 있다.<br><br>
+        정월대보름축제의 하이라이트는 바로 달집태우기. 사람들은 타는 달집을 보며 액운을 떨치고 저마다 마음 속 소원을 빈다.
+      </div>
+    </div>
+    <!-- // slide -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+<strong class="g-tit3 d_color_blue pb15 pt60">6. 하단 썸네일 네비게이션이 있는 슬라이드</strong>
+<!-- 설명 -->
+<ul class="d_list type2">
+  <li>하단 썸네일 네비게이션이 있는 슬라이드</li>
+  <li>메인 슬라이드와 하단 네비게이션 슬라이드를 <span class="color6">data-slide-id</span> 속성으로 연결</li>
+  <li>하단 네비게이션 슬라이드 없이 단독 사용 가능</li>
+  <li><span class="color6">div.swiper-slide</span> 요소를 a 태그로 변경하여 사용 가능</li>
+</ul>
+<strong class="block d_color_teal pt20 pb5">변경 가능한 공통 css 변수 속성</strong>
+<div class="overflow_auto mb30">
+  <table class="d_tbl_comm xsm min_w_650">
+    <colgroup>
+      <col style="width: 120px">
+      <col style="width: 190px">
+      <col style="width: 140px">
+      <col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">플랫폼</th>
+        <th scope="col">변수명</th>
+        <th scope="col">기본값</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">공통 (메인)</th>
+        <td class="tl"><span class="d_color_black">--slide-bg-color</span></td>
+        <td>#ECECEC</td>
+        <td class="tl">슬라이드 여백 색상</td>
+      </tr>
+      <tr>
+        <th scope="row" rowspan="2">공통 (네비게이션)</th>
+        <td class="tl"><span class="d_color_black">--nav-box-bg-color</span></td>
+        <td>#F1F1F1</td>
+        <td class="tl">네비게이션 박스 bg 색상</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--nav-box-bg-color</span></td>
+        <td>#FAFAFA</td>
+        <td class="tl">네비게이션 슬라이드 여백 색상</td>
+      </tr>
+      <!-- 공통 (.d_slide_description) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="1">M/Tablet (메인)</th>
+        <td class="tl"><span class="d_color_black">--slide-radius</span></td>
+        <td>5px</td>
+        <td class="tl">메인 슬라이드 둥글기</td>
+      </tr>
+      <!-- 공통 (.d_slide_nav_description) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="3">M/Tablet<br>(네비게이션)</th>
+        <td class="tl"><span class="d_color_black">--nav-box-radius</span></td>
+        <td>5px</td>
+        <td class="tl">네비게이션 슬라이드 박스 둥글기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--nav-slide-radius</span></td>
+        <td>5px</td>
+        <td class="tl">네비게이션 슬라이드 개별 항목 둥글기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--nav-box-bg-color</span></td>
+        <td>#F1F1F1</td>
+        <td class="tl">네비게이션 슬라이드 박스 배경 색상</td>
+      </tr>
+      <!-- 1024px 이상 (.d_slide_description) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="1">1024px 이상 (메인)</th>
+        <td class="tl"><span class="d_color_black">--1024-radius</span></td>
+        <td>10px</td>
+        <td class="tl">메인 슬라이드 둥글기</td>
+      </tr>
+      
+      <!-- 1024px 이상 (.d_slide_nav_description) -->
+      <tr class="border_t_3 border_t_gray">
+        <th scope="row" rowspan="2">1024px 이상<br>(네비게이션)</th>
+        <td class="tl"><span class="d_color_black">--1024-nav-box-radius</span></td>
+        <td>10px</td>
+        <td class="tl">네비게이션 슬라이드 박스 둥글기</td>
+      </tr>
+      <tr>
+        <td class="tl"><span class="d_color_black">--1024-nav-slide-radius</span></td>
+        <td>10px</td>
+        <td class="tl">네비게이션 슬라이드 개별 항목 둥글기</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- // 설명 -->
+<!-- 실제 코드 -->
+<div class="swiper d_slide_description" data-slide-id="1">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+  </div>
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+  </div>
+</div>
+<div class="d_slide_nav_description" data-slide-id="1">
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<div class="mt50 swiper d_slide_description" data-slide-id="2">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <a href="#none"><img src="https://picsum.photos/600/300" alt=""></a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none"><img src="https://picsum.photos/600/300" alt=""></a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none"><img src="https://picsum.photos/600/300" alt=""></a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none"><img src="https://picsum.photos/600/300" alt=""></a>
+    </div>
+    <div class="swiper-slide">
+      <a href="#none"><img src="https://picsum.photos/600/300" alt=""></a>
+    </div>
+  </div>
+  <div class="d_nav_slide">
+    <strong class="blind">슬라이드 제어 버튼 모음</strong>
+    <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+    <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+  </div>
+</div>
+<div class="d_slide_nav_description" data-slide-id="2">
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+    </div>
+  </div>
+</div>
+<!-- // 실제 코드 -->
+<!-- 코드 하이라이트 -->
+<div class="g-code-wrap">
+  <button type="button" class="g-btn-toggle">코드 보기</button>
+  <pre><code class="lang-html">
+    <!-- 메인 슬라이드 -->
+    <div class="swiper d_slide_description" data-slide-id="1">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+      </div>
+      <div class="d_nav_slide">
+        <strong class="blind">슬라이드 제어 버튼 모음</strong>
+        <button type="button" class="d_btn_action d_btn_prev" title="이전"></button>
+        <button type="button" class="d_btn_action d_btn_next" title="다음"></button>
+      </div>
+    </div>
+    <!-- // 메인 슬라이드 -->
+
+    <!-- 네비게이션 슬라이드 -->
+    <div class="d_slide_nav_description" data-slide-id="1">
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+          <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+          <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+          <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+          <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+          <div class="swiper-slide"><img src="https://picsum.photos/600/300" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <!-- // 네비게이션 슬라이드 -->
+  </code></pre>
+</div>
+<!-- // 코드 하이라이트 -->
+
+<div class="g-bottom-nav">
+  <a href="<%= _src %>html/components/templates/infobox.html" class="g-bottom-link"><i class="fa-solid fa-angle-left"></i>info 박스</a>
+  <a href="<%= _src %>html/components/templates/description-list.html" class="g-bottom-link">정의/설명 목록(dl)<i class="fa-solid fa-angle-right"></i></a>
+</div>
+<%- include('/html/guide/layout/_content_bottom.html', { _src }) %>
