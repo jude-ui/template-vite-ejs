@@ -15,143 +15,107 @@
   3. 이동 전과 이동 후 경로를 기준으로 src/href 상대 URL 재작성
   4. 작업 후 buildDir/src/html 폴더 제거 (필요 시 buildDir/src도 제거)
 */
-
-import fs from 'node:fs/promises'
-import path from 'node:path'
-import { globSync } from 'glob'
-import { normalizePath } from 'vite'
-
-const stripQueryHash = (p) => String(p).split(/[?#]/)[0]
-const toPosixPath = (p) => normalizePath(stripQueryHash(p))
-
-const splitQueryHash = (url) => {
-  const m = String(url).match(/^([^?#]*)(\?[^#]*)?(#.*)?$/)
-  return {
-    clean: m?.[1] ?? String(url),
-    query: m?.[2] ?? '',
-    hash: m?.[3] ?? '',
-  }
-}
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { globSync } from 'glob';
+import { normalizePath } from 'vite';
+import { DEBUG_MODE } from '../config.prj.js'; // DEBUG_MODE 임포트
 
 const isSkippableUrl = (url) => {
-  const u = String(url).trim()
-  return (
-    !u ||
-    u.startsWith('/') ||
-    u.startsWith('#') ||
-    u.startsWith('data:') ||
-    u.startsWith('http://') ||
-    u.startsWith('https://') ||
-    u.startsWith('//') ||
-    u.startsWith('mailto:') ||
-    u.startsWith('tel:')
-  )
-}
+  if (!url || typeof url !== 'string') return true;
+  const u = url.trim();
+  return /^(?:[a-z]+:|\/\/|\/|#)/i.test(u);
+};
 
-const ensureDotSlash = (p) => {
-  if (p.startsWith('../') || p.startsWith('./')) return p
-  return `./${p}`
-}
+const toPosix = (p) => normalizePath(p);
 
-const mapMovedOutputPath = (p) => {
-  const file = toPosixPath(p)
+const rewriteRelativeUrls = (html, oldRelPath, newRelPath) => {
+  const oldDir = path.posix.dirname(toPosix(oldRelPath));
+  const newDir = path.posix.dirname(toPosix(newRelPath));
 
-  const roots = ['html', 'js', 'images', 'fonts', 'css', 'assets']
+  return html.replace(/\b(src|href)=(['"])(.*?)\2/g, (full, attr, quote, rawUrl) => {
+    if (isSkippableUrl(rawUrl)) return full;
 
-  for (const r of roots) {
-    if (file.startsWith(`src/${r}/`)) return file.replace(/^src\//, '')
-  }
+    const [urlPath, ...rest] = rawUrl.split(/([?#].*)/);
+    const suffix = rest.join('');
+    const absTargetOld = path.posix.normalize(path.posix.join(oldDir, toPosix(urlPath)));
+    
+    const absTarget = absTargetOld.startsWith('src/') 
+      ? absTargetOld.replace(/^src\//, '') 
+      : absTargetOld;
 
-  return file
-}
+    let next = path.posix.relative(newDir, absTarget);
+    if (!next.startsWith('.')) next = './' + next;
 
-const rewriteRelativeUrls = (html, oldFileName, newFileName) => {
-  const oldDir = path.posix.dirname(toPosixPath(oldFileName))
-  const newDir = path.posix.dirname(toPosixPath(newFileName))
+    return `${attr}=${quote}${toPosix(next)}${suffix}${quote}`;
+  });
+};
 
-  return String(html).replace(
-    /\b(src|href)=("([^"]*)"|'([^']*)')/g,
-    (full, attr, quoted, d1, d2) => {
-      const rawUrl = d1 ?? d2 ?? ''
-      if (isSkippableUrl(rawUrl)) return full
-
-      const { clean, query, hash } = splitQueryHash(rawUrl)
-
-      const absTargetOld = path.posix.normalize(path.posix.join(oldDir, toPosixPath(clean)))
-      const absTarget = mapMovedOutputPath(absTargetOld)
-
-      let next = path.posix.relative(newDir, absTarget)
-      next = ensureDotSlash(toPosixPath(next)) + query + hash
-
-      const quote = quoted.startsWith('"') ? '"' : "'"
-      return `${attr}=${quote}${next}${quote}`
-    }
-  )
-}
-
-const isEmptyDir = async (absDir) => {
-  try {
-    const entries = await fs.readdir(absDir)
-    return entries.length === 0
-  } catch {
-    return false
-  }
-}
-
-/**
- * @param {string=} buildDirAbs - Vite outDir의 절대경로(권장). 미전달 시 configResolved 값으로 계산.
- */
 const moveHtmlUrlAfterBuildPlugin = (buildDirAbs) => {
-  let outDir = 'build'
-  let root = process.cwd()
-
-  const absOutDirFromParam = buildDirAbs ? path.resolve(buildDirAbs) : null
-
-  // posix 상대경로를 OS 절대경로로 안전 변환 (Windows 포함)
-  const toAbs = (absOutDir, relPosix) => path.resolve(absOutDir, ...toPosixPath(relPosix).split('/'))
-
   return {
     name: 'move-html-url-after-build',
     apply: 'build',
     enforce: 'post',
-    configResolved(config) {
-      // buildDirAbs를 넘긴 경우엔 이 값들이 사실상 필요 없지만,
-      // 미전달 케이스를 위해 유지합니다.
-      outDir = config.build.outDir || 'build'
-      root = config.root || process.cwd()
-    },
+
     async closeBundle() {
-      const absOutDir = absOutDirFromParam ?? path.resolve(root, outDir)
+      const root = process.cwd();
+      const absOutDir = buildDirAbs ? path.resolve(buildDirAbs) : path.resolve(root, 'build');
 
-      const htmlList = globSync('src/html/**/*.html', { cwd: absOutDir, nodir: true })
-        .map((p) => toPosixPath(p))
-        .filter((p) => p.endsWith('.html'))
+      const htmlFiles = globSync('src/html/**/*.html', { 
+        cwd: absOutDir, 
+        nodir: true,
+        posix: true 
+      });
 
-      for (const oldRel of htmlList) {
-        const newRel = mapMovedOutputPath(oldRel)
-        if (newRel === oldRel) continue
-
-        const absOld = toAbs(absOutDir, oldRel)
-        const absNew = toAbs(absOutDir, newRel)
-
-        await fs.mkdir(path.dirname(absNew), { recursive: true })
-
-        const source = await fs.readFile(absOld, 'utf8')
-        const rewritten = rewriteRelativeUrls(source, oldRel, newRel)
-
-        await fs.writeFile(absNew, rewritten, 'utf8')
-        await fs.unlink(absOld)
+      if (htmlFiles.length === 0) {
+        if (DEBUG_MODE) console.log('\x1b[33m[move-html]\x1b[0m No HTML files found in src/html.');
+        return;
       }
 
-      const absSrcHtml = toAbs(absOutDir, 'src/html')
-      await fs.rm(absSrcHtml, { recursive: true, force: true })
+      if (DEBUG_MODE) console.log(`\x1b[36m[move-html]\x1b[0m Moving and rewriting ${htmlFiles.length} HTML files...`);
 
-      const absSrc = toAbs(absOutDir, 'src')
-      if (await isEmptyDir(absSrc)) {
-        await fs.rm(absSrc, { recursive: true, force: true })
+      // 파일 이동 및 URL 치환 병렬 처리
+      await Promise.all(htmlFiles.map(async (oldRel) => {
+        const newRel = oldRel.replace(/^src\//, '');
+        const absOld = path.join(absOutDir, oldRel);
+        const absNew = path.join(absOutDir, newRel);
+
+        try {
+          await fs.mkdir(path.dirname(absNew), { recursive: true });
+
+          const source = await fs.readFile(absOld, 'utf8');
+          const rewritten = rewriteRelativeUrls(source, oldRel, newRel);
+
+          if (rewritten !== source) {
+            await fs.writeFile(absNew, rewritten, 'utf8');
+            await fs.unlink(absOld);
+            if (DEBUG_MODE) console.log(`  \x1b[32m✓\x1b[0m Rewritten & Moved: ${newRel}`);
+          } else {
+            await fs.rename(absOld, absNew);
+            if (DEBUG_MODE) console.log(`  \x1b[32m✓\x1b[0m Moved: ${newRel}`);
+          }
+        } catch (err) {
+          console.error(`  \x1b[31m[error]\x1b[0m Failed to process ${oldRel}:`, err.message);
+        }
+      }));
+
+      // 잔여 폴더 정리
+      const absSrcHtml = path.join(absOutDir, 'src/html');
+      const absSrc = path.join(absOutDir, 'src');
+
+      await fs.rm(absSrcHtml, { recursive: true, force: true });
+      
+      try {
+        const remaining = await fs.readdir(absSrc);
+        if (remaining.length === 0) {
+          await fs.rm(absSrc, { recursive: true, force: true });
+          if (DEBUG_MODE) console.log('\x1b[32m[move-html]\x1b[0m Cleanup complete: "src" directory removed.');
+        }
+      } catch (e) {
+        // 폴더가 이미 없으면 통과
       }
     },
-  }
-}
+  };
+};
 
-export { moveHtmlUrlAfterBuildPlugin }
+export { moveHtmlUrlAfterBuildPlugin };

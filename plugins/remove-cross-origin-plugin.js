@@ -6,7 +6,7 @@ const removeCrossOriginPlugin = () => {
     apply: 'build',
     enforce: 'post',
     transformIndexHtml(html) {
-      return html.replace(/\s+crossorigin/g, '');
+      return html.replace(/\s+crossorigin(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, '');
     },
   };
 };

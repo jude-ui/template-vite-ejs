@@ -100,7 +100,7 @@
     {
       "group": "1. 메인",
       "depth": "1. 메인",
-      "class": "",
+      "class": "point_udpate",
       "comments": "",
       "path": "app/main/main.html"
     }

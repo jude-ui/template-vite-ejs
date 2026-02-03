@@ -18,55 +18,14 @@
  * - HTML minify는 기본 스킵되며, 필요 시 확장 가능.
  * - 패턴은 문자열(정확 매치) 또는 RegExp(정규식 매치) 지원.
  */
-
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs/promises';
+import { existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import * as esbuild from 'esbuild';
 import { DEBUG_MODE, FILE_SELECT_MINIFY } from '../config.prj.js';
 
-const toPosix = (p) => p.replace(/\\/g, '/');
-const normalizeRel = (p) => toPosix(p).replace(/^\.\/+/, '').replace(/^\/+/, '');
-
-const isPatternMatch = (relPath, patterns) => {
-  return (patterns || []).some((p) => {
-    if (typeof p === 'string') return normalizeRel(p) === relPath;
-    if (p instanceof RegExp) return p.test(relPath);
-    return false;
-  });
-};
-
-const walkFiles = async (dir, cb) => {
-  if (!fs.existsSync(dir)) return;
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const e of entries) {
-    const full = path.join(dir, e.name);
-    if (e.isDirectory()) walkFiles(full, cb);
-    else cb(full);
-  }
-};
-
-const minifyByExt = async (code, ext) => {
-  if (ext === '.css') {
-    const result = await esbuild.transform(code, {
-      loader: 'css',
-      minify: true,
-      legalComments: 'none',
-    });
-    return result.code;
-  }
-
-  if (ext === '.js' || ext === '.mjs' || ext === '.cjs') {
-    const result = await esbuild.transform(code, {
-      loader: 'js',
-      minify: true,
-      legalComments: 'none',
-    });
-    return result.code;
-  }
-
-  // HTML은 프로젝트 의존성/안정성 이슈가 있어서 기본은 스킵
-  return null;
-};
+// 1. 헬퍼: 경로 정규화 (POSIX 스타일 통합)
+const normalize = (p) => p.replace(/\\/g, '/').replace(/^\/+/, '');
 
 const selectiveMinifyPlugin = (buildDir) => {
   const patterns = FILE_SELECT_MINIFY || [];
@@ -78,21 +37,54 @@ const selectiveMinifyPlugin = (buildDir) => {
       if (!patterns.length) return;
 
       const absBuildDir = path.resolve(buildDir);
+      if (!existsSync(absBuildDir)) return;
 
-      await walkFiles(absBuildDir, async (absFilePath) => {
-        const ext = path.extname(absFilePath).toLowerCase();
-        if (!['.css', '.js', '.mjs', '.cjs'].includes(ext)) return;
+      // 2. 최신 Node.js의 recursive readdir 사용 (메모리 효율적)
+      // 파일 목록을 미리 가져와서 필터링
+      const allFiles = readdirSync(absBuildDir, { recursive: true })
+        .map(file => ({
+          abs: path.join(absBuildDir, file),
+          rel: normalize(file)
+        }))
+        .filter(({ abs, rel }) => {
+          const ext = path.extname(abs).toLowerCase();
+          // 대상 확장자 확인
+          if (!['.css', '.js', '.mjs', '.cjs'].includes(ext)) return false;
+          // 이미 압축된 파일(.min.) 제외
+          if (rel.includes('.min.')) return false;
+          
+          // 3. 패턴 매칭 확인 (어떤 패턴이라도 만족하면 포함)
+          return patterns.some(p => 
+            p instanceof RegExp ? p.test(rel) : normalize(p) === rel
+          );
+        });
 
-        const relPath = normalizeRel(toPosix(path.relative(absBuildDir, absFilePath)));
-        if (!isPatternMatch(relPath, patterns)) return;
+      if (allFiles.length === 0) return;
 
-        const original = fs.readFileSync(absFilePath, 'utf-8');
-        const minified = await minifyByExt(original, ext);
-        if (!minified) return;
+      // 4. 병렬 비동기 압축 작업 실행
+      const tasks = allFiles.map(async ({ abs, rel }) => {
+        try {
+          const ext = path.extname(abs).toLowerCase();
+          const loader = ext === '.css' ? 'css' : 'js';
+          
+          const original = await fs.readFile(abs, 'utf-8');
+          
+          const result = await esbuild.transform(original, {
+            loader,
+            minify: true,
+            legalComments: 'none',
+          });
 
-        fs.writeFileSync(absFilePath, minified, 'utf-8');
-        if (DEBUG_MODE) console.log(`[selective-minify] minified: ${relPath}`);
+          if (result.code && result.code !== original) {
+            await fs.writeFile(abs, result.code, 'utf-8');
+            if (DEBUG_MODE) console.log(`\x1b[32m[minify]\x1b[0m ${rel}`);
+          }
+        } catch (err) {
+          console.error(`\x1b[31m[minify-error] ${rel}:\x1b[0m`, err.message);
+        }
       });
+
+      await Promise.all(tasks);
     },
   };
 };

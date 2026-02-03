@@ -1,9 +1,9 @@
 {
   "name": "vite-ejs-template",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Vite + EJS 보일러 플레이트 템플릿",
   "main": "index.html",
-  "author": "Sun Hwan Kim at 2026.01.21",
+  "author": "Sun Hwan Kim",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -15,10 +15,10 @@
   },
   "devDependencies": {
     "glob": "^13.0.0",
-    "portfinder": "^1.0.38",
     "sass": "^1.97.2",
     "vite": "^7.3.1",
     "vite-plugin-ejs": "^1.7.0",
+    "vite-plugin-live-reload": "^3.0.5",
     "vite-plugin-static-copy": "^3.1.4"
   }
 }

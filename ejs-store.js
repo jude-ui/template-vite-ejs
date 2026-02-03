@@ -25,30 +25,30 @@ const ejsStore = (viteConfig) => {
       colorOptions: {
         "steps": ["", "_95", "_90", "_85", "_80", "_75", "_70", "_65", "_60", "_55", "_50", "_45", "_40", "_35", "_30", "_25", "_20", "_15", "_10", "_5"],
         "arrBasicColorList": [
-          { "val": "255, 255, 255", "name": "white", "txtColor": "black", "stepTxtBlack": 100 },
-          { "val": "0, 0, 0", "name": "black", "txtColor": "white", "stepTxtBlack": 40 },
-          { "val": "220, 220, 220", "name": "gray", "txtColor": "black", "stepTxtBlack": 100 },
-          { "val": "38, 155, 255", "name": "blue", "txtColor": "white", "stepTxtBlack": 100 },
-          { "val": "0, 82, 195", "name": "navy", "txtColor": "white", "stepTxtBlack": 50 },
-          { "val": "0, 165, 60", "name": "green", "txtColor": "white", "stepTxtBlack": 100 },
-          { "val": "255, 226, 0", "name": "yellow", "txtColor": "black", "stepTxtBlack": 100 },
-          { "val": "241, 93, 18", "name": "orange", "txtColor": "white", "stepTxtBlack": 100 },
-          { "val": "253, 93, 93", "name": "red", "txtColor": "white", "stepTxtBlack": 90 },
-          { "val": "250, 87, 168", "name": "pink", "txtColor": "white", "stepTxtBlack": 90 },
-          { "val": "188, 99, 245", "name": "purple", "txtColor": "white", "stepTxtBlack": 90 },
-          { "val": "30, 181, 181", "name": "teal", "txtColor": "white", "stepTxtBlack": 100 },
-          { "val": "157, 41, 109", "name": "violet", "txtColor": "white", "stepTxtBlack": 50 }
+          { "val": "255, 255, 255", "name": "white",  "txtColor": "black", "stepTxtBlack": 100 },
+          { "val": "0, 0, 0",       "name": "black",  "txtColor": "white", "stepTxtBlack": 40 },
+          { "val": "220, 220, 220", "name": "gray",   "txtColor": "black", "stepTxtBlack": 100 },
+          { "val": "38, 155, 255",  "name": "blue",   "txtColor": "white", "stepTxtBlack": 100 },
+          { "val": "0, 82, 195",    "name": "navy",   "txtColor": "white", "stepTxtBlack": 50 },
+          { "val": "0, 165, 60",    "name": "green",  "txtColor": "white", "stepTxtBlack": 100 },
+          { "val": "255, 226, 0",   "name": "yellow", "txtColor": "black", "stepTxtBlack": 100 },
+          { "val": "241, 93, 18",   "name": "orange", "txtColor": "white", "stepTxtBlack": 100 },
+          { "val": "253, 93, 93",   "name": "red",    "txtColor": "white", "stepTxtBlack": 90 },
+          { "val": "250, 87, 168",  "name": "pink",   "txtColor": "white", "stepTxtBlack": 90 },
+          { "val": "188, 99, 245",  "name": "purple", "txtColor": "white", "stepTxtBlack": 90 },
+          { "val": "30, 181, 181",  "name": "teal",   "txtColor": "white", "stepTxtBlack": 100 },
+          { "val": "157, 41, 109",  "name": "violet", "txtColor": "white", "stepTxtBlack": 50 },
         ],
         "arrPointColorList": [
-          { "name": "primary", "val": "16, 195, 81", "txtColor": "black", "stepTxtBlack": 80},
-          { "name": "secondary", "val": "0, 165, 60", "txtColor": "white", "stepTxtBlack": 90},
-          { "name": "tertiary", "val": "0, 82, 195", "txtColor": "white", "stepTxtBlack": 60}
+          { "val": "16, 195, 81", "name": "primary",   "txtColor": "black", "stepTxtBlack": 80},
+          { "val": "0, 165, 60",  "name": "secondary", "txtColor": "white", "stepTxtBlack": 90},
+          { "val": "0, 82, 195",  "name": "tertiary",  "txtColor": "white", "stepTxtBlack": 60},
         ],
         "arrSystemColorList": [
-          { "name": "danger", "val": "230, 87, 87", "txtColor": "white", "info": "오류, 금지, 위험, 삭제, 불가", "stepTxtBlack": 80},
-          { "name": "warning", "val": "255, 216, 54", "txtColor": "black", "info": "주의, 조심, 알림", "stepTxtBlack": 100},
-          { "name": "success", "val": "63, 211, 84", "txtColor": "black", "info": "성공, 진행, 완료", "stepTxtBlack": 100},
-          { "name": "info", "val": "12, 139, 235", "txtColor": "white", "info": "강조, 정보, 확인", "stepTxtBlack": 80}
+          { "val": "230, 87, 87",  "name": "danger",  "txtColor": "white", "info": "오류, 금지, 위험, 삭제, 불가", "stepTxtBlack": 80 },
+          { "val": "255, 216, 54", "name": "warning", "txtColor": "black", "info": "주의, 조심, 알림",           "stepTxtBlack": 100 },
+          { "val": "63, 211, 84",  "name": "success", "txtColor": "black", "info": "성공, 진행, 완료",           "stepTxtBlack": 100 },
+          { "val": "12, 139, 235", "name": "info",    "txtColor": "white", "info": "강조, 정보, 확인",           "stepTxtBlack": 80 },
         ]
       }
     },

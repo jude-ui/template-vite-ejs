@@ -21,38 +21,47 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { REMOVE_FILES_AFTER_BUILD, DEBUG_MODE } from '../config.prj.js'; // config.prj.js에서 import
+import { REMOVE_FILES_AFTER_BUILD, DEBUG_MODE } from '../config.prj.js';
 
 const removeFilesAfterBuildPlugin = (buildDir) => {
   return {
     name: 'remove-files-after-build',
     apply: 'build',
+    // 다른 후처리 플러그인이 끝난 뒤 확실히 실행되도록 closeBundle 사용
     closeBundle() {
-      // 제거 배열이 없거나 비어 있으면 스킵
-      if (!REMOVE_FILES_AFTER_BUILD || REMOVE_FILES_AFTER_BUILD.length === 0) {
-        if (DEBUG_MODE) console.log('[remove-files-after-build] No files/folders to remove. Skipping.');
+      if (!REMOVE_FILES_AFTER_BUILD?.length) {
+        if (DEBUG_MODE) console.log('\x1b[33m[remove-files]\x1b[0m No targets defined. Skipping.');
         return;
       }
 
+      // 절대 경로 기준으로 정리
+      const resolvedBuildDir = path.resolve(buildDir);
+
       REMOVE_FILES_AFTER_BUILD.forEach((item) => {
-        const itemPosix = item.replace(/\\/g, '/').replace(/^\/+/, ''); // 절대경로 방지(중요)
-        const fixedPosix = itemPosix.replace(/^html(\/|$)/i, 'src/html$1');
-        const targetPath = path.join(buildDir, ...fixedPosix.split('/'));
+        // 1. 경로 정규화 (역슬래시 방지 및 앞쪽 슬래시 제거)
+        const normalizedItem = item.replace(/\\/g, '/').replace(/^\/+/, '');
+        
+        // 2. HTML 경로 매핑 (기존 로직 유지: html/ -> src/html/)
+        const fixedPath = normalizedItem.replace(/^html(\/|$)/i, 'src/html$1');
+        
+        // 3. 최종 절대 경로 생성
+        const targetPath = path.join(resolvedBuildDir, ...fixedPath.split('/'));
 
-        if (!fs.existsSync(targetPath)) {
-          if (DEBUG_MODE) console.log(`[remove-files-after-build] Target not found: ${item}. Skipping.`);
-          return;
-        }
+        try {
+          // 보안: 빌드 디렉토리 외부 파일 삭제 방지
+          if (!targetPath.startsWith(resolvedBuildDir)) {
+            throw new Error('Attempted to delete a file outside the build directory.');
+          }
 
-        const stat = fs.statSync(targetPath);
-        if (stat.isDirectory()) {
-          // 폴더인 경우 재귀적으로 삭제
+          // 4. 삭제 수행 (force: true는 파일이 없어도 에러를 내지 않음)
+          // recursive: true는 폴더일 경우 하위 내용까지 삭제
           fs.rmSync(targetPath, { recursive: true, force: true });
-          if (DEBUG_MODE) console.log(`[remove-files-after-build] Removed folder: ${item}`);
-        } else {
-          // 파일인 경우 삭제
-          fs.unlinkSync(targetPath);
-          if (DEBUG_MODE) console.log(`[remove-files-after-build] Removed file: ${item}`);
+
+          if (DEBUG_MODE) {
+            console.log(`\x1b[32m[remove-files]\x1b[0m Removed: ${item}`);
+          }
+        } catch (err) {
+          console.error(`\x1b[31m[remove-files] Error removing ${item}:\x1b[0m`, err.message);
         }
       });
     }
